@@ -129,6 +129,49 @@ namespace SimpleTowerDefense.Tests
         }
 
         [Test]
+        public void Volley_DoesNotShootAlreadyDeadTargets()
+        {
+            TowerStats volley = new TowerStats("arrow", DamageKind.Bolt, 20, new[]
+            {
+                new TowerRankStats(50, 3f, 1f, 3, 1.5f, 0),
+                new TowerRankStats(50, 3f, 1f, 3, 1.5f, 0),
+                new TowerRankStats(50, 3f, 1f, 3, 1.5f, 0)
+            });
+            MatchSim match = Match(
+                40,
+                new[] { new EnemyStats("bug", 10f, 0f, 1, 1f, 1f) },
+                new[] { volley },
+                new[] { "arrow" },
+                new WaveSpec(0f, new SpawnGroup("bug", 2, 0f)));
+            Assert.AreEqual(ActionResult.Ok, match.TryPlace("arrow", new Cell(0, 1)));
+
+            var events = new List<SimEvent>();
+            match.Tick(0.1f, events);
+
+            Assert.AreEqual(0, match.Enemies.Count);
+            Assert.AreEqual(1, Count(events, SimEventType.Shot));
+            Assert.AreEqual(2, Count(events, SimEventType.Killed));
+        }
+
+        [Test]
+        public void Shoot_EmitsNoShotsWhenTheFieldIsEmpty()
+        {
+            MatchSim match = Match(
+                40,
+                new[] { new EnemyStats("bug", 5f, 0f, 1, 1f, 1f) },
+                new WaveSpec(0f, new SpawnGroup("bug", 1, 1f)));
+            match.TryPlace("arrow", new Cell(0, 1));
+            var first = new List<SimEvent>();
+            match.Tick(0.1f, first);
+            Assert.AreEqual(MatchResult.Won, match.Result);
+            Assert.AreEqual(1, Count(first, SimEventType.Shot));
+
+            var later = new List<SimEvent>();
+            match.Tick(1f, later);
+            Assert.AreEqual(0, Count(later, SimEventType.Shot));
+        }
+
+        [Test]
         public void Scorpion_TakesHalfDamageFromBolts()
         {
             MatchSim match = Match(

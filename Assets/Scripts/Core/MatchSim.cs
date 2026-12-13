@@ -65,6 +65,7 @@ namespace SimpleTowerDefense.Core
         public int Id;
         public string StatsId;
         public float Health;
+        public float MaxHealth;
         public float Distance;
         public float Speed;
         public int Reward;
@@ -285,6 +286,7 @@ namespace SimpleTowerDefense.Core
                 enemy.Id = _nextEnemyId;
                 _nextEnemyId += 1;
                 enemy.StatsId = stats.Id;
+                enemy.MaxHealth = stats.MaxHealth;
                 enemy.Health = stats.MaxHealth;
                 enemy.Speed = stats.Speed;
                 enemy.Reward = stats.Reward;
@@ -333,9 +335,26 @@ namespace SimpleTowerDefense.Core
                         break;
                     }
 
-                    tower.Aim = EnemyPosition(_targetBuffer[0]);
+                    bool fired = false;
                     for (int i = 0; i < _targetBuffer.Count; i++)
-                        Hit(tower, t, _targetBuffer[i], events);
+                    {
+                        SimEnemy target = _targetBuffer[i];
+                        if (target.Health <= 0f)
+                            continue;
+                        if (!fired)
+                        {
+                            tower.Aim = EnemyPosition(target);
+                            fired = true;
+                        }
+
+                        Hit(tower, t, target, events);
+                    }
+
+                    if (!fired)
+                    {
+                        tower.TimeUntilShot = 0f;
+                        break;
+                    }
 
                     guard += 1;
                     if (interval <= 0f)
@@ -390,6 +409,9 @@ namespace SimpleTowerDefense.Core
 
         void Hit(SimTower tower, int towerIndex, SimEnemy primary, List<SimEvent> events)
         {
+            if (primary == null || primary.Health <= 0f)
+                return;
+
             Vec2 from = GridMap.Center(tower.Cell);
             Vec2 to = EnemyPosition(primary);
             if (events != null)

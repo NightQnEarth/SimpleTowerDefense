@@ -241,6 +241,13 @@ namespace SimpleTowerDefense.Game
 
         void SyncActors()
         {
+            var firing = new HashSet<int>();
+            for (int i = 0; i < _events.Count; i++)
+            {
+                if (_events[i].Type == SimEventType.Shot && _events[i].TowerIndex >= 0)
+                    firing.Add(_events[i].TowerIndex);
+            }
+
             var alive = new HashSet<int>();
             for (int i = 0; i < _match.Enemies.Count; i++)
             {
@@ -256,6 +263,7 @@ namespace SimpleTowerDefense.Game
                 Vec2 dir = _match.EnemyDirection(enemy);
                 view.Root.position = new Vector3(pos.X, pos.Y, 0f);
                 view.Play(dir);
+                view.SetHealth(enemy.Health, enemy.MaxHealth);
             }
 
             var stale = new List<int>();
@@ -272,12 +280,12 @@ namespace SimpleTowerDefense.Game
                 _towers.Add(CreateTower());
             while (_towers.Count > _match.Towers.Count)
             {
-                Destroy(_towers[_towers.Count - 1].Root);
+                Destroy(_towers[_towers.Count - 1].Root.gameObject);
                 _towers.RemoveAt(_towers.Count - 1);
             }
 
             for (int i = 0; i < _towers.Count; i++)
-                _towers[i].Sync(_match.Towers[i], catalog, i == _selectedTower);
+                _towers[i].Sync(_match.Towers[i], catalog, i == _selectedTower, firing.Contains(i));
         }
 
         const int MenuWidth = 18;
@@ -733,11 +741,34 @@ namespace SimpleTowerDefense.Game
             if (art == null)
                 renderer.color = new Color(0.4f, 0.8f, 0.35f);
             Fit(root.transform, renderer.sprite, 0.85f);
+
+            var bar = new GameObject("Hp");
+            bar.transform.SetParent(root.transform, false);
+            bar.transform.localPosition = new Vector3(0f, 0.55f, 0f);
+            var back = bar.AddComponent<SpriteRenderer>();
+            back.sprite = _pixel;
+            back.color = new Color(0.12f, 0.08f, 0.08f, 0.9f);
+            back.sortingOrder = 24;
+            UseSprite(back);
+            back.transform.localScale = new Vector3(0.7f, 0.08f, 1f);
+
+            var fillObject = new GameObject("Fill");
+            fillObject.transform.SetParent(bar.transform, false);
+            fillObject.transform.localPosition = Vector3.zero;
+            var fill = fillObject.AddComponent<SpriteRenderer>();
+            fill.sprite = _pixel;
+            fill.color = new Color(0.35f, 0.85f, 0.3f, 1f);
+            fill.sortingOrder = 25;
+            UseSprite(fill);
+            fill.transform.localScale = new Vector3(0.66f, 0.05f, 1f);
+
             var view = new EnemyView();
             view.Root = root.transform;
             view.Renderer = renderer;
             view.Art = art;
             view.Loop = root.AddComponent<FrameLoop>();
+            view.HealthBack = back;
+            view.HealthFill = fill;
             return view;
         }
 
@@ -1377,6 +1408,8 @@ namespace SimpleTowerDefense.Game
             public SpriteRenderer Renderer;
             public EnemyArt Art;
             public FrameLoop Loop;
+            public SpriteRenderer HealthBack;
+            public SpriteRenderer HealthFill;
 
             public void Play(Vec2 direction)
             {
@@ -1397,6 +1430,26 @@ namespace SimpleTowerDefense.Game
                 Renderer.flipX = flip;
                 Loop.Play(frames, Art.framesPerSecond, true);
             }
+
+            public void SetHealth(float health, float maxHealth)
+            {
+                if (HealthFill == null || HealthBack == null)
+                    return;
+                float max = maxHealth > 0.01f ? maxHealth : 1f;
+                float ratio = Mathf.Clamp01(health / max);
+                bool show = ratio < 0.999f;
+                HealthBack.enabled = show;
+                HealthFill.enabled = show;
+                if (!show)
+                    return;
+                HealthFill.transform.localScale = new Vector3(0.66f * ratio, 0.05f, 1f);
+                HealthFill.transform.localPosition = new Vector3(-0.33f * (1f - ratio), 0f, 0f);
+                HealthFill.color = ratio > 0.5f
+                    ? new Color(0.35f, 0.85f, 0.3f, 1f)
+                    : ratio > 0.25f
+                        ? new Color(0.95f, 0.75f, 0.2f, 1f)
+                        : new Color(0.9f, 0.25f, 0.2f, 1f);
+            }
         }
 
         sealed class TowerView
@@ -1407,7 +1460,7 @@ namespace SimpleTowerDefense.Game
             public FrameLoop Loop;
             public LineRenderer Range;
 
-            public void Sync(SimTower tower, GameCatalog catalog, bool selected)
+            public void Sync(SimTower tower, GameCatalog catalog, bool selected, bool firing)
             {
                 Root.position = new Vector3(tower.Cell.X + 0.5f, tower.Cell.Y + 0.5f, 0f);
                 TowerArt art = catalog != null ? catalog.FindTower(tower.StatsId) : null;
@@ -1422,7 +1475,10 @@ namespace SimpleTowerDefense.Game
                 if (weapon != null && weapon.Length > 0)
                 {
                     Weapon.gameObject.SetActive(true);
-                    Loop.Play(weapon, 12f, true);
+                    if (firing)
+                        Loop.Play(weapon, 16f, false, false);
+                    else
+                        Loop.Hold(weapon);
                     Vector3 aim = new Vector3(tower.Aim.X, tower.Aim.Y, 0f);
                     Vector3 delta = aim - Root.position;
                     if (delta.sqrMagnitude > 0.001f)
@@ -1455,21 +1511,39 @@ namespace SimpleTowerDefense.Game
         float _time;
         bool _loop = true;
         bool _playing;
+        bool _destroyWhenDone = true;
 
         void Awake()
         {
             _renderer = GetComponent<SpriteRenderer>();
         }
 
-        public void Play(Sprite[] frames, float fps, bool loop)
+        public void Hold(Sprite[] frames)
         {
             if (frames == null || frames.Length == 0)
                 return;
-            if (_playing && _loop == loop && Same(frames))
+            _frames = frames;
+            _playing = false;
+            if (_renderer == null)
+                _renderer = GetComponent<SpriteRenderer>();
+            _renderer.sprite = frames[0];
+        }
+
+        public void Play(Sprite[] frames, float fps, bool loop)
+        {
+            Play(frames, fps, loop, true);
+        }
+
+        public void Play(Sprite[] frames, float fps, bool loop, bool destroyWhenDone)
+        {
+            if (frames == null || frames.Length == 0)
+                return;
+            if (_playing && _loop == loop && Same(frames) && _destroyWhenDone == destroyWhenDone)
                 return;
             _frames = frames;
             _fps = fps <= 0f ? 10f : fps;
             _loop = loop;
+            _destroyWhenDone = destroyWhenDone;
             _time = 0f;
             _playing = true;
             if (_renderer == null)
@@ -1485,7 +1559,10 @@ namespace SimpleTowerDefense.Game
             int frame = (int)(_time * _fps);
             if (!_loop && frame >= _frames.Length)
             {
-                Destroy(gameObject);
+                _playing = false;
+                _renderer.sprite = _frames[_frames.Length - 1];
+                if (_destroyWhenDone)
+                    Destroy(gameObject);
                 return;
             }
 
