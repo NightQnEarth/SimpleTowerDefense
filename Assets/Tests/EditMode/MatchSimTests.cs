@@ -192,7 +192,13 @@ namespace SimpleTowerDefense.Tests
                 new TowerRankStats(10, 2f, 1f, 1, 0f, 0),
                 new TowerRankStats(10, 2f, 1f, 1, 0f, 0)
             });
-            return Match(gold, enemies, new[] { arrow }, new[] { "arrow" }, waves);
+            TowerStats splash = new TowerStats("splash", DamageKind.Arcane, 10, new[]
+            {
+                new TowerRankStats(4, 2f, 1f, 1, 1f, 0),
+                new TowerRankStats(4, 2f, 1f, 1, 1f, 0),
+                new TowerRankStats(4, 2f, 1f, 1, 1f, 0)
+            });
+            return Match(gold, enemies, new[] { arrow, splash }, new[] { "arrow" }, waves);
         }
 
         static MatchSim MatchLives(int lives, int gold, EnemyStats[] enemies, params WaveSpec[] waves)
