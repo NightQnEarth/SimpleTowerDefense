@@ -181,7 +181,7 @@ namespace SimpleTowerDefense.Game
 
         static string TowerTitle(string id)
         {
-            return id == Campaign.Portal ? "Портал" : "Башня";
+            return id == Campaign.Portal ? "Огненная башня" : "Каменная башня";
         }
 
         void HideGhost()
@@ -678,8 +678,8 @@ namespace SimpleTowerDefense.Game
                 RectTransform rect = button.GetComponent<RectTransform>();
                 rect.anchorMin = rect.anchorMax = new Vector2(0f, 0f);
                 rect.pivot = new Vector2(0f, 0f);
-                rect.anchoredPosition = new Vector2(24f + i * 256f, 22f);
-                rect.sizeDelta = new Vector2(244f, 72f);
+                rect.anchoredPosition = new Vector2(24f + i * 360f, 22f);
+                rect.sizeDelta = new Vector2(348f, 72f);
                 _buildButtons.Add(button);
                 button.onClick.AddListener(() =>
                 {
