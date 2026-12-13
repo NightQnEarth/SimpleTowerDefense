@@ -9,10 +9,6 @@ namespace SimpleTowerDefense.Tests
     public class CatalogArtTests
     {
         const string CatalogPath = "Assets/Game/GameCatalog.asset";
-        const string ScorpionSheet = "Assets/Art/Spire/Spire_EnemyPack_2_Ground/Ground/Spritesheets/Scorpion.png";
-        const string FirebugSheet = "Assets/Art/Spire/Spire_EnemyPack_2_Ground/Ground/Spritesheets/Firebug.png";
-        const string LeafbugSheet = "Assets/Art/Spire/Spire_EnemyPack_2_Ground/Ground/Spritesheets/Leafbug.png";
-        const string CrabSheet = "Assets/Art/Spire/Spire_EnemyPack_2_Ground/Ground/Spritesheets/Magma Crab.png";
 
         [Test]
         public void Catalog_HasWalkAndDeathFramesForEveryCampaignEnemy()
@@ -52,12 +48,17 @@ namespace SimpleTowerDefense.Tests
         }
 
         [Test]
-        public void EnemySheets_UseGridSpriteNamesExpectedBySetup()
+        public void Catalog_ArtComesFromCraftPixSelection()
         {
-            AssertSheetHasGridName(LeafbugSheet);
-            AssertSheetHasGridName(FirebugSheet);
-            AssertSheetHasGridName(ScorpionSheet);
-            AssertSheetHasGridName(CrabSheet);
+            GameCatalog catalog = LoadCatalog();
+            Assert.IsTrue(AssetDatabase.GetAssetPath(catalog.grass).Contains("Art/CraftPix/"), "Grass is still the old tileset.");
+            string[] ids = { Campaign.Leafbug, Campaign.Firebug, Campaign.Scorpion, Campaign.Crab };
+            for (int i = 0; i < ids.Length; i++)
+            {
+                EnemyArt art = catalog.FindEnemy(ids[i]);
+                string path = AssetDatabase.GetAssetPath(First(art.side));
+                Assert.IsTrue(path.Contains("Art/CraftPix/enemies/" + ids[i]), ids[i] + " art path: " + path);
+            }
         }
 
         [Test]
@@ -96,26 +97,9 @@ namespace SimpleTowerDefense.Tests
             {
                 RankArt rank = art.ranks[i];
                 Assert.IsNotNull(rank, id + ".ranks[" + i + "]");
-                Assert.IsNotNull(First(rank.weapon), id + " rank " + (i + 1) + " weapon missing");
+                Assert.IsTrue(rank.weapon == null || rank.weapon.Length == 0, id + " rank " + (i + 1) + " should stay a static building");
                 Assert.IsNotNull(rank.projectile, id + " rank " + (i + 1) + " projectile missing");
             }
-        }
-
-        static void AssertSheetHasGridName(string path)
-        {
-            Object[] assets = AssetDatabase.LoadAllAssetsAtPath(path);
-            Assert.Greater(assets.Length, 0, "No assets at " + path);
-            bool found = false;
-            for (int i = 0; i < assets.Length; i++)
-            {
-                if (assets[i] is Sprite sprite && sprite.name == "r0_c0")
-                {
-                    found = true;
-                    break;
-                }
-            }
-
-            Assert.IsTrue(found, path + " must expose sprite 'r0_c0' (auto-slice names like Enemy_0 break catalog Fill and spawn invisible units)");
         }
 
         static Sprite First(Sprite[] sprites)

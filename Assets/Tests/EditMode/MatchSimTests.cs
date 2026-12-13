@@ -354,12 +354,12 @@ namespace SimpleTowerDefense.Tests
         }
 
         [Test]
-        public void Campaign_StrongGroundEnemiesSideSheetsFaceLeft()
+        public void Campaign_SideSpritesFaceRight()
         {
             Assert.IsFalse(Campaign.EnemySideFacesLeft(Campaign.Leafbug));
             Assert.IsFalse(Campaign.EnemySideFacesLeft(Campaign.Firebug));
-            Assert.IsTrue(Campaign.EnemySideFacesLeft(Campaign.Scorpion));
-            Assert.IsTrue(Campaign.EnemySideFacesLeft(Campaign.Crab));
+            Assert.IsFalse(Campaign.EnemySideFacesLeft(Campaign.Scorpion));
+            Assert.IsFalse(Campaign.EnemySideFacesLeft(Campaign.Crab));
         }
 
         [Test]

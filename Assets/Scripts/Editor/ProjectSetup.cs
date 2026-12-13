@@ -19,6 +19,7 @@ namespace SimpleTowerDefense.EditorTools
         const string WeaponRoot = "Assets/Art/Spire/Spire_TowerPack_1/Towers Weapons/";
         const string Grass = "Assets/Art/Spire/Spire_Tileset_1/Tileset/PNGs/Grass Tileset.png";
         const string Water = "Assets/Art/Spire/Spire_Tileset_1/Tileset/PNGs/Animated water tiles.png";
+        const string CraftRoot = "Assets/Art/CraftPix";
         const string CatalogPath = "Assets/Game/GameCatalog.asset";
         const string ScenePath = "Assets/Scenes/Game.unity";
 
@@ -35,7 +36,7 @@ namespace SimpleTowerDefense.EditorTools
             {
                 if (EditorApplication.isPlayingOrWillChangePlaymode)
                     return;
-                if (!IsReady() || FirebugNeedsPairing() || CatalogArtBroken())
+                if (!UsesCraftPix() || CatalogArtBroken())
                     Setup();
                 RepairOpenPresenter();
             };
@@ -79,7 +80,7 @@ namespace SimpleTowerDefense.EditorTools
             for (int i = 0; i < art.ranks.Length; i++)
             {
                 RankArt rank = art.ranks[i];
-                if (rank == null || FirstSpriteIn(rank.weapon) == null || rank.projectile == null)
+                if (rank == null || rank.projectile == null)
                     return true;
             }
 
@@ -107,45 +108,10 @@ namespace SimpleTowerDefense.EditorTools
 
         public static void Setup()
         {
-            SliceGrid(Leafbug, 64, 64, 512, 576);
-            SlicePairedGrid(Firebug, 64, 64, 1408, 576);
-            SliceGrid(Scorpion, 64, 64, 512, 576);
-            SliceGrid(Crab, 64, 64, 640, 576);
-            SliceGrid(Water, 448, 448, 4480, 448);
-            SliceRects(Tower1, new[]
-            {
-                R(0, 0, 64, 128), R(64, 0, 64, 128), R(128, 0, 64, 128)
-            });
-            SliceRects(Tower2, new[]
-            {
-                R(0, 0, 64, 128), R(64, 0, 64, 128), R(128, 0, 64, 128)
-            });
-            SliceGrid(Weapon(1, 1, "Weapon"), 96, 96, 576, 96);
-            SliceGrid(Weapon(1, 2, "Weapon"), 96, 96, 576, 96);
-            SliceGrid(Weapon(1, 3, "Weapon"), 96, 96, 576, 96);
-            SliceGrid(Weapon(1, 0, "Impact"), 64, 64, 384, 64);
-            SliceGrid(Weapon(2, 1, "Weapon"), 48, 48, 768, 96);
-            SliceGrid(Weapon(2, 2, "Weapon"), 64, 64, 1088, 128);
-            SliceGrid(Weapon(2, 3, "Weapon"), 64, 64, 1280, 128);
-            SliceGrid(Weapon(2, 1, "Projectile - Impact"), 64, 64, 320, 64);
-            SliceGrid(Weapon(2, 2, "Projectile - Impact"), 64, 64, 384, 64);
-            SliceGrid(Weapon(2, 3, "Projectile - Impact"), 64, 64, 448, 64);
-            SliceSingle(Weapon(1, 1, "Projectile"));
-            SliceSingle(Weapon(1, 2, "Projectile"));
-            SliceSingle(Weapon(1, 3, "Projectile"));
-            SliceSingle(Weapon(2, 1, "Projectile"));
-            SliceSingle(Weapon(2, 2, "Projectile"));
-            SliceSingle(Weapon(2, 3, "Projectile"));
-            SliceRects(Grass, new[]
-            {
-                new NamedRect("grass", new Rect(384, 832, 64, 64)),
-                new NamedRect("road", new Rect(576, 832, 64, 64)),
-                new NamedRect("tree", new Rect(832, 574, 60, 66)),
-                new NamedRect("gate", new Rect(448, 64, 192, 99))
-            });
-
             if (!ReadyToFill())
                 return;
+
+            AssetDatabase.Refresh();
 
             EnsureFolder("Assets/Game");
             GameCatalog catalog = AssetDatabase.LoadAssetAtPath<GameCatalog>(CatalogPath);
@@ -163,23 +129,24 @@ namespace SimpleTowerDefense.EditorTools
 
         static void Fill(GameCatalog catalog)
         {
+            ImportCraftPix();
             catalog.enemies = new[]
             {
-                Enemy(Campaign.Leafbug, Leafbug, 6, 7),
-                Enemy(Campaign.Firebug, Firebug, 6, 11),
-                Enemy(Campaign.Scorpion, Scorpion, 8, 8),
-                Enemy(Campaign.Crab, Crab, 8, 10)
+                PackEnemy(Campaign.Leafbug),
+                PackEnemy(Campaign.Firebug),
+                PackEnemy(Campaign.Scorpion),
+                PackEnemy(Campaign.Crab)
             };
             catalog.towers = new[]
             {
-                Tower(Campaign.Ballista, "Баллиста", Tower1, 1),
-                Tower(Campaign.Portal, "Портал", Tower2, 2)
+                Building(Campaign.Ballista, "Баллиста", CraftRoot + "/towers/ballista", CraftRoot + "/shots/ballista.png"),
+                Building(Campaign.Portal, "Портал", CraftRoot + "/towers/portal", CraftRoot + "/shots/portal.png")
             };
-            catalog.grass = Named(Grass, "grass");
-            catalog.road = Named(Grass, "road");
-            catalog.tree = Named(Grass, "tree");
-            catalog.gate = Named(Grass, "gate");
-            catalog.water = Row(Water, 0, 10);
+            catalog.grass = SpriteAt(CraftRoot + "/tiles/grass.png");
+            catalog.road = SpriteAt(CraftRoot + "/tiles/road.png");
+            catalog.tree = SpriteAt(CraftRoot + "/tiles/tree.png");
+            catalog.gate = SpriteAt(CraftRoot + "/tiles/gate.png");
+            catalog.water = new[] { SpriteAt(CraftRoot + "/tiles/water.png") };
             catalog.ballistaShot = Clip("ballista_shot");
             catalog.ballistaHit = Clip("ballista_hit");
             catalog.portalShot = Clip("portal_shot");
@@ -382,7 +349,99 @@ namespace SimpleTowerDefense.EditorTools
 
         static bool ReadyToFill()
         {
-            return AssetImporter.GetAtPath(Leafbug) != null && AssetImporter.GetAtPath(Grass) != null;
+            return File.Exists(CraftRoot + "/tiles/grass.png");
+        }
+
+        static bool UsesCraftPix()
+        {
+            GameCatalog catalog = AssetDatabase.LoadAssetAtPath<GameCatalog>(CatalogPath);
+            if (catalog == null || catalog.grass == null)
+                return false;
+            string path = AssetDatabase.GetAssetPath(catalog.grass);
+            return path != null && path.Replace('\\', '/').Contains("Art/CraftPix/");
+        }
+
+        static void ImportCraftPix()
+        {
+            string[] files = Directory.GetFiles(CraftRoot, "*.png", SearchOption.AllDirectories);
+            for (int i = 0; i < files.Length; i++)
+                ImportSprite(files[i].Replace('\\', '/'));
+        }
+
+        static void ImportSprite(string path)
+        {
+            var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (importer == null)
+                return;
+            if (importer.textureType == TextureImporterType.Sprite
+                && importer.spriteImportMode == SpriteImportMode.Single
+                && importer.filterMode == FilterMode.Bilinear
+                && !importer.mipmapEnabled
+                && Mathf.Approximately(importer.spritePixelsPerUnit, 100f))
+                return;
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Single;
+            importer.filterMode = FilterMode.Bilinear;
+            importer.mipmapEnabled = false;
+            importer.alphaIsTransparency = true;
+            importer.spritePixelsPerUnit = 100f;
+            importer.SaveAndReimport();
+        }
+
+        static EnemyArt PackEnemy(string id)
+        {
+            Sprite[] walk = FramesIn(CraftRoot + "/enemies/" + id + "/walk");
+            return new EnemyArt
+            {
+                id = id,
+                down = CopySprites(walk),
+                up = CopySprites(walk),
+                side = CopySprites(walk),
+                death = FramesIn(CraftRoot + "/enemies/" + id + "/death"),
+                framesPerSecond = 10f
+            };
+        }
+
+        static TowerArt Building(string id, string title, string folder, string shot)
+        {
+            Sprite projectile = SpriteAt(shot);
+            var bases = new Sprite[3];
+            var ranks = new RankArt[3];
+            for (int i = 0; i < 3; i++)
+            {
+                bases[i] = SpriteAt(folder + "/" + (i + 1) + ".png");
+                ranks[i] = new RankArt
+                {
+                    weapon = new Sprite[0],
+                    projectile = projectile,
+                    impact = new Sprite[0]
+                };
+            }
+
+            return new TowerArt { id = id, title = title, bases = bases, ranks = ranks };
+        }
+
+        static Sprite[] FramesIn(string folder)
+        {
+            string[] files = Directory.GetFiles(folder, "*.png");
+            System.Array.Sort(files, System.StringComparer.Ordinal);
+            var sprites = new Sprite[files.Length];
+            for (int i = 0; i < files.Length; i++)
+                sprites[i] = SpriteAt(files[i].Replace('\\', '/'));
+            return sprites;
+        }
+
+        static Sprite[] CopySprites(Sprite[] source)
+        {
+            var copy = new Sprite[source.Length];
+            for (int i = 0; i < source.Length; i++)
+                copy[i] = source[i];
+            return copy;
+        }
+
+        static Sprite SpriteAt(string path)
+        {
+            return AssetDatabase.LoadAssetAtPath<Sprite>(path);
         }
 
         static bool IsReady()

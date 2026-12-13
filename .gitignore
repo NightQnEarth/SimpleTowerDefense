@@ -1,3 +1,7 @@
+# Unpacked source archives. The game uses the selection in Assets/Art/CraftPix.
+/Assets/Art/Incoming/
+/Assets/Art/Incoming.meta
+
 # Unity generated
 /[Ll]ibrary/
 /[Tt]emp/

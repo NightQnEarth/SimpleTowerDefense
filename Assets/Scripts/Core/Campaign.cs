@@ -15,7 +15,7 @@ namespace SimpleTowerDefense.Core
 
         public static bool EnemySideFacesLeft(string id)
         {
-            return id == Scorpion || id == Crab;
+            return false;
         }
 
         public static LevelSpec GetLevel(int index)

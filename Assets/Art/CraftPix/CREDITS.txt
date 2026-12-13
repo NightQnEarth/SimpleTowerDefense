@@ -1,0 +1,18 @@
+Графика этой сборки собрана из бесплатных наборов CraftPix.
+Их можно использовать в игре. Исходные архивы наборов не перепродаются.
+
+Карта: Free Tower Defense 2D Vector TileSet, биом game_background_4
+(земля, прямая дорога, сухое дерево, каменный мост).
+Полоса дороги перекрашена в грунт, чтобы её было видно на оливковой земле.
+https://craftpix.net/freebies/free-tower-defense-2d-vector-tileset/
+
+Башни: Stone Tower Defense.
+Баллиста — столбы 3, 15 и 6. Портал — жаровни 12, 14 и 13.
+Лицензия архива: https://craftpix.net/file-licenses/
+
+Враги: Free Monster Enemy Sprites for Tower Defense.
+Маленький — Monster 7, средний — Monster 10, высокий — Monster 8, тяжёлый — Monster 9.
+Кадры смотрят вправо.
+https://craftpix.net/freebies/free-monster-enemy-sprites-for-tower-defense/
+
+Звуки к этим наборам не относятся.

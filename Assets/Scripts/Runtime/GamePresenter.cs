@@ -360,7 +360,7 @@ namespace SimpleTowerDefense.Game
             BoardFraming.Compute(MenuWidth, MenuHeight, aspect, out float size, out float cameraY);
             _camera.transform.position = new Vector3(MenuWidth * 0.5f, cameraY, -10f);
             _camera.orthographicSize = size;
-            _camera.backgroundColor = new Color(0.39f, 0.67f, 0.25f);
+            _camera.backgroundColor = new Color(0.12f, 0.28f, 0.14f);
         }
 
         void GetCameraWorldBounds(out float minX, out float maxX, out float minY, out float maxY)
@@ -425,7 +425,7 @@ namespace SimpleTowerDefense.Game
             renderer.flipX = faceLeft ^ nativeLeft;
             if (frames == null)
                 renderer.color = new Color(0.85f, 0.35f, 0.2f);
-            float height = id == Campaign.Firebug ? 1.05f : id == Campaign.Crab ? 1.25f : 1.15f;
+            float height = id == Campaign.Leafbug ? 0.85f : id == Campaign.Scorpion ? 1.4f : id == Campaign.Crab ? 1.15f : 1.05f;
             Fit(root.transform, renderer.sprite, height);
             if (frames != null)
                 root.AddComponent<FrameLoop>().Play(frames, art.framesPerSecond, true);
@@ -449,22 +449,32 @@ namespace SimpleTowerDefense.Game
                     Put(grass, new Vector3(x + 0.5f, y + 0.5f, 0f), 0, 1.01f);
             }
 
+            Sprite water = catalog != null && catalog.water != null && catalog.water.Length > 0 ? catalog.water[0] : null;
             for (int i = 0; i < level.Water.Length; i++)
             {
-                SpriteRenderer pond = Put(_pixel, Center(level.Water[i]), 2, 1f);
-                if (pond != null)
-                    pond.color = new Color(0.45f, 0.78f, 0.74f);
+                SpriteRenderer pond = Put(water != null ? water : _pixel, Center(level.Water[i]), 2, 1f);
+                if (pond != null && water == null)
+                    pond.color = new Color(0.23f, 0.36f, 0.24f);
             }
 
             for (int i = 0; i < level.Path.Length; i++)
             {
                 Vector3 pos = Center(level.Path[i]);
                 SpriteRenderer road = Put(roadSprite, pos, 1, 1f);
-                if (road != null && i < level.Path.Length - 1)
-                {
-                    Vector3 next = Center(level.Path[i + 1]);
-                    road.transform.up = next - pos;
-                }
+                if (road == null || road.sprite == null)
+                    continue;
+                float ppu = road.sprite.pixelsPerUnit;
+                float sw = road.sprite.rect.width / ppu;
+                float sh = road.sprite.rect.height / ppu;
+                if (sw > 0.01f && sh > 0.01f)
+                    road.transform.localScale = new Vector3(0.86f / sw, 1.05f / sh, 1f);
+                Vector3 dir = Vector3.up;
+                if (i < level.Path.Length - 1)
+                    dir = Center(level.Path[i + 1]) - pos;
+                else if (i > 0)
+                    dir = pos - Center(level.Path[i - 1]);
+                if (dir.sqrMagnitude > 0.001f)
+                    road.transform.up = dir;
             }
 
             if (level.Path.Length > 0 && gate != null)
@@ -485,7 +495,7 @@ namespace SimpleTowerDefense.Game
             }
 
             for (int i = 0; i < level.Trees.Length; i++)
-                Put(tree, Center(level.Trees[i]), 3, 1.1f);
+                Put(tree, Center(level.Trees[i]), 3, 1.55f);
         }
 
         void FrameCamera()
@@ -747,7 +757,7 @@ namespace SimpleTowerDefense.Game
                 renderer.sprite = _pixel;
                 renderer.color = new Color(0.85f, 0.35f, 0.25f, 1f);
             }
-            Fit(root.transform, renderer.sprite, 0.85f);
+            Fit(root.transform, renderer.sprite, 1.05f);
 
             var bar = new GameObject("Hp");
             bar.transform.SetParent(root.transform, false);
@@ -861,7 +871,7 @@ namespace SimpleTowerDefense.Game
             renderer.sortingOrder = 21;
             UseSprite(renderer);
             renderer.sprite = art.death[0];
-            Fit(death.transform, renderer.sprite, 0.85f);
+            Fit(death.transform, renderer.sprite, 1.05f);
             death.AddComponent<FrameLoop>().Play(art.death, art.framesPerSecond, false);
         }
 
@@ -1495,7 +1505,7 @@ namespace SimpleTowerDefense.Game
                 Sprite baseSprite = art != null && art.bases != null && rank < art.bases.Length ? art.bases[rank] : null;
                 Base.sprite = baseSprite;
                 Base.color = baseSprite != null ? Color.white : new Color(0.75f, 0.75f, 0.8f);
-                Fit(Root, baseSprite, 1.15f);
+                Fit(Root, baseSprite, 1.7f);
                 Sprite[] weapon = null;
                 if (art != null && art.ranks != null && rank < art.ranks.Length && art.ranks[rank] != null)
                     weapon = art.ranks[rank].weapon;
