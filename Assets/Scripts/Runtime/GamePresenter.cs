@@ -410,7 +410,6 @@ namespace SimpleTowerDefense.Game
             EnemyArt art = catalog != null ? catalog.FindEnemy(id) : null;
             var root = new GameObject(id);
             root.transform.SetParent(_board, false);
-            root.transform.position = position;
             var renderer = root.AddComponent<SpriteRenderer>();
             renderer.sortingOrder = 20;
             UseSprite(renderer);
@@ -421,6 +420,8 @@ namespace SimpleTowerDefense.Game
             if (frames == null)
                 renderer.color = new Color(0.85f, 0.35f, 0.2f);
             float height = id == Campaign.Leafbug ? 0.85f : id == Campaign.Scorpion ? 1.4f : id == Campaign.Crab ? 1.15f : 1.05f;
+            position.y += RoadTurns.FootLift(height);
+            root.transform.position = position;
             Fit(root.transform, renderer.sprite, height);
             if (frames != null)
                 root.AddComponent<FrameLoop>().Play(frames, art.framesPerSecond, true);
@@ -717,6 +718,8 @@ namespace SimpleTowerDefense.Game
             RefreshHud();
         }
 
+        public const float EnemyDrawHeight = 1.05f;
+
         EnemyView CreateEnemy(string id)
         {
             EnemyArt art = catalog != null ? catalog.FindEnemy(id) : null;
@@ -733,7 +736,7 @@ namespace SimpleTowerDefense.Game
                 renderer.sprite = _pixel;
                 renderer.color = new Color(0.85f, 0.35f, 0.25f, 1f);
             }
-            Fit(root.transform, renderer.sprite, 1.05f);
+            Fit(root.transform, renderer.sprite, EnemyDrawHeight);
 
             var bar = new GameObject("Hp");
             bar.transform.SetParent(root.transform, false);
@@ -804,7 +807,7 @@ namespace SimpleTowerDefense.Game
 
         Vector3 OnRoad(float distance)
         {
-            Vec2 point = RoadTurns.Along(_match.Level.Path, distance);
+            Vec2 point = RoadTurns.PlaceWalker(_match.Level.Path, distance, EnemyDrawHeight);
             return new Vector3(point.X, point.Y, 0f);
         }
 
@@ -817,8 +820,10 @@ namespace SimpleTowerDefense.Game
                     return OnRoad(enemy.Distance);
             }
 
-            Vec2 point = RoadTurns.PlaceOnRoad(_match.Level.Path, fallback);
-            return new Vector3(point.X, point.Y, 0f);
+            float distance = RoadTurns.DistanceOf(_match.Level.Path, fallback);
+            if (distance < 0f)
+                return new Vector3(fallback.X, fallback.Y, 0f);
+            return OnRoad(distance);
         }
 
         void SpawnShot(SimEvent ev)
@@ -866,7 +871,7 @@ namespace SimpleTowerDefense.Game
             renderer.sortingOrder = 21;
             UseSprite(renderer);
             renderer.sprite = art.death[0];
-            Fit(death.transform, renderer.sprite, 1.05f);
+            Fit(death.transform, renderer.sprite, EnemyDrawHeight);
             death.AddComponent<FrameLoop>().Play(art.death, art.framesPerSecond, false);
         }
 

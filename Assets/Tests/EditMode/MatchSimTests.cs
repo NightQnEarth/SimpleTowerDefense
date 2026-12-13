@@ -446,7 +446,10 @@ namespace SimpleTowerDefense.Tests
                 {
                     RoadPiece piece = RoadTurns.PieceAt(path, i);
                     if (RoadTurns.IsStraight(piece))
+                    {
                         AssertStraightCenterline(path, i, level);
+                        AssertWalkerFeetStayOnTheStrip(path, i, level);
+                    }
                     else
                         AssertCornerArc(path, i, level);
                 }
@@ -466,6 +469,25 @@ namespace SimpleTowerDefense.Tests
                     Assert.AreEqual(leaving.Y, atDistance.Y, 0.001f, joint);
                 }
             }
+        }
+
+        static void AssertWalkerFeetStayOnTheStrip(Cell[] path, int index, int level)
+        {
+            float height = GamePresenter.EnemyDrawHeight;
+            Vec2 center = RoadTurns.Along(path, index);
+            Vec2 drawn = RoadTurns.PlaceWalker(path, index, height);
+            string where = "Level " + (level + 1) + " walker " + path[index].X + "," + path[index].Y;
+            bool horizontal = RoadTurns.PieceAt(path, index) == RoadPiece.EastWest;
+            if (!horizontal)
+            {
+                Assert.Less(System.Math.Abs(drawn.Y - center.Y), RoadTurns.FootLift(height) * 0.5f, where);
+                return;
+            }
+
+            float foot = drawn.Y - height * 0.5f;
+            float roadBottom = center.Y - RoadTurns.HalfWidth;
+            Assert.GreaterOrEqual(foot, roadBottom - 0.02f, where);
+            Assert.Less(System.Math.Abs(drawn.X - center.X), 0.001f, where);
         }
 
         static void AssertStraightCenterline(Cell[] path, int index, int level)

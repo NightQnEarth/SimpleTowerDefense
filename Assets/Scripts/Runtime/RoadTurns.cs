@@ -72,12 +72,48 @@ namespace SimpleTowerDefense.Game
             return OnRoad(path, segment, distance - segment);
         }
 
+        public static float FootLift(float spriteHeight)
+        {
+            return Mathf.Max(0f, spriteHeight * 0.5f - HalfWidth);
+        }
+
+        public static Vec2 PlaceWalker(Cell[] path, float distance, float spriteHeight)
+        {
+            Vec2 on = Along(path, distance);
+            float lift = FootLift(spriteHeight) * HorizontalShare(path, distance);
+            return new Vec2(on.X, on.Y + lift);
+        }
+
+        public static float HorizontalShare(Cell[] path, float distance)
+        {
+            float aheadDistance = distance + 0.05f;
+            float behindDistance = distance - 0.05f;
+            if (behindDistance < 0f)
+                behindDistance = 0f;
+            Vec2 ahead = Along(path, aheadDistance);
+            Vec2 behind = Along(path, behindDistance);
+            float dx = Mathf.Abs(ahead.X - behind.X);
+            float dy = Mathf.Abs(ahead.Y - behind.Y);
+            float sum = dx + dy;
+            if (sum <= 0.0001f)
+                return 1f;
+            return dx / sum;
+        }
+
         public static Vec2 PlaceOnRoad(Cell[] path, Vec2 sim)
         {
-            if (path == null || path.Length == 0)
+            float distance = DistanceOf(path, sim);
+            if (distance < 0f)
                 return sim;
+            return Along(path, distance);
+        }
+
+        public static float DistanceOf(Cell[] path, Vec2 sim)
+        {
+            if (path == null || path.Length == 0)
+                return -1f;
             if (path.Length == 1)
-                return CellPoint(path, 0, 0.5f);
+                return 0f;
 
             float best = float.MaxValue;
             int bestSegment = 0;
@@ -103,8 +139,8 @@ namespace SimpleTowerDefense.Game
             }
 
             if (best > 0.0001f)
-                return sim;
-            return OnRoad(path, bestSegment, bestT);
+                return -1f;
+            return bestSegment + bestT;
         }
 
         public static Vec2 OnRoad(Cell[] path, int segment, float t)
