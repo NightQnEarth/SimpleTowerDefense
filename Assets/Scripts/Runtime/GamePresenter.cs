@@ -26,7 +26,6 @@ namespace SimpleTowerDefense.Game
         readonly List<TowerView> _towers = new List<TowerView>();
         readonly List<Cell> _path = new List<Cell>();
         readonly List<RaycastResult> _uiHits = new List<RaycastResult>();
-        SpriteRenderer _ghost;
 
         Camera _camera;
         Transform _board;
@@ -83,10 +82,7 @@ namespace SimpleTowerDefense.Game
         void Update()
         {
             if (!_playing || _match == null)
-            {
-                HideGhost();
                 return;
-            }
 
             if (!_paused)
             {
@@ -98,16 +94,9 @@ namespace SimpleTowerDefense.Game
 
             RefreshHud();
             if (_match.Result == MatchResult.Playing)
-            {
                 ReadPointer();
-                SyncGhost();
-            }
-            else
-            {
-                HideGhost();
-                if (!_paused)
-                    FinishMatch();
-            }
+            else if (!_paused)
+                FinishMatch();
         }
 
         void ShowMenu()
@@ -182,62 +171,6 @@ namespace SimpleTowerDefense.Game
         static string TowerTitle(string id)
         {
             return id == Campaign.Portal ? "Огненная башня" : "Каменная башня";
-        }
-
-        void HideGhost()
-        {
-            if (_ghost != null)
-                _ghost.enabled = false;
-        }
-
-        void SyncGhost()
-        {
-            if (string.IsNullOrEmpty(_buildId) || _camera == null || _board == null || !AimPoint(out Vector2 screen) || OverUi(screen))
-            {
-                HideGhost();
-                return;
-            }
-
-            if (_ghost == null)
-            {
-                var ghost = new GameObject("Placement");
-                ghost.transform.SetParent(_board, false);
-                _ghost = ghost.AddComponent<SpriteRenderer>();
-                _ghost.sortingOrder = 12;
-                UseSprite(_ghost);
-            }
-
-            float depth = Mathf.Abs(_camera.transform.position.z);
-            if (depth < 0.01f)
-                depth = 10f;
-            Vector3 world = _camera.ScreenToWorldPoint(new Vector3(screen.x, screen.y, depth));
-            var cell = new Cell(Mathf.FloorToInt(world.x), Mathf.FloorToInt(world.y));
-            _ghost.transform.position = new Vector3(cell.X + 0.5f, cell.Y + 0.5f, 0f);
-            TowerArt art = catalog != null ? catalog.FindTower(_buildId) : null;
-            Sprite sprite = art != null && art.bases != null && art.bases.Length > 0 ? art.bases[0] : null;
-            _ghost.sprite = sprite != null ? sprite : _pixel;
-            Fit(_ghost.transform, _ghost.sprite, 1.7f);
-            bool legal = _match.CheckPlace(_buildId, cell) == ActionResult.Ok;
-            _ghost.color = legal ? new Color(1f, 1f, 1f, 0.5f) : new Color(1f, 0.35f, 0.3f, 0.5f);
-            _ghost.enabled = true;
-        }
-
-        static bool AimPoint(out Vector2 screen)
-        {
-            if (Touchscreen.current != null && Touchscreen.current.primaryTouch.press.isPressed)
-            {
-                screen = Touchscreen.current.primaryTouch.position.ReadValue();
-                return true;
-            }
-
-            if (Mouse.current != null)
-            {
-                screen = Mouse.current.position.ReadValue();
-                return true;
-            }
-
-            screen = default;
-            return false;
         }
 
         void ReadPointer()
@@ -979,7 +912,6 @@ namespace SimpleTowerDefense.Game
             }
             _enemies.Clear();
             _towers.Clear();
-            _ghost = null;
         }
 
         void LayPath(Cell[] path)

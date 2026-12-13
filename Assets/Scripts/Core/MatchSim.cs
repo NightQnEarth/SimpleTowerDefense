@@ -145,7 +145,7 @@ namespace SimpleTowerDefense.Core
             return _level.Route.GetDirection(enemy.Distance);
         }
 
-        public ActionResult CheckPlace(string towerId, Cell cell)
+        public ActionResult TryPlace(string towerId, Cell cell)
         {
             if (Result != MatchResult.Playing)
                 return ActionResult.MatchOver;
@@ -175,16 +175,7 @@ namespace SimpleTowerDefense.Core
             TowerStats stats = _level.Towers[towerId];
             if (Gold < stats.Cost)
                 return ActionResult.NotEnoughGold;
-            return ActionResult.Ok;
-        }
 
-        public ActionResult TryPlace(string towerId, Cell cell)
-        {
-            ActionResult result = CheckPlace(towerId, cell);
-            if (result != ActionResult.Ok)
-                return result;
-
-            TowerStats stats = _level.Towers[towerId];
             Gold -= stats.Cost;
             var tower = new SimTower();
             tower.Cell = cell;
