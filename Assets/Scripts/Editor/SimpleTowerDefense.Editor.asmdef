@@ -1,0 +1,19 @@
+{
+  "name": "SimpleTowerDefense.Editor",
+  "rootNamespace": "SimpleTowerDefense.EditorTools",
+  "references": [
+    "SimpleTowerDefense.Runtime",
+    "SimpleTowerDefense.Core"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
