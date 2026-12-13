@@ -344,11 +344,11 @@ namespace SimpleTowerDefense.Game
 
             PlaceMenuTower(Campaign.Ballista, new Vector3(2.4f, 4.4f, 0f), new Vector3(4.2f, 0.5f, 0f), 2);
             PlaceMenuTower(Campaign.Portal, new Vector3(15.6f, 4.4f, 0f), new Vector3(14.2f, 0.5f, 0f), 2);
-            // Four campaign enemies on the road, clear of towers/gate, facing the gate (right).
-            PlaceMenuEnemy(Campaign.Leafbug, new Vector3(3.0f, 0.5f, 0f), false);
-            PlaceMenuEnemy(Campaign.Firebug, new Vector3(6.4f, 0.5f, 0f), false);
-            PlaceMenuEnemy(Campaign.Scorpion, new Vector3(9.8f, 0.5f, 0f), false);
-            PlaceMenuEnemy(Campaign.Crab, new Vector3(13.0f, 0.48f, 0f), false);
+            // The menu card covers the middle of the road, so the four enemies stand on the open stretches.
+            PlaceMenuEnemy(Campaign.Leafbug, new Vector3(1.7f, 0.5f, 0f), false);
+            PlaceMenuEnemy(Campaign.Firebug, new Vector3(3.9f, 0.5f, 0f), false);
+            PlaceMenuEnemy(Campaign.Scorpion, new Vector3(13.5f, 0.5f, 0f), false);
+            PlaceMenuEnemy(Campaign.Crab, new Vector3(15.7f, 0.5f, 0f), false);
         }
 
         void FrameMenu()
