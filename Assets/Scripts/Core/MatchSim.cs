@@ -99,12 +99,15 @@ namespace SimpleTowerDefense.Core
         int _nextSpawn;
         int _nextEnemyId = 1;
         float _time;
+        float _preparationRemaining;
 
         public int Lives { get; private set; }
         public int Gold { get; private set; }
         public MatchResult Result { get; private set; }
         public int WaveCount { get; private set; }
         public int CurrentWave { get; private set; }
+        public float PreparationRemaining { get { return _preparationRemaining; } }
+        public bool IsPreparing { get { return _preparationRemaining > 0f; } }
         public IReadOnlyList<SimEnemy> Enemies { get { return _enemies; } }
         public IReadOnlyList<SimTower> Towers { get { return _towers; } }
         public LevelSpec Level { get { return _level; } }
@@ -118,11 +121,17 @@ namespace SimpleTowerDefense.Core
             Lives = level.StartingLives;
             Gold = level.StartingGold;
             WaveCount = level.Waves.Length;
+            _preparationRemaining = level.PreparationTime;
             BuildSpawns();
             if (Lives <= 0)
                 Result = MatchResult.Lost;
-            else
+            else if (_preparationRemaining <= 0f)
                 SpawnDue();
+        }
+
+        public void SkipPreparation()
+        {
+            _preparationRemaining = 0f;
         }
 
         public Vec2 EnemyPosition(SimEnemy enemy)
@@ -209,6 +218,14 @@ namespace SimpleTowerDefense.Core
                 deltaTime = 0f;
             if (Result != MatchResult.Playing)
                 return;
+
+            if (_preparationRemaining > 0f)
+            {
+                _preparationRemaining -= deltaTime;
+                if (_preparationRemaining > 0f)
+                    return;
+                _preparationRemaining = 0f;
+            }
 
             _time += deltaTime;
             SpawnDue();

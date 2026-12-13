@@ -114,6 +114,7 @@ namespace SimpleTowerDefense.Core
         public readonly Dictionary<string, TowerStats> Towers;
         public readonly PolylinePath Route;
         public readonly HashSet<Cell> Blocked;
+        public readonly float PreparationTime;
 
         public LevelSpec(
             string name,
@@ -127,7 +128,8 @@ namespace SimpleTowerDefense.Core
             string[] allowedTowers,
             WaveSpec[] waves,
             EnemyStats[] enemies,
-            TowerStats[] towers)
+            TowerStats[] towers,
+            float preparationTime = 0f)
         {
             if (path == null || path.Length < 2)
                 throw new ArgumentException("A level path needs at least two cells.");
@@ -142,6 +144,7 @@ namespace SimpleTowerDefense.Core
             Trees = trees ?? new Cell[0];
             AllowedTowers = allowedTowers ?? new string[0];
             Waves = waves ?? new WaveSpec[0];
+            PreparationTime = preparationTime < 0f ? 0f : preparationTime;
             Enemies = new Dictionary<string, EnemyStats>();
             Towers = new Dictionary<string, TowerStats>();
             for (int i = 0; i < enemies.Length; i++)

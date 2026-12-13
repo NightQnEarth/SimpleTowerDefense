@@ -158,6 +158,140 @@ namespace SimpleTowerDefense.Tests
         }
 
         [Test]
+        public void Preparation_HoldsTheFirstSpawn()
+        {
+            var path = new Cell[9];
+            for (int i = 0; i < path.Length; i++)
+                path[i] = new Cell(i, 0);
+            var level = new LevelSpec(
+                "prep",
+                9,
+                3,
+                5,
+                40,
+                path,
+                new Cell[0],
+                new Cell[0],
+                new[] { "arrow" },
+                new[] { new WaveSpec(0f, new SpawnGroup("bug", 1, 1f)) },
+                new[] { new EnemyStats("bug", 20f, 0f, 5, 1f, 1f) },
+                new[]
+                {
+                    new TowerStats("arrow", DamageKind.Bolt, 20, new[]
+                    {
+                        new TowerRankStats(10, 2f, 1f, 1, 0f, 0),
+                        new TowerRankStats(10, 2f, 1f, 1, 0f, 0),
+                        new TowerRankStats(10, 2f, 1f, 1, 0f, 0)
+                    })
+                },
+                15f);
+            var events = new List<SimEvent>();
+            MatchSim waiting = new MatchSim(level);
+            waiting.Tick(10f, events);
+            Assert.AreEqual(0, waiting.Enemies.Count);
+            Assert.IsTrue(waiting.IsPreparing);
+
+            MatchSim skipped = new MatchSim(level);
+            skipped.SkipPreparation();
+            skipped.Tick(0.1f, events);
+            Assert.IsFalse(skipped.IsPreparing);
+            Assert.AreEqual(1, skipped.Enemies.Count);
+        }
+
+        [Test]
+        public void Campaign_IdlePlayLosesEveryLevel()
+        {
+            for (int i = 0; i < Campaign.LevelCount; i++)
+            {
+                LevelSpec level = Campaign.GetLevel(i);
+                Assert.GreaterOrEqual(CountSpawns(level), level.StartingLives, level.Name);
+
+                MatchSim match = new MatchSim(level);
+                match.SkipPreparation();
+                int steps = 0;
+                while (match.Result == MatchResult.Playing && steps < 4000)
+                {
+                    match.Tick(0.5f, null);
+                    steps += 1;
+                }
+
+                Assert.AreEqual(MatchResult.Lost, match.Result, level.Name);
+            }
+        }
+
+        [Test]
+        public void Campaign_EveryLevelAllowsATowerPlacement()
+        {
+            for (int i = 0; i < Campaign.LevelCount; i++)
+            {
+                LevelSpec level = Campaign.GetLevel(i);
+                Assert.Greater(LevelBuild.CountOpenCells(level), 0, level.Name);
+                Assert.IsTrue(LevelBuild.TryFindOpenCell(level, out Cell cell), level.Name);
+                Assert.IsFalse(level.Blocked.Contains(cell), level.Name);
+
+                string towerId = level.AllowedTowers[0];
+                Assert.GreaterOrEqual(level.StartingGold, level.Towers[towerId].Cost, level.Name);
+
+                MatchSim match = new MatchSim(level);
+                Assert.AreEqual(ActionResult.Ok, match.TryPlace(towerId, cell), level.Name);
+                Assert.AreEqual(1, match.Towers.Count, level.Name);
+            }
+        }
+
+        [Test]
+        public void Campaign_BridgeLevelRejectsPathWaterAndTree()
+        {
+            LevelSpec level = Campaign.GetLevel(3);
+            MatchSim match = new MatchSim(level);
+            Assert.AreEqual(ActionResult.Blocked, match.TryPlace(Campaign.Ballista, level.Path[0]));
+            Assert.AreEqual(ActionResult.Blocked, match.TryPlace(Campaign.Ballista, level.Water[0]));
+            Assert.AreEqual(ActionResult.Blocked, match.TryPlace(Campaign.Ballista, level.Trees[0]));
+        }
+
+        [Test]
+        public void Campaign_Level1CanBeWonWithBallistas()
+        {
+            LevelSpec level = Campaign.GetLevel(0);
+            MatchSim match = new MatchSim(level);
+            match.SkipPreparation();
+            PlaceAlongPath(match, Campaign.Ballista, 8);
+            Assert.Greater(match.Towers.Count, 0);
+
+            int steps = 0;
+            while (match.Result == MatchResult.Playing && steps < 8000)
+            {
+                match.Tick(0.25f, null);
+                steps += 1;
+            }
+
+            Assert.AreEqual(MatchResult.Won, match.Result);
+        }
+
+        [Test]
+        public void CampaignProgress_UnlockAndReset()
+        {
+            Assert.AreEqual(1, CampaignProgress.ResetValue());
+            Assert.AreEqual(1, CampaignProgress.ClampUnlocked(0, 6));
+            Assert.AreEqual(2, CampaignProgress.AfterWin(1, 0, 6));
+            Assert.AreEqual(2, CampaignProgress.AfterWin(2, 0, 6));
+            Assert.AreEqual(6, CampaignProgress.AfterWin(5, 4, 6));
+            Assert.AreEqual(6, CampaignProgress.AfterWin(6, 5, 6));
+        }
+
+        [Test]
+        public void BoardFraming_KeepsMapLargeOnPhoneAspects()
+        {
+            LevelSpec level = Campaign.GetLevel(0);
+            float[] aspects = { 16f / 9f, 19.5f / 9f, 18f / 9f };
+            for (int i = 0; i < aspects.Length; i++)
+            {
+                BoardFraming.Compute(level.Width, level.Height, aspects[i], out float size, out _);
+                float fill = BoardFraming.MapFillRatio(level.Width, level.Height, aspects[i], size);
+                Assert.GreaterOrEqual(fill, 0.60f, "aspect " + aspects[i]);
+            }
+        }
+
+        [Test]
         public void Campaign_OpensPortalOnTheThirdLevel()
         {
             Assert.IsFalse(Campaign.GetLevel(0).Allows(Campaign.Portal));
@@ -165,6 +299,41 @@ namespace SimpleTowerDefense.Tests
             Assert.IsTrue(Campaign.GetLevel(2).Allows(Campaign.Portal));
             Assert.AreEqual(6, Campaign.LevelCount);
             Assert.AreEqual(3, Campaign.GetLevel(5).Towers[Campaign.Ballista].Ranks[2].Targets);
+        }
+
+        static void PlaceAlongPath(MatchSim match, string towerId, int maxTowers)
+        {
+            LevelSpec level = match.Level;
+            int placed = 0;
+            for (int pass = 0; pass < level.Path.Length && placed < maxTowers; pass++)
+            {
+                Cell pathCell = level.Path[pass];
+                Cell[] neighbours =
+                {
+                    new Cell(pathCell.X, pathCell.Y + 1),
+                    new Cell(pathCell.X, pathCell.Y - 1),
+                    new Cell(pathCell.X + 1, pathCell.Y),
+                    new Cell(pathCell.X - 1, pathCell.Y)
+                };
+                for (int n = 0; n < neighbours.Length && placed < maxTowers; n++)
+                {
+                    if (match.TryPlace(towerId, neighbours[n]) == ActionResult.Ok)
+                        placed += 1;
+                }
+            }
+        }
+
+        static int CountSpawns(LevelSpec level)
+        {
+            int count = 0;
+            for (int w = 0; w < level.Waves.Length; w++)
+            {
+                SpawnGroup[] groups = level.Waves[w].Groups;
+                for (int g = 0; g < groups.Length; g++)
+                    count += groups[g].Count;
+            }
+
+            return count;
         }
 
         static int Count(List<SimEvent> events, SimEventType type)

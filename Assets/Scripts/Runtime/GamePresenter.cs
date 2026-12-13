@@ -17,13 +17,15 @@ namespace SimpleTowerDefense.Game
         MatchSim _match;
         int _levelIndex;
         bool _playing;
-        string _buildId = Campaign.Ballista;
+        bool _paused;
+        string _buildId;
         int _selectedTower = -1;
         string _notice;
         readonly List<SimEvent> _events = new List<SimEvent>();
         readonly Dictionary<int, EnemyView> _enemies = new Dictionary<int, EnemyView>();
         readonly List<TowerView> _towers = new List<TowerView>();
         readonly List<Cell> _path = new List<Cell>();
+        readonly List<RaycastResult> _uiHits = new List<RaycastResult>();
 
         Camera _camera;
         Transform _board;
@@ -44,6 +46,18 @@ namespace SimpleTowerDefense.Game
         Text _commandText;
         GameObject _endPanel;
         Text _endTitle;
+        GameObject _confirmPanel;
+        Text _confirmTitle;
+        Text _confirmBody;
+        System.Action _confirmAction;
+        Button _fightButton;
+        Button _pauseButton;
+        Text _pauseLabel;
+        Button _upgradeButton;
+        Text _upgradeLabel;
+        Text _sellLabel;
+        GameObject _noticePlate;
+        readonly List<Button> _buildButtons = new List<Button>();
         Material _spriteMaterial;
 
         void Awake()
@@ -58,6 +72,7 @@ namespace SimpleTowerDefense.Game
             _sfx = gameObject.AddComponent<AudioSource>();
             _music = gameObject.AddComponent<AudioSource>();
             _spriteMaterial = SpriteMaterial();
+            UiChrome.Ensure();
             EnsureEventSystem();
             BuildCanvas();
             ShowMenu();
@@ -68,27 +83,34 @@ namespace SimpleTowerDefense.Game
             if (!_playing || _match == null)
                 return;
 
-            _events.Clear();
-            _match.Tick(Time.deltaTime, _events);
-            ApplyEvents();
-            SyncActors();
+            if (!_paused)
+            {
+                _events.Clear();
+                _match.Tick(Time.deltaTime, _events);
+                ApplyEvents();
+                SyncActors();
+            }
+
             RefreshHud();
             if (_match.Result == MatchResult.Playing)
                 ReadPointer();
-            else
+            else if (!_paused)
                 FinishMatch();
         }
 
         void ShowMenu()
         {
             _playing = false;
-            ClearBoard();
+            _paused = false;
             if (_endPanel != null)
                 _endPanel.SetActive(false);
+            if (_confirmPanel != null)
+                _confirmPanel.SetActive(false);
             if (_music != null)
                 _music.Stop();
             _menu.SetActive(true);
             _hud.SetActive(false);
+            BuildMenuScene();
             RebuildMenu();
         }
 
@@ -96,11 +118,14 @@ namespace SimpleTowerDefense.Game
         {
             _levelIndex = index;
             _match = new MatchSim(Campaign.GetLevel(index));
-            _buildId = Campaign.Ballista;
+            _buildId = null;
             _selectedTower = -1;
             _notice = "";
             _playing = true;
+            _paused = false;
             _endPanel.SetActive(false);
+            if (_confirmPanel != null)
+                _confirmPanel.SetActive(false);
             if (_music != null)
                 _music.Stop();
             _menu.SetActive(false);
@@ -114,6 +139,7 @@ namespace SimpleTowerDefense.Game
         void FinishMatch()
         {
             _playing = false;
+            _paused = false;
             bool won = _match.Result == MatchResult.Won;
             if (catalog != null && _music != null)
             {
@@ -124,10 +150,11 @@ namespace SimpleTowerDefense.Game
             }
             if (won)
             {
-                int unlocked = Mathf.Max(1, PlayerPrefs.GetInt(UnlockedKey, 1));
-                if (_levelIndex + 1 >= unlocked && unlocked < Campaign.LevelCount)
+                int unlocked = CampaignProgress.ClampUnlocked(PlayerPrefs.GetInt(UnlockedKey, 1), Campaign.LevelCount);
+                int next = CampaignProgress.AfterWin(unlocked, _levelIndex, Campaign.LevelCount);
+                if (next != unlocked)
                 {
-                    PlayerPrefs.SetInt(UnlockedKey, unlocked + 1);
+                    PlayerPrefs.SetInt(UnlockedKey, next);
                     PlayerPrefs.Save();
                 }
             }
@@ -135,23 +162,34 @@ namespace SimpleTowerDefense.Game
             _notice = won ? "Победа" : "Поражение";
             _commandBar.SetActive(false);
             _endTitle.text = _notice;
+            Ink(_endTitle);
             _endPanel.SetActive(true);
             RefreshHud();
         }
 
         void ReadPointer()
         {
-            if (_camera == null || !Pressed(out Vector2 screen) || OverUi())
+            if (_camera == null || !Pressed(out Vector2 screen) || OverUi(screen))
                 return;
 
-            Vector3 world = _camera.ScreenToWorldPoint(new Vector3(screen.x, screen.y, 10f));
+            float depth = Mathf.Abs(_camera.transform.position.z);
+            if (depth < 0.01f)
+                depth = 10f;
+            Vector3 world = _camera.ScreenToWorldPoint(new Vector3(screen.x, screen.y, depth));
             var cell = new Cell(Mathf.FloorToInt(world.x), Mathf.FloorToInt(world.y));
             int towerIndex = TowerAt(cell);
             if (towerIndex >= 0)
             {
                 _selectedTower = towerIndex;
+                _buildId = null;
                 Click();
                 RefreshHud();
+                return;
+            }
+
+            if (string.IsNullOrEmpty(_buildId))
+            {
+                _selectedTower = -1;
                 return;
             }
 
@@ -159,6 +197,7 @@ namespace SimpleTowerDefense.Game
             if (result == ActionResult.Ok)
             {
                 _selectedTower = _match.Towers.Count - 1;
+                _buildId = null;
                 if (catalog != null)
                     Play(catalog.place);
                 _notice = "";
@@ -241,6 +280,126 @@ namespace SimpleTowerDefense.Game
                 _towers[i].Sync(_match.Towers[i], catalog, i == _selectedTower);
         }
 
+        const int MenuWidth = 18;
+        const int MenuHeight = 10;
+
+        void BuildMenuScene()
+        {
+            ClearBoard();
+            Sprite grass = catalog != null && catalog.grass != null ? catalog.grass : _pixel;
+            Sprite roadSprite = catalog != null ? catalog.road : null;
+            Sprite gate = catalog != null ? catalog.gate : null;
+            Sprite tree = catalog != null ? catalog.tree : null;
+            for (int y = 0; y < MenuHeight; y++)
+            {
+                for (int x = 0; x < MenuWidth; x++)
+                    Put(grass, new Vector3(x + 0.5f, y + 0.5f, 0f), 0, 1.01f);
+            }
+
+            int roadY = 0;
+            for (int x = 0; x < MenuWidth; x++)
+            {
+                Vector3 pos = new Vector3(x + 0.5f, roadY + 0.5f, 0f);
+                SpriteRenderer road = Put(roadSprite, pos, 1, 1f);
+                if (road != null)
+                    road.transform.up = Vector3.right;
+            }
+
+            if (gate != null)
+            {
+                Vector3 gatePos = new Vector3(MenuWidth - 0.3f, roadY + 0.5f, 0f);
+                SpriteRenderer gateRenderer = Put(gate, gatePos, 4, 1f);
+                if (gateRenderer != null)
+                {
+                    gateRenderer.transform.up = Vector3.right;
+                    FitInside(gateRenderer.transform, gate, 1.05f, 0.72f);
+                }
+            }
+
+            Cell[] trees =
+            {
+                new Cell(0, 8), new Cell(2, 8), new Cell(3, 6), new Cell(0, 4), new Cell(4, 3),
+                new Cell(15, 8), new Cell(17, 7), new Cell(14, 5), new Cell(17, 4), new Cell(13, 3)
+            };
+            for (int i = 0; i < trees.Length; i++)
+                Put(tree, Center(trees[i]), 3, 1.45f);
+
+            PlaceMenuTower(Campaign.Ballista, new Vector3(2.4f, 4.4f, 0f), new Vector3(4.2f, 0.5f, 0f), 2);
+            PlaceMenuTower(Campaign.Portal, new Vector3(15.4f, 4.4f, 0f), new Vector3(13.6f, 0.5f, 0f), 2);
+            PlaceMenuEnemy(Campaign.Leafbug, new Vector3(1.6f, 0.5f, 0f), false);
+            PlaceMenuEnemy(Campaign.Firebug, new Vector3(5.2f, 0.5f, 0f), false);
+            PlaceMenuEnemy(Campaign.Scorpion, new Vector3(12.6f, 0.5f, 0f), false);
+            PlaceMenuEnemy(Campaign.Crab, new Vector3(15.4f, 0.48f, 0f), false);
+            FrameMenu();
+        }
+
+        void FrameMenu()
+        {
+            if (_camera == null)
+                return;
+            _camera.orthographic = true;
+            float aspect = Mathf.Max(0.5f, _camera.aspect);
+            BoardFraming.Compute(MenuWidth, MenuHeight, aspect, out float size, out float cameraY);
+            _camera.transform.position = new Vector3(MenuWidth * 0.5f, cameraY, -10f);
+            _camera.orthographicSize = size;
+            _camera.backgroundColor = new Color(0.12f, 0.28f, 0.14f);
+        }
+
+        void PlaceMenuTower(string id, Vector3 position, Vector3 aim, int rankIndex)
+        {
+            TowerArt art = catalog != null ? catalog.FindTower(id) : null;
+            var root = new GameObject(id);
+            root.transform.SetParent(_board, false);
+            root.transform.position = position;
+            var baseRenderer = root.AddComponent<SpriteRenderer>();
+            baseRenderer.sortingOrder = 10;
+            UseSprite(baseRenderer);
+            Sprite baseSprite = null;
+            if (art != null && art.bases != null && rankIndex >= 0 && rankIndex < art.bases.Length)
+                baseSprite = art.bases[rankIndex];
+            baseRenderer.sprite = baseSprite != null ? baseSprite : _pixel;
+            if (baseSprite == null)
+                baseRenderer.color = id == Campaign.Portal ? new Color(0.55f, 0.35f, 0.85f) : new Color(0.55f, 0.4f, 0.25f);
+            Fit(root.transform, baseRenderer.sprite, 2.05f);
+
+            Sprite[] weapon = null;
+            if (art != null && art.ranks != null && rankIndex >= 0 && rankIndex < art.ranks.Length && art.ranks[rankIndex] != null)
+                weapon = art.ranks[rankIndex].weapon;
+            if (weapon == null || weapon.Length == 0)
+                return;
+
+            var weaponObject = new GameObject("Weapon");
+            weaponObject.transform.SetParent(root.transform, false);
+            weaponObject.transform.localPosition = new Vector3(0f, 0.9f, 0f);
+            var weaponRenderer = weaponObject.AddComponent<SpriteRenderer>();
+            weaponRenderer.sortingOrder = 11;
+            UseSprite(weaponRenderer);
+            weaponObject.AddComponent<FrameLoop>().Play(weapon, 10f, true);
+            Vector3 delta = aim - position;
+            if (delta.sqrMagnitude > 0.001f)
+                weaponObject.transform.up = delta;
+        }
+
+        void PlaceMenuEnemy(string id, Vector3 position, bool faceLeft)
+        {
+            EnemyArt art = catalog != null ? catalog.FindEnemy(id) : null;
+            var root = new GameObject(id);
+            root.transform.SetParent(_board, false);
+            root.transform.position = position;
+            var renderer = root.AddComponent<SpriteRenderer>();
+            renderer.sortingOrder = 20;
+            UseSprite(renderer);
+            Sprite[] frames = art != null && art.side != null && art.side.Length > 0 ? art.side : null;
+            renderer.sprite = frames != null ? frames[0] : _pixel;
+            renderer.flipX = faceLeft;
+            if (frames == null)
+                renderer.color = new Color(0.85f, 0.35f, 0.2f);
+            float height = id == Campaign.Firebug ? 1.05f : 1.15f;
+            Fit(root.transform, renderer.sprite, height);
+            if (frames != null)
+                root.AddComponent<FrameLoop>().Play(frames, art.framesPerSecond, true);
+        }
+
         void BuildBoard()
         {
             ClearBoard();
@@ -253,18 +412,17 @@ namespace SimpleTowerDefense.Game
             Sprite roadSprite = catalog != null ? catalog.road : null;
             Sprite gate = catalog != null ? catalog.gate : null;
             Sprite tree = catalog != null ? catalog.tree : null;
-            Sprite[] water = catalog != null ? catalog.water : null;
             for (int y = 0; y < level.Height; y++)
             {
                 for (int x = 0; x < level.Width; x++)
-                    Put(grass, new Vector3(x + 0.5f, y + 0.5f, 0f), 0, 1f);
+                    Put(grass, new Vector3(x + 0.5f, y + 0.5f, 0f), 0, 1.01f);
             }
 
             for (int i = 0; i < level.Water.Length; i++)
             {
-                var view = Put(First(water), Center(level.Water[i]), 2, 1f);
-                if (view != null && water != null && water.Length > 1)
-                    view.gameObject.AddComponent<FrameLoop>().Play(water, 8f, true);
+                SpriteRenderer pond = Put(_pixel, Center(level.Water[i]), 2, 1f);
+                if (pond != null)
+                    pond.color = new Color(0.45f, 0.78f, 0.74f);
             }
 
             for (int i = 0; i < level.Path.Length; i++)
@@ -278,8 +436,22 @@ namespace SimpleTowerDefense.Game
                 }
             }
 
-            if (level.Path.Length > 0)
-                Put(gate, Center(level.Path[level.Path.Length - 1]), 4, 1.4f);
+            if (level.Path.Length > 0 && gate != null)
+            {
+                Cell end = level.Path[level.Path.Length - 1];
+                Vector3 exit = Vector3.right;
+                if (level.Path.Length > 1)
+                {
+                    Cell before = level.Path[level.Path.Length - 2];
+                    exit = new Vector3(end.X - before.X, end.Y - before.Y, 0f);
+                }
+                SpriteRenderer gateRenderer = Put(gate, Center(end) + exit * 0.2f, 4, 1f);
+                if (gateRenderer != null)
+                {
+                    gateRenderer.transform.up = exit;
+                    FitInside(gateRenderer.transform, gate, 1.05f, 0.72f);
+                }
+            }
 
             for (int i = 0; i < level.Trees.Length; i++)
                 Put(tree, Center(level.Trees[i]), 3, 1.1f);
@@ -287,15 +459,15 @@ namespace SimpleTowerDefense.Game
 
         void FrameCamera()
         {
-            if (_camera == null)
+            if (_camera == null || _match == null)
                 return;
             LevelSpec level = _match.Level;
             _camera.orthographic = true;
-            _camera.transform.position = new Vector3(level.Width * 0.5f, level.Height * 0.5f, -10f);
             float aspect = Mathf.Max(0.5f, _camera.aspect);
-            float size = Mathf.Max(level.Height * 0.55f, level.Width * 0.55f / aspect);
+            BoardFraming.Compute(level.Width, level.Height, aspect, out float size, out float cameraY);
+            _camera.transform.position = new Vector3(level.Width * 0.5f, cameraY, -10f);
             _camera.orthographicSize = size;
-            _camera.backgroundColor = new Color(0.18f, 0.38f, 0.18f);
+            _camera.backgroundColor = new Color(0.12f, 0.28f, 0.14f);
         }
 
         void RefreshHud()
@@ -304,9 +476,28 @@ namespace SimpleTowerDefense.Game
                 return;
             _goldText.text = "Золото " + _match.Gold;
             _livesText.text = "Жизни " + _match.Lives;
-            int wave = Mathf.Max(1, _match.CurrentWave);
-            _waveText.text = "Волна " + wave + "/" + Mathf.Max(1, _match.WaveCount);
-            _noticeText.text = _notice;
+            bool preparing = _playing && _match.IsPreparing;
+            if (_fightButton != null)
+                _fightButton.gameObject.SetActive(preparing);
+            if (preparing)
+                _waveText.text = "Старт через " + Mathf.CeilToInt(_match.PreparationRemaining);
+            else
+            {
+                int wave = Mathf.Max(1, _match.CurrentWave);
+                _waveText.text = "Волна " + wave + "/" + Mathf.Max(1, _match.WaveCount);
+            }
+            _noticeText.text = _notice ?? "";
+            if (_noticePlate != null)
+                _noticePlate.SetActive(!string.IsNullOrEmpty(_notice));
+            if (_buildBar != null)
+                _buildBar.gameObject.SetActive(_playing && _match.Result == MatchResult.Playing);
+            if (_pauseButton != null)
+            {
+                _pauseButton.gameObject.SetActive(_playing && _match.Result == MatchResult.Playing);
+                if (_pauseLabel != null)
+                    _pauseLabel.text = _paused ? ">" : "II";
+            }
+            RefreshBuildSelection();
             if (!_playing)
                 return;
             bool show = _selectedTower >= 0 && _selectedTower < _match.Towers.Count;
@@ -315,8 +506,15 @@ namespace SimpleTowerDefense.Game
                 return;
             SimTower tower = _match.Towers[_selectedTower];
             string title = tower.StatsId == Campaign.Portal ? "Портал" : "Баллиста";
-            string next = tower.Rank >= 3 ? "Максимум" : "Улучшить за " + tower.UpgradeCost;
-            _commandText.text = title + "  " + tower.Rank + "   " + next + "    Продать за " + (tower.Invested / 2);
+            _commandText.text = title + "   ·   уровень " + tower.Rank;
+            bool maxed = tower.Rank >= 3;
+            _upgradeLabel.text = maxed ? "Максимум" : "Улучшить  " + tower.UpgradeCost;
+            _upgradeLabel.color = maxed ? UiChrome.Ink : UiChrome.Cream;
+            _upgradeButton.interactable = !maxed;
+            Image upgradeImage = _upgradeButton.GetComponent<Image>();
+            if (upgradeImage != null)
+                upgradeImage.sprite = maxed ? UiChrome.ButtonMuted : UiChrome.Button;
+            _sellLabel.text = "Продать  " + (tower.Invested / 2);
         }
 
         void RebuildMenu()
@@ -324,45 +522,163 @@ namespace SimpleTowerDefense.Game
             for (int i = _menu.transform.childCount - 1; i >= 0; i--)
                 Destroy(_menu.transform.GetChild(i).gameObject);
 
-            Label(_menu.transform, "Уровни", 42, new Vector2(0.5f, 0.86f), new Vector2(600f, 70f));
-            int unlocked = Mathf.Max(1, PlayerPrefs.GetInt(UnlockedKey, 1));
+            var card = new GameObject("Card");
+            card.transform.SetParent(_menu.transform, false);
+            var cardRect = card.AddComponent<RectTransform>();
+            cardRect.anchorMin = new Vector2(0.5f, 0f);
+            cardRect.anchorMax = new Vector2(0.5f, 1f);
+            cardRect.pivot = new Vector2(0.5f, 0.5f);
+            cardRect.anchoredPosition = Vector2.zero;
+            cardRect.sizeDelta = new Vector2(560f, -72f);
+            var cardImage = card.AddComponent<Image>();
+            cardImage.sprite = UiChrome.Panel;
+            cardImage.type = Image.Type.Sliced;
+            cardImage.raycastTarget = false;
+            var layout = card.AddComponent<VerticalLayoutGroup>();
+            layout.padding = new RectOffset(24, 24, 18, 18);
+            layout.spacing = 8f;
+            layout.childAlignment = TextAnchor.UpperCenter;
+            layout.childControlWidth = true;
+            layout.childControlHeight = true;
+            layout.childForceExpandWidth = true;
+            layout.childForceExpandHeight = false;
+
+            var titleRow = new GameObject("Title");
+            titleRow.transform.SetParent(card.transform, false);
+            var titleLayout = titleRow.AddComponent<LayoutElement>();
+            titleLayout.preferredHeight = 56f;
+            titleLayout.minHeight = 44f;
+            titleLayout.flexibleHeight = 0f;
+            Text title = StretchText(titleRow.transform, 36, new Vector2(10f, 2f));
+            title.text = "Оборона ворот";
+            Ink(title);
+
+            int unlocked = CampaignProgress.ClampUnlocked(PlayerPrefs.GetInt(UnlockedKey, 1), Campaign.LevelCount);
             for (int i = 0; i < Campaign.LevelCount; i++)
             {
                 int index = i;
                 bool open = i < unlocked;
                 string caption = open ? (i + 1) + ". " + Campaign.GetLevel(i).Name : (i + 1) + ". Закрыто";
-                Button button = MakeButton(_menu.transform, caption, open);
-                RectTransform rect = button.GetComponent<RectTransform>();
-                rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.72f - i * 0.09f);
-                rect.sizeDelta = new Vector2(420f, 64f);
+                Button button = MakeButton(card.transform, caption, open);
+                var element = button.gameObject.AddComponent<LayoutElement>();
+                element.preferredHeight = 52f;
+                element.minHeight = 40f;
+                element.flexibleHeight = 1f;
                 if (open)
                     button.onClick.AddListener(() => { Click(); StartLevel(index); });
             }
+
+            Button reset = MakeIconButton(_menu.transform, "*", AskResetCampaign);
+            PlaceCorner(reset.GetComponent<RectTransform>(), new Vector2(1f, 0f), new Vector2(-18f, 18f), new Vector2(64f, 64f));
         }
 
         void RebuildBuildBar()
         {
             for (int i = _buildBar.childCount - 1; i >= 0; i--)
                 Destroy(_buildBar.GetChild(i).gameObject);
+            _buildButtons.Clear();
 
             string[] ids = _match.Level.AllowedTowers;
             for (int i = 0; i < ids.Length; i++)
             {
                 string id = ids[i];
                 TowerStats stats = _match.Level.Towers[id];
-                string title = id == Campaign.Portal ? "Портал " + stats.Cost : "Баллиста " + stats.Cost;
+                string title = id == Campaign.Portal ? "Портал  " + stats.Cost : "Баллиста  " + stats.Cost;
                 Button button = MakeButton(_buildBar, title, true);
                 RectTransform rect = button.GetComponent<RectTransform>();
-                rect.anchorMin = new Vector2(i * 0.5f, 0f);
-                rect.anchorMax = new Vector2(i * 0.5f + 0.5f, 1f);
-                rect.offsetMin = new Vector2(8f, 8f);
-                rect.offsetMax = new Vector2(-8f, -8f);
+                rect.anchorMin = rect.anchorMax = new Vector2(0f, 0f);
+                rect.pivot = new Vector2(0f, 0f);
+                rect.anchoredPosition = new Vector2(24f + i * 256f, 22f);
+                rect.sizeDelta = new Vector2(244f, 72f);
+                _buildButtons.Add(button);
                 button.onClick.AddListener(() =>
                 {
                     _buildId = id;
+                    _selectedTower = -1;
                     Click();
+                    RefreshHud();
                 });
             }
+
+            RefreshBuildSelection();
+        }
+
+        void RefreshBuildSelection()
+        {
+            if (_match == null)
+                return;
+            string[] ids = _match.Level.AllowedTowers;
+            for (int i = 0; i < _buildButtons.Count; i++)
+            {
+                Image image = _buildButtons[i].GetComponent<Image>();
+                if (image == null)
+                    continue;
+                bool selected = !string.IsNullOrEmpty(_buildId) && i < ids.Length && ids[i] == _buildId;
+                image.sprite = selected ? UiChrome.ButtonActive : UiChrome.Button;
+            }
+        }
+
+        void TogglePause()
+        {
+            if (!_playing || _match == null || _match.Result != MatchResult.Playing)
+                return;
+            Click();
+            _paused = !_paused;
+            RefreshHud();
+        }
+
+        void AskRestartLevel()
+        {
+            if (!_playing)
+                return;
+            Click();
+            ShowConfirm(
+                "Перезапустить уровень",
+                "Текущая попытка будет потеряна. Начать уровень заново?",
+                () => StartLevel(_levelIndex));
+        }
+
+        void AskResetCampaign()
+        {
+            Click();
+            ShowConfirm(
+                "Начать кампанию заново",
+                "Весь прогресс кампании будет потерян. Продолжить?",
+                ResetCampaign);
+        }
+
+        void ResetCampaign()
+        {
+            PlayerPrefs.SetInt(UnlockedKey, CampaignProgress.ResetValue());
+            PlayerPrefs.Save();
+            RebuildMenu();
+        }
+
+        void ShowConfirm(string title, string body, System.Action action)
+        {
+            if (_confirmPanel == null)
+                return;
+            _confirmTitle.text = title;
+            _confirmBody.text = body;
+            Ink(_confirmTitle);
+            Ink(_confirmBody);
+            _confirmAction = action;
+            _confirmPanel.SetActive(true);
+        }
+
+        void HideConfirm()
+        {
+            if (_confirmPanel != null)
+                _confirmPanel.SetActive(false);
+            _confirmAction = null;
+        }
+
+        void AcceptConfirm()
+        {
+            System.Action action = _confirmAction;
+            HideConfirm();
+            if (action != null)
+                action();
         }
 
         void UpgradeSelected()
@@ -536,6 +852,18 @@ namespace SimpleTowerDefense.Game
             target.localScale = new Vector3(scale, scale, 1f);
         }
 
+        static void FitInside(Transform target, Sprite sprite, float maxWidth, float maxHeight)
+        {
+            if (sprite == null)
+                return;
+            float width = sprite.rect.width / sprite.pixelsPerUnit;
+            float height = sprite.rect.height / sprite.pixelsPerUnit;
+            float scaleW = width > 0.01f ? maxWidth / width : 1f;
+            float scaleH = height > 0.01f ? maxHeight / height : 1f;
+            float scale = Mathf.Min(scaleW, scaleH);
+            target.localScale = new Vector3(scale, scale, 1f);
+        }
+
         static Vector3 Center(Cell cell)
         {
             return new Vector3(cell.X + 0.5f, cell.Y + 0.5f, 0f);
@@ -582,54 +910,177 @@ namespace SimpleTowerDefense.Game
             var scaler = canvasObject.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920f, 1080f);
+            scaler.matchWidthOrHeight = 0.5f;
             canvasObject.AddComponent<GraphicRaycaster>();
 
+            var safe = new GameObject("Safe");
+            safe.transform.SetParent(canvasObject.transform, false);
+            Stretch(safe.AddComponent<RectTransform>());
+            safe.AddComponent<SafeArea>();
+
             _menu = new GameObject("Menu");
-            _menu.transform.SetParent(canvasObject.transform, false);
+            _menu.transform.SetParent(safe.transform, false);
             Stretch(_menu.AddComponent<RectTransform>());
 
             _hud = new GameObject("Hud");
-            _hud.transform.SetParent(canvasObject.transform, false);
+            _hud.transform.SetParent(safe.transform, false);
             Stretch(_hud.AddComponent<RectTransform>());
-            _goldText = Label(_hud.transform, "", 32, new Vector2(0.16f, 0.95f), new Vector2(360f, 50f));
-            _livesText = Label(_hud.transform, "", 32, new Vector2(0.4f, 0.95f), new Vector2(280f, 50f));
-            _waveText = Label(_hud.transform, "", 32, new Vector2(0.64f, 0.95f), new Vector2(280f, 50f));
-            _noticeText = Label(_hud.transform, "", 28, new Vector2(0.5f, 0.88f), new Vector2(700f, 44f));
+
+            var top = new GameObject("Top");
+            top.transform.SetParent(_hud.transform, false);
+            var topRect = top.AddComponent<RectTransform>();
+            topRect.anchorMin = new Vector2(0f, 1f);
+            topRect.anchorMax = new Vector2(1f, 1f);
+            topRect.pivot = new Vector2(0.5f, 1f);
+            topRect.anchoredPosition = new Vector2(0f, -12f);
+            topRect.sizeDelta = new Vector2(-32f, 68f);
+            var topLayout = top.AddComponent<HorizontalLayoutGroup>();
+            topLayout.spacing = 12f;
+            topLayout.childAlignment = TextAnchor.MiddleCenter;
+            topLayout.childControlWidth = true;
+            topLayout.childControlHeight = true;
+            topLayout.childForceExpandWidth = false;
+            topLayout.childForceExpandHeight = true;
+            _goldText = MakeStat(top.transform, "Gold");
+            _livesText = MakeStat(top.transform, "Lives");
+            _waveText = MakeStat(top.transform, "Wave");
+            _pauseButton = MakeIconButton(top.transform, "II", TogglePause);
+            _pauseLabel = _pauseButton.GetComponentInChildren<Text>();
+            var pauseLayout = _pauseButton.gameObject.AddComponent<LayoutElement>();
+            pauseLayout.preferredWidth = 72f;
+            pauseLayout.minWidth = 64f;
+            pauseLayout.flexibleWidth = 0f;
+            Button restart = MakeIconButton(top.transform, "R", AskRestartLevel);
+            var restartLayout = restart.gameObject.AddComponent<LayoutElement>();
+            restartLayout.preferredWidth = 72f;
+            restartLayout.minWidth = 64f;
+            restartLayout.flexibleWidth = 0f;
+            Button levels = MakeButton(top.transform, "Уровни", true);
+            var levelsLayout = levels.gameObject.AddComponent<LayoutElement>();
+            levelsLayout.preferredWidth = 180f;
+            levelsLayout.minWidth = 140f;
+            levelsLayout.flexibleWidth = 0f;
+            levels.onClick.AddListener(() => { Click(); ShowMenu(); });
+
+            _noticePlate = new GameObject("Notice");
+            _noticePlate.transform.SetParent(_hud.transform, false);
+            var noticeRect = _noticePlate.AddComponent<RectTransform>();
+            noticeRect.anchorMin = noticeRect.anchorMax = new Vector2(0.5f, 1f);
+            noticeRect.pivot = new Vector2(0.5f, 1f);
+            noticeRect.anchoredPosition = new Vector2(0f, -104f);
+            noticeRect.sizeDelta = new Vector2(680f, 64f);
+            var noticeImage = _noticePlate.AddComponent<Image>();
+            noticeImage.sprite = UiChrome.Panel;
+            noticeImage.type = Image.Type.Sliced;
+            noticeImage.raycastTarget = false;
+            _noticeText = StretchText(_noticePlate.transform, 24, new Vector2(20f, 8f));
+            Ink(_noticeText);
+            _noticePlate.SetActive(false);
 
             var bar = new GameObject("Build");
             bar.transform.SetParent(_hud.transform, false);
             _buildBar = bar.AddComponent<RectTransform>();
-            _buildBar.anchorMin = new Vector2(0.05f, 0f);
-            _buildBar.anchorMax = new Vector2(0.55f, 0f);
+            _buildBar.anchorMin = new Vector2(0f, 0f);
+            _buildBar.anchorMax = new Vector2(0f, 0f);
             _buildBar.pivot = new Vector2(0f, 0f);
-            _buildBar.sizeDelta = new Vector2(0f, 90f);
-            _buildBar.anchoredPosition = new Vector2(0f, 16f);
+            _buildBar.anchoredPosition = Vector2.zero;
+            _buildBar.sizeDelta = new Vector2(560f, 110f);
 
             _commandBar = new GameObject("Commands");
             _commandBar.transform.SetParent(_hud.transform, false);
             var commandRect = _commandBar.AddComponent<RectTransform>();
-            commandRect.anchorMin = new Vector2(0.58f, 0f);
-            commandRect.anchorMax = new Vector2(0.98f, 0f);
+            commandRect.anchorMin = commandRect.anchorMax = new Vector2(1f, 0f);
             commandRect.pivot = new Vector2(1f, 0f);
-            commandRect.sizeDelta = new Vector2(0f, 110f);
-            commandRect.anchoredPosition = new Vector2(0f, 12f);
-            _commandText = Label(_commandBar.transform, "", 24, new Vector2(0.5f, 0.75f), new Vector2(700f, 40f));
-            Button upgrade = MakeButton(_commandBar.transform, "Улучшить", true);
-            RectTransform upgradeRect = upgrade.GetComponent<RectTransform>();
-            upgradeRect.anchorMin = upgradeRect.anchorMax = new Vector2(0.28f, 0.28f);
-            upgradeRect.anchoredPosition = Vector2.zero;
-            upgrade.onClick.AddListener(UpgradeSelected);
+            commandRect.anchoredPosition = new Vector2(-24f, 18f);
+            commandRect.sizeDelta = new Vector2(520f, 140f);
+            var commandImage = _commandBar.AddComponent<Image>();
+            commandImage.sprite = UiChrome.Panel;
+            commandImage.type = Image.Type.Sliced;
+            commandImage.raycastTarget = false;
+            _commandText = StretchText(_commandBar.transform, 24, new Vector2(18f, 8f));
+            var commandTextRect = _commandText.rectTransform;
+            commandTextRect.anchorMin = new Vector2(0f, 1f);
+            commandTextRect.anchorMax = new Vector2(1f, 1f);
+            commandTextRect.pivot = new Vector2(0.5f, 1f);
+            commandTextRect.anchoredPosition = new Vector2(0f, -16f);
+            commandTextRect.sizeDelta = new Vector2(-40f, 36f);
+            Ink(_commandText);
+            _upgradeButton = MakeButton(_commandBar.transform, "Улучшить", true);
+            _upgradeLabel = _upgradeButton.GetComponentInChildren<Text>();
+            PlaceCorner(_upgradeButton.GetComponent<RectTransform>(), new Vector2(0f, 0f), new Vector2(18f, 16f), new Vector2(230f, 60f));
+            _upgradeButton.onClick.AddListener(UpgradeSelected);
             Button sell = MakeButton(_commandBar.transform, "Продать", true);
-            RectTransform sellRect = sell.GetComponent<RectTransform>();
-            sellRect.anchorMin = sellRect.anchorMax = new Vector2(0.72f, 0.28f);
-            sellRect.anchoredPosition = Vector2.zero;
+            _sellLabel = sell.GetComponentInChildren<Text>();
+            PlaceCorner(sell.GetComponent<RectTransform>(), new Vector2(1f, 0f), new Vector2(-18f, 16f), new Vector2(230f, 60f));
             sell.onClick.AddListener(SellSelected);
-            Button levels = MakeButton(_hud.transform, "Уровни", true);
-            RectTransform levelsRect = levels.GetComponent<RectTransform>();
-            levelsRect.anchorMin = levelsRect.anchorMax = new Vector2(0.9f, 0.95f);
-            levelsRect.sizeDelta = new Vector2(180f, 52f);
-            levels.onClick.AddListener(() => { Click(); ShowMenu(); });
+
+            _fightButton = MakeButton(_hud.transform, "В бой", true);
+            RectTransform fightRect = _fightButton.GetComponent<RectTransform>();
+            fightRect.anchorMin = fightRect.anchorMax = new Vector2(0.5f, 0f);
+            fightRect.pivot = new Vector2(0.5f, 0.5f);
+            fightRect.anchoredPosition = new Vector2(0f, 58f);
+            fightRect.sizeDelta = new Vector2(280f, 72f);
+            _fightButton.onClick.AddListener(SkipPreparation);
+            _fightButton.gameObject.SetActive(false);
             BuildEndPanel();
+            BuildConfirmPanel(safe.transform);
+        }
+
+        void SkipPreparation()
+        {
+            if (_match == null)
+                return;
+            Click();
+            _match.SkipPreparation();
+            RefreshHud();
+        }
+
+        public void DebugStartLevel(int index)
+        {
+            StartLevel(index);
+        }
+
+        public void DebugSkipPreparation()
+        {
+            if (_match != null)
+                _match.SkipPreparation();
+        }
+
+        public void DebugReframe()
+        {
+            if (_camera == null)
+                _camera = Camera.main;
+            if (_camera != null)
+                _camera.aspect = 16f / 9f;
+            if (_match != null)
+                FrameCamera();
+            else
+                FrameMenu();
+        }
+
+        public void DebugPlaceAndSelect()
+        {
+            if (_match == null)
+                return;
+            _buildId = _match.Level.AllowedTowers[0];
+            if (!LevelBuild.TryFindOpenCell(_match.Level, out Cell cell))
+                return;
+            if (_match.TryPlace(_buildId, cell) != ActionResult.Ok)
+                return;
+            _selectedTower = _match.Towers.Count - 1;
+            _buildId = null;
+            RefreshHud();
+        }
+
+        public void DebugShowResult(bool won)
+        {
+            _playing = false;
+            _endTitle.text = won ? "Победа" : "Поражение";
+            Ink(_endTitle);
+            _endPanel.SetActive(true);
+            _fightButton.gameObject.SetActive(false);
+            _buildBar.gameObject.SetActive(false);
+            _commandBar.SetActive(false);
         }
 
         void BuildEndPanel()
@@ -638,22 +1089,69 @@ namespace SimpleTowerDefense.Game
             _endPanel.transform.SetParent(_hud.transform, false);
             var rect = _endPanel.AddComponent<RectTransform>();
             rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
-            rect.sizeDelta = new Vector2(520f, 240f);
+            rect.sizeDelta = new Vector2(600f, 250f);
             var image = _endPanel.AddComponent<Image>();
-            image.sprite = _pixel;
-            image.color = new Color(0.05f, 0.1f, 0.05f, 0.92f);
-            _endTitle = Label(_endPanel.transform, "", 40, new Vector2(0.5f, 0.72f), new Vector2(480f, 70f));
+            image.sprite = UiChrome.Panel;
+            image.type = Image.Type.Sliced;
+            _endTitle = StretchText(_endPanel.transform, 40, new Vector2(24f, 8f));
+            var titleRect = _endTitle.rectTransform;
+            titleRect.anchorMin = new Vector2(0f, 1f);
+            titleRect.anchorMax = new Vector2(1f, 1f);
+            titleRect.pivot = new Vector2(0.5f, 1f);
+            titleRect.anchoredPosition = new Vector2(0f, -22f);
+            titleRect.sizeDelta = new Vector2(-48f, 72f);
+            Ink(_endTitle);
             Button again = MakeButton(_endPanel.transform, "Заново", true);
-            RectTransform againRect = again.GetComponent<RectTransform>();
-            againRect.anchorMin = againRect.anchorMax = new Vector2(0.28f, 0.28f);
-            againRect.sizeDelta = new Vector2(200f, 56f);
+            PlaceCorner(again.GetComponent<RectTransform>(), new Vector2(0f, 0f), new Vector2(28f, 24f), new Vector2(250f, 64f));
             again.onClick.AddListener(() => { Click(); StartLevel(_levelIndex); });
             Button back = MakeButton(_endPanel.transform, "К уровням", true);
-            RectTransform backRect = back.GetComponent<RectTransform>();
-            backRect.anchorMin = backRect.anchorMax = new Vector2(0.72f, 0.28f);
-            backRect.sizeDelta = new Vector2(200f, 56f);
+            PlaceCorner(back.GetComponent<RectTransform>(), new Vector2(1f, 0f), new Vector2(-28f, 24f), new Vector2(250f, 64f));
             back.onClick.AddListener(() => { Click(); ShowMenu(); });
             _endPanel.SetActive(false);
+        }
+
+        void BuildConfirmPanel(Transform parent)
+        {
+            _confirmPanel = new GameObject("Confirm");
+            _confirmPanel.transform.SetParent(parent, false);
+            Stretch(_confirmPanel.AddComponent<RectTransform>());
+            var dim = _confirmPanel.AddComponent<Image>();
+            dim.sprite = _pixel;
+            dim.color = new Color(0f, 0f, 0f, 0.45f);
+            dim.raycastTarget = true;
+
+            var box = new GameObject("Box");
+            box.transform.SetParent(_confirmPanel.transform, false);
+            var boxRect = box.AddComponent<RectTransform>();
+            boxRect.anchorMin = boxRect.anchorMax = new Vector2(0.5f, 0.5f);
+            boxRect.sizeDelta = new Vector2(640f, 300f);
+            var boxImage = box.AddComponent<Image>();
+            boxImage.sprite = UiChrome.Panel;
+            boxImage.type = Image.Type.Sliced;
+
+            _confirmTitle = StretchText(box.transform, 32, new Vector2(24f, 8f));
+            var titleRect = _confirmTitle.rectTransform;
+            titleRect.anchorMin = new Vector2(0f, 1f);
+            titleRect.anchorMax = new Vector2(1f, 1f);
+            titleRect.pivot = new Vector2(0.5f, 1f);
+            titleRect.anchoredPosition = new Vector2(0f, -20f);
+            titleRect.sizeDelta = new Vector2(-40f, 56f);
+
+            _confirmBody = StretchText(box.transform, 24, new Vector2(28f, 8f));
+            var bodyRect = _confirmBody.rectTransform;
+            bodyRect.anchorMin = new Vector2(0f, 0.5f);
+            bodyRect.anchorMax = new Vector2(1f, 0.5f);
+            bodyRect.pivot = new Vector2(0.5f, 0.5f);
+            bodyRect.anchoredPosition = new Vector2(0f, 18f);
+            bodyRect.sizeDelta = new Vector2(-48f, 100f);
+
+            Button yes = MakeButton(box.transform, "Да", true);
+            PlaceCorner(yes.GetComponent<RectTransform>(), new Vector2(0f, 0f), new Vector2(28f, 24f), new Vector2(250f, 64f));
+            yes.onClick.AddListener(() => { Click(); AcceptConfirm(); });
+            Button no = MakeButton(box.transform, "Нет", true);
+            PlaceCorner(no.GetComponent<RectTransform>(), new Vector2(1f, 0f), new Vector2(-28f, 24f), new Vector2(250f, 64f));
+            no.onClick.AddListener(() => { Click(); HideConfirm(); });
+            _confirmPanel.SetActive(false);
         }
 
         void Click()
@@ -681,20 +1179,98 @@ namespace SimpleTowerDefense.Game
             return label;
         }
 
+        Text MakeStat(Transform parent, string name)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            var image = go.AddComponent<Image>();
+            image.sprite = UiChrome.Panel;
+            image.type = Image.Type.Sliced;
+            image.raycastTarget = false;
+            var layout = go.AddComponent<LayoutElement>();
+            layout.flexibleWidth = 1f;
+            layout.minWidth = 200f;
+            layout.preferredWidth = 280f;
+            Text text = StretchText(go.transform, 26, new Vector2(18f, 12f));
+            Ink(text);
+            return text;
+        }
+
+        static void PlaceCorner(RectTransform rect, Vector2 anchor, Vector2 position, Vector2 size)
+        {
+            rect.anchorMin = rect.anchorMax = anchor;
+            rect.pivot = anchor;
+            rect.anchoredPosition = position;
+            rect.sizeDelta = size;
+        }
+
+        static void Ink(Text text)
+        {
+            text.color = UiChrome.Ink;
+            Outline outline = text.GetComponent<Outline>();
+            if (outline != null)
+                outline.effectDistance = Vector2.zero;
+        }
+
+        Text StretchText(Transform parent, int size, Vector2 padding)
+        {
+            Text text = Label(parent, "", size, new Vector2(0.5f, 0.5f), new Vector2(100f, 40f));
+            RectTransform rect = text.rectTransform;
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = padding;
+            rect.offsetMax = new Vector2(-padding.x, -padding.y);
+            text.raycastTarget = false;
+            text.resizeTextForBestFit = true;
+            text.resizeTextMinSize = 16;
+            text.resizeTextMaxSize = size;
+            text.horizontalOverflow = HorizontalWrapMode.Wrap;
+            text.verticalOverflow = VerticalWrapMode.Truncate;
+            return text;
+        }
+
+        Button MakeIconButton(Transform parent, string glyph, UnityEngine.Events.UnityAction action)
+        {
+            Button button = MakeButton(parent, glyph, true);
+            Text text = button.GetComponentInChildren<Text>();
+            if (text != null)
+            {
+                text.fontSize = 34;
+                text.resizeTextMaxSize = 34;
+            }
+            button.onClick.AddListener(action);
+            return button;
+        }
+
         Button MakeButton(Transform parent, string caption, bool interactable)
         {
             var go = new GameObject(caption);
             go.transform.SetParent(parent, false);
             var rect = go.AddComponent<RectTransform>();
-            rect.sizeDelta = new Vector2(220f, 52f);
+            rect.sizeDelta = new Vector2(220f, 64f);
             var image = go.AddComponent<Image>();
-            image.sprite = _pixel;
-            image.color = interactable ? new Color(0.15f, 0.2f, 0.15f, 0.9f) : new Color(0.1f, 0.1f, 0.1f, 0.6f);
+            image.sprite = interactable ? UiChrome.Button : UiChrome.ButtonMuted;
+            image.type = Image.Type.Sliced;
+            image.color = Color.white;
             var button = go.AddComponent<Button>();
             button.targetGraphic = image;
             button.interactable = interactable;
-            var text = Label(go.transform, caption, 24, new Vector2(0.5f, 0.5f), new Vector2(210f, 48f));
-            text.raycastTarget = false;
+            var colors = button.colors;
+            colors.normalColor = Color.white;
+            colors.highlightedColor = new Color(1f, 0.96f, 0.86f, 1f);
+            colors.pressedColor = new Color(0.78f, 0.66f, 0.48f, 1f);
+            colors.disabledColor = Color.white;
+            colors.fadeDuration = 0.04f;
+            button.colors = colors;
+            Navigation navigation = button.navigation;
+            navigation.mode = Navigation.Mode.None;
+            button.navigation = navigation;
+            Text text = StretchText(go.transform, 26, new Vector2(16f, 10f));
+            text.text = caption;
+            text.color = interactable ? UiChrome.Cream : UiChrome.Ink;
+            Outline outline = text.GetComponent<Outline>();
+            outline.effectColor = new Color(0.16f, 0.08f, 0.02f, 0.85f);
+            outline.effectDistance = interactable ? new Vector2(1f, -1f) : Vector2.zero;
             return button;
         }
 
@@ -745,13 +1321,15 @@ namespace SimpleTowerDefense.Game
             return shader != null ? new Material(shader) : null;
         }
 
-        static bool OverUi()
+        bool OverUi(Vector2 screen)
         {
             if (EventSystem.current == null)
                 return false;
-            if (Touchscreen.current != null && Touchscreen.current.primaryTouch.press.isPressed)
-                return EventSystem.current.IsPointerOverGameObject(Touchscreen.current.primaryTouch.touchId.ReadValue());
-            return EventSystem.current.IsPointerOverGameObject();
+            var eventData = new PointerEventData(EventSystem.current);
+            eventData.position = screen;
+            _uiHits.Clear();
+            EventSystem.current.RaycastAll(eventData, _uiHits);
+            return _uiHits.Count > 0;
         }
 
         static bool Pressed(out Vector2 screen)

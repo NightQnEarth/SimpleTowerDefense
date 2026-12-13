@@ -35,16 +35,28 @@ namespace SimpleTowerDefense.EditorTools
             {
                 if (EditorApplication.isPlayingOrWillChangePlaymode)
                     return;
-                if (!IsReady())
+                if (!IsReady() || FirebugNeedsPairing())
                     Setup();
                 RepairOpenPresenter();
             };
         }
 
+        static bool FirebugNeedsPairing()
+        {
+            Sprite sprite = Named(Firebug, "r0_c0");
+            return sprite == null || sprite.rect.width < 100f;
+        }
+
+        public static void BatchReslice()
+        {
+            Setup();
+            EditorApplication.Exit(0);
+        }
+
         public static void Setup()
         {
             SliceGrid(Leafbug, 64, 64, 512, 576);
-            SliceGrid(Firebug, 64, 64, 1408, 576);
+            SlicePairedGrid(Firebug, 64, 64, 1408, 576);
             SliceGrid(Scorpion, 64, 64, 512, 576);
             SliceGrid(Crab, 64, 64, 640, 576);
             SliceGrid(Water, 448, 448, 4480, 448);
@@ -102,7 +114,7 @@ namespace SimpleTowerDefense.EditorTools
             catalog.enemies = new[]
             {
                 Enemy(Campaign.Leafbug, Leafbug, 6, 7),
-                Enemy(Campaign.Firebug, Firebug, 12, 22),
+                Enemy(Campaign.Firebug, Firebug, 6, 11),
                 Enemy(Campaign.Scorpion, Scorpion, 8, 8),
                 Enemy(Campaign.Crab, Crab, 8, 10)
             };
@@ -215,12 +227,37 @@ namespace SimpleTowerDefense.EditorTools
             SliceRects(path, rects.ToArray());
         }
 
+        static void SlicePairedGrid(string path, int cellW, int cellH, int width, int height)
+        {
+            int columns = width / cellW;
+            int rows = height / cellH;
+            int pairW = cellW * 2;
+            int frames = columns / 2;
+            var rects = new List<NamedRect>();
+            for (int row = 0; row < rows; row++)
+            {
+                int unityY = height - (row + 1) * cellH;
+                for (int frame = 0; frame < frames; frame++)
+                    rects.Add(new NamedRect("r" + row + "_c" + frame, new Rect(frame * pairW, unityY, pairW, cellH)));
+            }
+
+            SliceRects(path, rects.ToArray(), true);
+        }
+
         static void SliceRects(string path, NamedRect[] rects)
+        {
+            SliceRects(path, rects, false);
+        }
+
+        static void SliceRects(string path, NamedRect[] rects, bool force)
         {
             var importer = AssetImporter.GetAtPath(path) as TextureImporter;
             if (importer == null)
                 return;
-            if (importer.spriteImportMode == SpriteImportMode.Multiple && importer.spritesheet != null && importer.spritesheet.Length == rects.Length)
+            if (!force
+                && importer.spriteImportMode == SpriteImportMode.Multiple
+                && importer.spritesheet != null
+                && importer.spritesheet.Length == rects.Length)
                 return;
 
             var metas = new SpriteMetaData[rects.Length];

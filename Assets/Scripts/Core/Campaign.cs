@@ -68,7 +68,7 @@ namespace SimpleTowerDefense.Core
             string[] towers,
             WaveSpec[] waves)
         {
-            return new LevelSpec(name, width, height, lives, gold, path, water, trees, towers, waves, Enemies(), Towers());
+            return new LevelSpec(name, width, height, lives, gold, path, water, trees, towers, waves, Enemies(), Towers(), 15f);
         }
 
         static Cell[] Line(int x0, int y0, int x1, int y1)
@@ -107,15 +107,16 @@ namespace SimpleTowerDefense.Core
             Cell[] path = Join(Line(0, 2, 4, 2), Line(4, 2, 4, 4), Line(4, 4, 10, 4));
             return Make(
                 "Поворот",
-                12, 7, 15, 80,
+                12, 7, 5, 80,
                 path,
                 new Cell[0],
                 new[] { new Cell(1, 5), new Cell(8, 1) },
                 new[] { Ballista },
                 new[]
                 {
-                    new WaveSpec(1f, new SpawnGroup(Leafbug, 6, 1.1f)),
-                    new WaveSpec(4f, new SpawnGroup(Leafbug, 8, 0.85f))
+                    new WaveSpec(0f, new SpawnGroup(Leafbug, 8, 0.9f)),
+                    new WaveSpec(3f, new SpawnGroup(Leafbug, 10, 0.7f)),
+                    new WaveSpec(3f, new SpawnGroup(Leafbug, 10, 0.55f))
                 });
         }
 
@@ -124,14 +125,14 @@ namespace SimpleTowerDefense.Core
             Cell[] path = Join(Line(0, 1, 8, 1), Line(8, 1, 8, 5), Line(8, 5, 2, 5), Line(2, 5, 2, 3), Line(2, 3, 11, 3));
             return Make(
                 "Длинная дорога",
-                13, 7, 12, 50,
+                13, 7, 4, 60,
                 path,
                 new Cell[0],
                 new[] { new Cell(5, 3), new Cell(10, 5) },
                 new[] { Ballista },
                 new[]
                 {
-                    new WaveSpec(1f, new SpawnGroup(Leafbug, 8, 0.7f)),
+                    new WaveSpec(0f, new SpawnGroup(Leafbug, 8, 0.7f)),
                     new WaveSpec(3f, new SpawnGroup(Leafbug, 12, 0.45f)),
                     new WaveSpec(3f, new SpawnGroup(Leafbug, 14, 0.35f))
                 });
@@ -142,14 +143,14 @@ namespace SimpleTowerDefense.Core
             Cell[] path = Join(Line(0, 3, 11, 3));
             return Make(
                 "Пруд",
-                13, 7, 12, 75,
+                13, 7, 4, 80,
                 path,
                 new[] { new Cell(3, 1), new Cell(4, 1), new Cell(3, 2), new Cell(4, 2), new Cell(8, 5), new Cell(9, 5) },
                 new[] { new Cell(1, 5), new Cell(11, 1) },
                 new[] { Ballista, Portal },
                 new[]
                 {
-                    new WaveSpec(1f, new SpawnGroup(Leafbug, 8, 0.7f)),
+                    new WaveSpec(0f, new SpawnGroup(Leafbug, 8, 0.7f)),
                     new WaveSpec(3f, new SpawnGroup(Firebug, 6, 0.8f), new SpawnGroup(Leafbug, 8, 0.45f)),
                     new WaveSpec(3f, new SpawnGroup(Firebug, 10, 0.55f))
                 });
@@ -160,14 +161,14 @@ namespace SimpleTowerDefense.Core
             Cell[] path = Join(Line(0, 5, 5, 5), Line(5, 5, 5, 1), Line(5, 1, 12, 1));
             return Make(
                 "Мост",
-                14, 7, 10, 100,
+                14, 7, 3, 110,
                 path,
                 new[] { new Cell(6, 4), new Cell(7, 4), new Cell(8, 4), new Cell(6, 3), new Cell(7, 3) },
                 new[] { new Cell(1, 2), new Cell(10, 5) },
                 new[] { Ballista, Portal },
                 new[]
                 {
-                    new WaveSpec(1f, new SpawnGroup(Leafbug, 8, 0.6f)),
+                    new WaveSpec(0f, new SpawnGroup(Leafbug, 8, 0.6f)),
                     new WaveSpec(3f, new SpawnGroup(Scorpion, 4, 1.1f), new SpawnGroup(Leafbug, 8, 0.4f)),
                     new WaveSpec(4f, new SpawnGroup(Scorpion, 6, 0.9f))
                 });
@@ -178,14 +179,14 @@ namespace SimpleTowerDefense.Core
             Cell[] path = Join(Line(0, 3, 3, 3), Line(3, 3, 3, 1), Line(3, 1, 8, 1), Line(8, 1, 8, 5), Line(8, 5, 12, 5));
             return Make(
                 "Теснина",
-                14, 7, 8, 110,
+                14, 7, 3, 120,
                 path,
                 new Cell[0],
                 new[] { new Cell(2, 2), new Cell(4, 2), new Cell(7, 2), new Cell(9, 4), new Cell(10, 4) },
                 new[] { Ballista, Portal },
                 new[]
                 {
-                    new WaveSpec(1f, new SpawnGroup(Firebug, 6, 0.8f)),
+                    new WaveSpec(0f, new SpawnGroup(Firebug, 6, 0.8f)),
                     new WaveSpec(3f, new SpawnGroup(Crab, 2, 2f), new SpawnGroup(Firebug, 5, 0.6f)),
                     new WaveSpec(4f, new SpawnGroup(Crab, 3, 1.6f), new SpawnGroup(Scorpion, 3, 1f))
                 });
@@ -201,14 +202,14 @@ namespace SimpleTowerDefense.Core
                 Line(12, 2, 16, 2));
             return Make(
                 "Финал",
-                18, 8, 8, 130,
+                18, 8, 3, 150,
                 path,
                 new[] { new Cell(2, 4), new Cell(3, 4), new Cell(2, 5), new Cell(14, 5), new Cell(15, 5) },
                 new[] { new Cell(1, 6), new Cell(8, 3), new Cell(10, 1), new Cell(15, 6) },
                 new[] { Ballista, Portal },
                 new[]
                 {
-                    new WaveSpec(1f, new SpawnGroup(Leafbug, 10, 0.45f)),
+                    new WaveSpec(0f, new SpawnGroup(Leafbug, 10, 0.45f)),
                     new WaveSpec(3f, new SpawnGroup(Firebug, 8, 0.55f), new SpawnGroup(Scorpion, 3, 1.2f)),
                     new WaveSpec(4f, new SpawnGroup(Crab, 2, 1.8f), new SpawnGroup(Leafbug, 8, 0.35f)),
                     new WaveSpec(4f, new SpawnGroup(Scorpion, 4, 0.9f), new SpawnGroup(Crab, 3, 1.5f), new SpawnGroup(Firebug, 6, 0.4f))
