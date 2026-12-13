@@ -12,7 +12,8 @@ namespace SimpleTowerDefense.Core
                 for (int x = 0; x < level.Width; x++)
                 {
                     var candidate = new Cell(x, y);
-                    if (!level.InBounds(candidate) || level.Blocked.Contains(candidate) || TowerSpacing.NearRoad(level, candidate))
+                    Vec2 shift;
+                    if (!level.InBounds(candidate) || level.Blocked.Contains(candidate) || !TowerSpacing.TryFit(level.Path, candidate, out shift))
                         continue;
                     cell = candidate;
                     return true;
@@ -32,7 +33,8 @@ namespace SimpleTowerDefense.Core
                 for (int x = 0; x < level.Width; x++)
                 {
                     var candidate = new Cell(x, y);
-                    if (level.InBounds(candidate) && !level.Blocked.Contains(candidate) && !TowerSpacing.NearRoad(level, candidate))
+                    Vec2 shift;
+                    if (level.InBounds(candidate) && !level.Blocked.Contains(candidate) && TowerSpacing.TryFit(level.Path, candidate, out shift))
                         count += 1;
                 }
             }

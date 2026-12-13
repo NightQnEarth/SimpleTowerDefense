@@ -164,7 +164,7 @@ namespace SimpleTowerDefense.Core
                     return ActionResult.Occupied;
             }
 
-            if (TowerSpacing.NearRoad(_level, cell))
+            if (!TowerSpacing.TryFit(_level.Path, cell, out _))
                 return ActionResult.Blocked;
             for (int i = 0; i < _towers.Count; i++)
             {

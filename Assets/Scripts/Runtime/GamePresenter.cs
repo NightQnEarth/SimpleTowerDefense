@@ -289,8 +289,9 @@ namespace SimpleTowerDefense.Game
                 _towers.RemoveAt(_towers.Count - 1);
             }
 
+            Cell[] road = _match.Level.Path;
             for (int i = 0; i < _towers.Count; i++)
-                _towers[i].Sync(_match.Towers[i], catalog, i == _selectedTower, firing.Contains(i));
+                _towers[i].Sync(_match.Towers[i], catalog, road, i == _selectedTower, firing.Contains(i));
         }
 
         const int MenuWidth = 18;
@@ -1610,9 +1611,10 @@ namespace SimpleTowerDefense.Game
             public FrameLoop Loop;
             public LineRenderer Range;
 
-            public void Sync(SimTower tower, GameCatalog catalog, bool selected, bool firing)
+            public void Sync(SimTower tower, GameCatalog catalog, Cell[] road, bool selected, bool firing)
             {
-                Root.position = new Vector3(tower.Cell.X + 0.5f, tower.Cell.Y + 0.5f, 0f);
+                Vec2 shift = TowerSpacing.PictureShift(road, tower.Cell);
+                Root.position = new Vector3(tower.Cell.X + 0.5f + shift.X, tower.Cell.Y + 0.5f + shift.Y, 0f);
                 TowerArt art = catalog != null ? catalog.FindTower(tower.StatsId) : null;
                 int rank = Mathf.Clamp(tower.Rank - 1, 0, 2);
                 Sprite baseSprite = art != null && art.bases != null && rank < art.bases.Length ? art.bases[rank] : null;

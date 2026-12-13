@@ -48,15 +48,15 @@ namespace SimpleTowerDefense.Core
             {
                 new TowerStats(Ballista, DamageKind.Bolt, 20, new[]
                 {
-                    new TowerRankStats(6, 2.5f, 0.9f, 1, 0f, 30),
-                    new TowerRankStats(11, 2.75f, 1.05f, 1, 0f, 45),
-                    new TowerRankStats(8, 3.05f, 1f, 3, 0f, 0)
+                    new TowerRankStats(6, 1.7f, 0.9f, 1, 0f, 30),
+                    new TowerRankStats(11, 1.95f, 1.05f, 1, 0f, 45),
+                    new TowerRankStats(8, 2.2f, 1f, 3, 0f, 0)
                 }),
                 new TowerStats(Portal, DamageKind.Arcane, 35, new[]
                 {
-                    new TowerRankStats(18, 2.45f, 0.6f, 1, 0.9f, 40),
-                    new TowerRankStats(28, 2.65f, 0.65f, 1, 1.2f, 55),
-                    new TowerRankStats(40, 2.9f, 0.7f, 1, 1.6f, 0)
+                    new TowerRankStats(18, 1.65f, 0.6f, 1, 0.9f, 40),
+                    new TowerRankStats(28, 1.85f, 0.65f, 1, 1.2f, 55),
+                    new TowerRankStats(40, 2.05f, 0.7f, 1, 1.6f, 0)
                 })
             };
         }

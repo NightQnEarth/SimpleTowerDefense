@@ -25,9 +25,9 @@ namespace SimpleTowerDefense.Tests
 
             Assert.AreEqual(ActionResult.Blocked, match.TryPlace("arrow", new Cell(1, 0)));
             Assert.AreEqual(80, match.Gold);
-            Assert.AreEqual(ActionResult.Ok, match.TryPlace("arrow", new Cell(1, 2)));
+            Assert.AreEqual(ActionResult.Ok, match.TryPlace("arrow", new Cell(1, 1)));
             Assert.AreEqual(60, match.Gold);
-            Assert.AreEqual(ActionResult.Occupied, match.TryPlace("arrow", new Cell(1, 2)));
+            Assert.AreEqual(ActionResult.Occupied, match.TryPlace("arrow", new Cell(1, 1)));
             Assert.AreEqual(ActionResult.OutOfBounds, match.TryPlace("arrow", new Cell(-1, 0)));
         }
 
@@ -37,7 +37,7 @@ namespace SimpleTowerDefense.Tests
             MatchSim match = Match(10, new WaveSpec(5f, new SpawnGroup("bug", 1, 1f)));
 
             Assert.AreEqual(ActionResult.TowerLocked, match.TryPlace("splash", new Cell(1, 1)));
-            Assert.AreEqual(ActionResult.NotEnoughGold, match.TryPlace("arrow", new Cell(1, 2)));
+            Assert.AreEqual(ActionResult.NotEnoughGold, match.TryPlace("arrow", new Cell(1, 1)));
             Assert.AreEqual(10, match.Gold);
         }
 
@@ -45,7 +45,7 @@ namespace SimpleTowerDefense.Tests
         public void UpgradeAndSell_ChangeRankAndRefundHalf()
         {
             MatchSim match = Match(100, new WaveSpec(5f, new SpawnGroup("bug", 1, 1f)));
-            Assert.AreEqual(ActionResult.Ok, match.TryPlace("arrow", new Cell(1, 2)));
+            Assert.AreEqual(ActionResult.Ok, match.TryPlace("arrow", new Cell(1, 1)));
             Assert.AreEqual(ActionResult.Ok, match.TryUpgrade(0));
 
             Assert.AreEqual(2, match.Towers[0].Rank);
@@ -60,7 +60,7 @@ namespace SimpleTowerDefense.Tests
         {
             MatchSim match = Match(30, new[] { new EnemyStats("bug", 10f, 0f, 5, 1f, 1f) }, new WaveSpec(0f, new SpawnGroup("bug", 1, 1f)));
             Assert.AreEqual(1, match.Enemies.Count);
-            match.TryPlace("arrow", new Cell(0, 2));
+            match.TryPlace("arrow", new Cell(0, 1));
 
             var events = new List<SimEvent>();
             match.Tick(0.1f, events);
@@ -99,7 +99,7 @@ namespace SimpleTowerDefense.Tests
                 new[] { volley },
                 new[] { "arrow" },
                 new WaveSpec(0f, new SpawnGroup("bug", 2, 0f)));
-            match.TryPlace("arrow", new Cell(0, 2));
+            match.TryPlace("arrow", new Cell(0, 1));
             match.Tick(0.1f, new List<SimEvent>());
 
             Assert.AreEqual(2, match.Enemies.Count);
@@ -122,7 +122,7 @@ namespace SimpleTowerDefense.Tests
                 new[] { splash },
                 new[] { "splash" },
                 new WaveSpec(0f, new SpawnGroup("bug", 2, 0f)));
-            match.TryPlace("splash", new Cell(0, 2));
+            match.TryPlace("splash", new Cell(0, 1));
             match.Tick(0.1f, new List<SimEvent>());
 
             Assert.AreEqual(16f, match.Enemies[0].Health, 0.001f);
@@ -144,7 +144,7 @@ namespace SimpleTowerDefense.Tests
                 new[] { volley },
                 new[] { "arrow" },
                 new WaveSpec(0f, new SpawnGroup("bug", 2, 0f)));
-            Assert.AreEqual(ActionResult.Ok, match.TryPlace("arrow", new Cell(0, 2)));
+            Assert.AreEqual(ActionResult.Ok, match.TryPlace("arrow", new Cell(0, 1)));
 
             var events = new List<SimEvent>();
             match.Tick(0.1f, events);
@@ -161,7 +161,7 @@ namespace SimpleTowerDefense.Tests
                 40,
                 new[] { new EnemyStats("bug", 5f, 0f, 1, 1f, 1f) },
                 new WaveSpec(0f, new SpawnGroup("bug", 1, 1f)));
-            match.TryPlace("arrow", new Cell(0, 2));
+            match.TryPlace("arrow", new Cell(0, 1));
             var first = new List<SimEvent>();
             match.Tick(0.1f, first);
             Assert.AreEqual(MatchResult.Won, match.Result);
@@ -179,7 +179,7 @@ namespace SimpleTowerDefense.Tests
                 40,
                 new[] { new EnemyStats("bug", 20f, 0f, 1, 0.5f, 1f) },
                 new WaveSpec(0f, new SpawnGroup("bug", 1, 1f)));
-            match.TryPlace("arrow", new Cell(0, 2));
+            match.TryPlace("arrow", new Cell(0, 1));
             match.Tick(0.1f, new List<SimEvent>());
 
             Assert.AreEqual(15f, match.Enemies[0].Health, 0.001f);
@@ -311,12 +311,12 @@ namespace SimpleTowerDefense.Tests
             LevelSpec level = Campaign.GetLevel(0);
             MatchSim match = new MatchSim(level);
 
-            Assert.AreEqual(ActionResult.Blocked, match.TryPlace(Campaign.Ballista, new Cell(2, 3)));
-            Assert.AreEqual(ActionResult.Blocked, match.TryPlace(Campaign.Ballista, new Cell(3, 3)));
-            Assert.AreEqual(ActionResult.Ok, match.TryPlace(Campaign.Ballista, new Cell(2, 0)));
-            Assert.AreEqual(ActionResult.Occupied, match.TryPlace(Campaign.Ballista, new Cell(3, 0)));
-            Assert.AreEqual(ActionResult.Occupied, match.TryPlace(Campaign.Ballista, new Cell(1, 0)));
-            Assert.AreEqual(ActionResult.Ok, match.TryPlace(Campaign.Ballista, new Cell(4, 0)));
+            Assert.AreEqual(ActionResult.Ok, match.TryPlace(Campaign.Ballista, new Cell(2, 3)));
+            Vec2 shift = TowerSpacing.PictureShift(level.Path, new Cell(2, 3));
+            Assert.Less(System.Math.Abs(shift.X) + System.Math.Abs(shift.Y), 0.45f);
+            Assert.IsTrue(TowerSpacing.TryFit(level.Path, new Cell(2, 1), out _));
+            Assert.AreEqual(ActionResult.Occupied, match.TryPlace(Campaign.Ballista, new Cell(3, 3)));
+            Assert.AreEqual(ActionResult.Occupied, match.TryPlace(Campaign.Ballista, new Cell(2, 4)));
         }
 
         [Test]
@@ -602,20 +602,20 @@ namespace SimpleTowerDefense.Tests
         {
             LevelSpec level = match.Level;
             int placed = 0;
-            for (int i = 0; i < level.Path.Length && placed < maxTowers; i++)
+            for (int pass = 0; pass < level.Path.Length && placed < maxTowers; pass++)
             {
-                Cell pathCell = level.Path[i];
-                for (int dy = -2; dy <= 2 && placed < maxTowers; dy++)
+                Cell pathCell = level.Path[pass];
+                Cell[] neighbours =
                 {
-                    for (int dx = -2; dx <= 2 && placed < maxTowers; dx++)
-                    {
-                        int adx = dx < 0 ? -dx : dx;
-                        int ady = dy < 0 ? -dy : dy;
-                        if ((adx > ady ? adx : ady) != 2)
-                            continue;
-                        if (match.TryPlace(towerId, new Cell(pathCell.X + dx, pathCell.Y + dy)) == ActionResult.Ok)
-                            placed += 1;
-                    }
+                    new Cell(pathCell.X, pathCell.Y + 1),
+                    new Cell(pathCell.X, pathCell.Y - 1),
+                    new Cell(pathCell.X + 1, pathCell.Y),
+                    new Cell(pathCell.X - 1, pathCell.Y)
+                };
+                for (int n = 0; n < neighbours.Length && placed < maxTowers; n++)
+                {
+                    if (match.TryPlace(towerId, neighbours[n]) == ActionResult.Ok)
+                        placed += 1;
                 }
             }
         }
