@@ -286,18 +286,28 @@ namespace SimpleTowerDefense.Game
         void BuildMenuScene()
         {
             ClearBoard();
+            if (_camera == null)
+                _camera = Camera.main;
+            FrameMenu();
+
             Sprite grass = catalog != null && catalog.grass != null ? catalog.grass : _pixel;
             Sprite roadSprite = catalog != null ? catalog.road : null;
             Sprite gate = catalog != null ? catalog.gate : null;
             Sprite tree = catalog != null ? catalog.tree : null;
-            for (int y = 0; y < MenuHeight; y++)
+
+            GetCameraWorldBounds(out float minX, out float maxX, out float minY, out float maxY);
+            int x0 = Mathf.FloorToInt(minX) - 1;
+            int x1 = Mathf.CeilToInt(maxX) + 1;
+            int y0 = Mathf.FloorToInt(minY) - 1;
+            int y1 = Mathf.CeilToInt(maxY) + 1;
+            for (int y = y0; y <= y1; y++)
             {
-                for (int x = 0; x < MenuWidth; x++)
-                    Put(grass, new Vector3(x + 0.5f, y + 0.5f, 0f), 0, 1.01f);
+                for (int x = x0; x <= x1; x++)
+                    Put(grass, new Vector3(x + 0.5f, y + 0.5f, 0f), 0, 1.02f);
             }
 
             int roadY = 0;
-            for (int x = 0; x < MenuWidth; x++)
+            for (int x = x0; x <= x1; x++)
             {
                 Vector3 pos = new Vector3(x + 0.5f, roadY + 0.5f, 0f);
                 SpriteRenderer road = Put(roadSprite, pos, 1, 1f);
@@ -330,7 +340,6 @@ namespace SimpleTowerDefense.Game
             PlaceMenuEnemy(Campaign.Firebug, new Vector3(5.2f, 0.5f, 0f), false);
             PlaceMenuEnemy(Campaign.Scorpion, new Vector3(12.6f, 0.5f, 0f), false);
             PlaceMenuEnemy(Campaign.Crab, new Vector3(15.4f, 0.48f, 0f), false);
-            FrameMenu();
         }
 
         void FrameMenu()
@@ -342,7 +351,19 @@ namespace SimpleTowerDefense.Game
             BoardFraming.Compute(MenuWidth, MenuHeight, aspect, out float size, out float cameraY);
             _camera.transform.position = new Vector3(MenuWidth * 0.5f, cameraY, -10f);
             _camera.orthographicSize = size;
-            _camera.backgroundColor = new Color(0.12f, 0.28f, 0.14f);
+            _camera.backgroundColor = new Color(0.39f, 0.67f, 0.25f);
+        }
+
+        void GetCameraWorldBounds(out float minX, out float maxX, out float minY, out float maxY)
+        {
+            float aspect = Mathf.Max(0.5f, _camera.aspect);
+            float halfH = _camera.orthographicSize;
+            float halfW = halfH * aspect;
+            Vector3 center = _camera.transform.position;
+            minX = center.x - halfW;
+            maxX = center.x + halfW;
+            minY = center.y - halfH;
+            maxY = center.y + halfH;
         }
 
         void PlaceMenuTower(string id, Vector3 position, Vector3 aim, int rankIndex)
@@ -1050,10 +1071,10 @@ namespace SimpleTowerDefense.Game
         {
             if (_camera == null)
                 _camera = Camera.main;
-            if (_camera != null)
-                _camera.aspect = 16f / 9f;
-            if (_match != null)
+            if (_playing && _match != null)
                 FrameCamera();
+            else if (!_playing)
+                BuildMenuScene();
             else
                 FrameMenu();
         }

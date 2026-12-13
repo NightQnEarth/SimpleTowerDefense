@@ -42,42 +42,43 @@ namespace SimpleTowerDefense.EditorTools
 
             if (_step == 0 && _elapsed > 0.4f)
             {
-                Shot(presenter, "01-menu", true);
+                Shot(presenter, "01-menu", true, 1600, 900);
+                Shot(presenter, "01-menu-phone", true, 2340, 1080);
                 presenter.DebugStartLevel(0);
                 _elapsed = 0f;
                 _step = 1;
             }
             else if (_step == 1 && _elapsed > 0.4f)
             {
-                Shot(presenter, "02-level1-prep", true);
+                Shot(presenter, "02-level1-prep", true, 1600, 900);
                 presenter.DebugPlaceAndSelect();
                 _elapsed = 0f;
                 _step = 5;
             }
             else if (_step == 5 && _elapsed > 0.4f)
             {
-                Shot(presenter, "06-command", true);
+                Shot(presenter, "06-command", true, 1600, 900);
                 presenter.DebugShowResult(true);
                 _elapsed = 0f;
                 _step = 6;
             }
             else if (_step == 6 && _elapsed > 0.3f)
             {
-                Shot(presenter, "07-victory", true);
+                Shot(presenter, "07-victory", true, 1600, 900);
                 presenter.DebugStartLevel(2);
                 _elapsed = 0f;
                 _step = 2;
             }
             else if (_step == 2 && _elapsed > 0.4f)
             {
-                Shot(presenter, "03-level3-prep", true);
+                Shot(presenter, "03-level3-prep", true, 1600, 900);
                 presenter.DebugStartLevel(5);
                 _elapsed = 0f;
                 _step = 3;
             }
             else if (_step == 3 && _elapsed > 0.4f)
             {
-                Shot(presenter, "04-level6-prep", true);
+                Shot(presenter, "04-level6-prep", true, 1600, 900);
                 presenter.DebugStartLevel(0);
                 presenter.DebugSkipPreparation();
                 _elapsed = 0f;
@@ -85,18 +86,20 @@ namespace SimpleTowerDefense.EditorTools
             }
             else if (_step == 4 && _elapsed > 2.5f)
             {
-                Shot(presenter, "05-level1-wave", true);
+                Shot(presenter, "05-level1-wave", true, 1600, 900);
                 Finish(0);
             }
         }
 
-        static void Shot(GamePresenter presenter, string name, bool reframe)
+        static void Shot(GamePresenter presenter, string name, bool reframe, int width, int height)
         {
-            if (reframe)
-                presenter.DebugReframe();
             Camera camera = Camera.main;
             if (camera == null)
                 return;
+            if (height > 0)
+                camera.aspect = (float)width / height;
+            if (reframe)
+                presenter.DebugReframe();
 
             Canvas canvas = Object.FindAnyObjectByType<Canvas>();
             RenderMode previousMode = RenderMode.ScreenSpaceOverlay;
@@ -118,8 +121,6 @@ namespace SimpleTowerDefense.EditorTools
                 canvas.sortingOrder = 200;
             }
 
-            int width = 1600;
-            int height = 900;
             var target = new RenderTexture(width, height, 24);
             RenderTexture previousTarget = camera.targetTexture;
             camera.targetTexture = target;
