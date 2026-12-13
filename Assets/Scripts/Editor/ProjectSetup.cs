@@ -33,9 +33,11 @@ namespace SimpleTowerDefense.EditorTools
         {
             EditorApplication.delayCall += () =>
             {
-                if (EditorApplication.isPlayingOrWillChangePlaymode || IsReady())
+                if (EditorApplication.isPlayingOrWillChangePlaymode)
                     return;
-                Setup();
+                if (!IsReady())
+                    Setup();
+                RepairOpenPresenter();
             };
         }
 
@@ -298,7 +300,10 @@ namespace SimpleTowerDefense.EditorTools
             if (!File.Exists(CatalogPath) || !File.Exists(ScenePath))
                 return false;
             GameCatalog catalog = AssetDatabase.LoadAssetAtPath<GameCatalog>(CatalogPath);
-            return catalog != null && catalog.grass != null;
+            if (catalog == null || catalog.grass == null)
+                return false;
+            string scene = File.ReadAllText(ScenePath);
+            return scene.Contains("catalog:") && !scene.Contains("catalog: {fileID: 0}");
         }
 
         static Sprite[] Row(string path, int row, int columns)
@@ -360,9 +365,16 @@ namespace SimpleTowerDefense.EditorTools
 
         static void EnsureScene(GameCatalog catalog)
         {
-            if (catalog == null || catalog.grass == null || File.Exists(ScenePath))
+            if (catalog == null || catalog.grass == null)
                 return;
+            if (!File.Exists(ScenePath))
+                CreateScene();
+            else if (!SceneReferencesCatalog())
+                AssignCatalogInScene();
+        }
 
+        static void CreateScene()
+        {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             var cameraObject = new GameObject("Main Camera");
             cameraObject.tag = "MainCamera";
@@ -375,13 +387,55 @@ namespace SimpleTowerDefense.EditorTools
             cameraObject.AddComponent<AudioListener>();
 
             var game = new GameObject("Game");
-            GamePresenter presenter = game.AddComponent<GamePresenter>();
-            SerializedObject serialized = new SerializedObject(presenter);
-            serialized.FindProperty("catalog").objectReferenceValue = catalog;
-            serialized.ApplyModifiedPropertiesWithoutUndo();
-
+            game.AddComponent<GamePresenter>();
+            AssignOpenPresenter();
             EditorSceneManager.SaveScene(scene, ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
+        }
+
+        static void AssignCatalogInScene()
+        {
+            var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            if (!AssignOpenPresenter())
+                return;
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+        }
+
+        static void RepairOpenPresenter()
+        {
+            if (!AssignOpenPresenter())
+                return;
+            var scene = EditorSceneManager.GetActiveScene();
+            if (!scene.IsValid() || string.IsNullOrEmpty(scene.path))
+                return;
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+        }
+
+        static bool AssignOpenPresenter()
+        {
+            GameCatalog catalog = AssetDatabase.LoadAssetAtPath<GameCatalog>(CatalogPath);
+            GamePresenter presenter = Object.FindAnyObjectByType<GamePresenter>();
+            if (catalog == null || presenter == null)
+                return false;
+
+            SerializedObject serialized = new SerializedObject(presenter);
+            SerializedProperty property = serialized.FindProperty("catalog");
+            if (property == null || property.objectReferenceValue == catalog)
+                return false;
+
+            property.objectReferenceValue = catalog;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(presenter);
+            return true;
+        }
+
+        static bool SceneReferencesCatalog()
+        {
+            if (!File.Exists(ScenePath))
+                return false;
+            return !File.ReadAllText(ScenePath).Contains("catalog: {fileID: 0}");
         }
 
         static void EnsureFolder(string path)

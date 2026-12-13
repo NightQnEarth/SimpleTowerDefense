@@ -249,23 +249,28 @@ namespace SimpleTowerDefense.Game
             for (int i = 0; i < level.Path.Length; i++)
                 _path.Add(level.Path[i]);
 
+            Sprite grass = catalog != null && catalog.grass != null ? catalog.grass : _pixel;
+            Sprite roadSprite = catalog != null ? catalog.road : null;
+            Sprite gate = catalog != null ? catalog.gate : null;
+            Sprite tree = catalog != null ? catalog.tree : null;
+            Sprite[] water = catalog != null ? catalog.water : null;
             for (int y = 0; y < level.Height; y++)
             {
                 for (int x = 0; x < level.Width; x++)
-                    Put(catalog.grass, new Vector3(x + 0.5f, y + 0.5f, 0f), 0, 1f);
+                    Put(grass, new Vector3(x + 0.5f, y + 0.5f, 0f), 0, 1f);
             }
 
             for (int i = 0; i < level.Water.Length; i++)
             {
-                var view = Put(First(catalog.water), Center(level.Water[i]), 2, 1f);
-                if (view != null && catalog.water != null && catalog.water.Length > 1)
-                    view.gameObject.AddComponent<FrameLoop>().Play(catalog.water, 8f, true);
+                var view = Put(First(water), Center(level.Water[i]), 2, 1f);
+                if (view != null && water != null && water.Length > 1)
+                    view.gameObject.AddComponent<FrameLoop>().Play(water, 8f, true);
             }
 
             for (int i = 0; i < level.Path.Length; i++)
             {
                 Vector3 pos = Center(level.Path[i]);
-                SpriteRenderer road = Put(catalog.road, pos, 1, 1f);
+                SpriteRenderer road = Put(roadSprite, pos, 1, 1f);
                 if (road != null && i < level.Path.Length - 1)
                 {
                     Vector3 next = Center(level.Path[i + 1]);
@@ -274,10 +279,10 @@ namespace SimpleTowerDefense.Game
             }
 
             if (level.Path.Length > 0)
-                Put(catalog.gate, Center(level.Path[level.Path.Length - 1]), 4, 1.4f);
+                Put(gate, Center(level.Path[level.Path.Length - 1]), 4, 1.4f);
 
             for (int i = 0; i < level.Trees.Length; i++)
-                Put(catalog.tree, Center(level.Trees[i]), 3, 1.1f);
+                Put(tree, Center(level.Trees[i]), 3, 1.1f);
         }
 
         void FrameCamera()

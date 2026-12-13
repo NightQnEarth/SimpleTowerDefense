@@ -1,0 +1,394 @@
+fileFormatVersion: 2
+guid: d0c9b35f95b5c3d4f8ad325ace0f2c2c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1191734863358615477
+    second: Grass Tileset_0
+  - first:
+      213: -1891334407380981513
+    second: Grass Tileset_1
+  - first:
+      213: 846682407352051440
+    second: Grass Tileset_2
+  - first:
+      213: 2170808566298203743
+    second: Grass Tileset_3
+  - first:
+      213: 5462806806865470593
+    second: Grass Tileset_4
+  - first:
+      213: -3521167632996297477
+    second: Grass Tileset_5
+  - first:
+      213: -5089466097568319212
+    second: Grass Tileset_6
+  - first:
+      213: 5519562610857406319
+    second: Grass Tileset_7
+  - first:
+      213: 2506138656846957385
+    second: Grass Tileset_8
+  - first:
+      213: -4626343138616434868
+    second: Grass Tileset_9
+  - first:
+      213: -7384218507292920682
+    second: Grass Tileset_10
+  - first:
+      213: -5571521191008439415
+    second: Grass Tileset_11
+  - first:
+      213: -6964872363631940821
+    second: Grass Tileset_12
+  - first:
+      213: -505608282734869324
+    second: Grass Tileset_13
+  - first:
+      213: 7256158158920593759
+    second: Grass Tileset_14
+  - first:
+      213: 2031791822304796516
+    second: Grass Tileset_15
+  - first:
+      213: 261425943217377951
+    second: Grass Tileset_16
+  - first:
+      213: -5038102664825849581
+    second: Grass Tileset_17
+  - first:
+      213: -1002470865045305514
+    second: Grass Tileset_18
+  - first:
+      213: 3705118404590161463
+    second: Grass Tileset_19
+  - first:
+      213: 1317753895634331166
+    second: Grass Tileset_20
+  - first:
+      213: -1197560036687759781
+    second: Grass Tileset_21
+  - first:
+      213: 1117098599977210883
+    second: Grass Tileset_22
+  - first:
+      213: 8469752943793292537
+    second: Grass Tileset_23
+  - first:
+      213: 5681785734719548306
+    second: Grass Tileset_24
+  - first:
+      213: 7042125323158449090
+    second: Grass Tileset_25
+  - first:
+      213: 4666538959519160482
+    second: Grass Tileset_26
+  - first:
+      213: -8551369277430953496
+    second: Grass Tileset_27
+  - first:
+      213: -4999648141569621675
+    second: Grass Tileset_28
+  - first:
+      213: -5615032391979667618
+    second: Grass Tileset_29
+  - first:
+      213: 2798352191109528216
+    second: Grass Tileset_30
+  - first:
+      213: -3673608528697946453
+    second: Grass Tileset_31
+  - first:
+      213: 4400498141542476591
+    second: Grass Tileset_32
+  - first:
+      213: 267286444757306121
+    second: Grass Tileset_33
+  - first:
+      213: -3474116791492087859
+    second: Grass Tileset_34
+  - first:
+      213: -3109551674381084188
+    second: Grass Tileset_35
+  - first:
+      213: 8648822512753860137
+    second: grass
+  - first:
+      213: -8291585475733778339
+    second: road
+  - first:
+      213: -4723759821525128685
+    second: tree
+  - first:
+      213: -1235621125314985543
+    second: gate
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: grass
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 832
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92e581e704ac60870800000000000000
+      internalID: 8648822512753860137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: road
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 832
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d509916c0fe5eec80800000000000000
+      internalID: -8291585475733778339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tree
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 574
+        width: 60
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31a6bb94875d17eb0800000000000000
+      internalID: -4723759821525128685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gate
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 64
+        width: 192
+        height: 99
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b1c1a412213adee0800000000000000
+      internalID: -1235621125314985543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Grass Tileset_0: 1191734863358615477
+      Grass Tileset_1: -1891334407380981513
+      Grass Tileset_10: -7384218507292920682
+      Grass Tileset_11: -5571521191008439415
+      Grass Tileset_12: -6964872363631940821
+      Grass Tileset_13: -505608282734869324
+      Grass Tileset_14: 7256158158920593759
+      Grass Tileset_15: 2031791822304796516
+      Grass Tileset_16: 261425943217377951
+      Grass Tileset_17: -5038102664825849581
+      Grass Tileset_18: -1002470865045305514
+      Grass Tileset_19: 3705118404590161463
+      Grass Tileset_2: 846682407352051440
+      Grass Tileset_20: 1317753895634331166
+      Grass Tileset_21: -1197560036687759781
+      Grass Tileset_22: 1117098599977210883
+      Grass Tileset_23: 8469752943793292537
+      Grass Tileset_24: 5681785734719548306
+      Grass Tileset_25: 7042125323158449090
+      Grass Tileset_26: 4666538959519160482
+      Grass Tileset_27: -8551369277430953496
+      Grass Tileset_28: -4999648141569621675
+      Grass Tileset_29: -5615032391979667618
+      Grass Tileset_3: 2170808566298203743
+      Grass Tileset_30: 2798352191109528216
+      Grass Tileset_31: -3673608528697946453
+      Grass Tileset_32: 4400498141542476591
+      Grass Tileset_33: 267286444757306121
+      Grass Tileset_34: -3474116791492087859
+      Grass Tileset_35: -3109551674381084188
+      Grass Tileset_4: 5462806806865470593
+      Grass Tileset_5: -3521167632996297477
+      Grass Tileset_6: -5089466097568319212
+      Grass Tileset_7: 5519562610857406319
+      Grass Tileset_8: 2506138656846957385
+      Grass Tileset_9: -4626343138616434868
+      gate: -1235621125314985543
+      grass: 8648822512753860137
+      road: -8291585475733778339
+      tree: -4723759821525128685
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}
