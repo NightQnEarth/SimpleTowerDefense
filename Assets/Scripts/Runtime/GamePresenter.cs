@@ -59,6 +59,7 @@ namespace SimpleTowerDefense.Game
         GameObject _noticePlate;
         readonly List<Button> _buildButtons = new List<Button>();
         Material _spriteMaterial;
+        readonly Dictionary<string, Material> _roadMaterials = new Dictionary<string, Material>();
 
         void Awake()
         {
@@ -259,9 +260,8 @@ namespace SimpleTowerDefense.Game
                     _enemies.Add(enemy.Id, view);
                 }
 
-                Vec2 pos = _match.EnemyPosition(enemy);
                 Vec2 dir = _match.EnemyDirection(enemy);
-                view.Root.position = new Vector3(pos.X, pos.Y, 0f);
+                view.Root.position = OnRoad(enemy.Distance);
                 view.Play(dir);
                 view.SetHealth(enemy.Health, enemy.MaxHealth);
             }
@@ -299,7 +299,7 @@ namespace SimpleTowerDefense.Game
             FrameMenu();
 
             Sprite grass = catalog != null && catalog.grass != null ? catalog.grass : _pixel;
-            Sprite roadSprite = catalog != null ? catalog.road : null;
+            Sprite roadEw = catalog != null ? catalog.roadEw : null;
             Sprite gate = catalog != null ? catalog.gate : null;
             Sprite tree = catalog != null ? catalog.tree : null;
 
@@ -316,7 +316,7 @@ namespace SimpleTowerDefense.Game
 
             int roadY = 0;
             for (int x = x0; x <= x1; x++)
-                LayStraight(roadSprite, new Vector3(x + 0.5f, roadY + 0.5f, 0f), Vector3.right);
+                LayStrip(roadEw, new Vector3(x + 0.5f, roadY + 0.5f, 0f), true, 0f, 0f);
 
             if (gate != null)
             {
@@ -435,7 +435,6 @@ namespace SimpleTowerDefense.Game
                 _path.Add(level.Path[i]);
 
             Sprite grass = catalog != null && catalog.grass != null ? catalog.grass : _pixel;
-            Sprite roadSprite = catalog != null ? catalog.road : null;
             Sprite gate = catalog != null ? catalog.gate : null;
             Sprite tree = catalog != null ? catalog.tree : null;
             for (int y = 0; y < level.Height; y++)
@@ -452,8 +451,7 @@ namespace SimpleTowerDefense.Game
                     pond.color = new Color(0.23f, 0.36f, 0.24f);
             }
 
-            Sprite corner = catalog != null ? catalog.roadCorner : null;
-            LayPath(level.Path, roadSprite, corner);
+            LayPath(level.Path);
 
             if (level.Path.Length > 0 && gate != null)
             {
@@ -804,6 +802,25 @@ namespace SimpleTowerDefense.Game
             return view;
         }
 
+        Vector3 OnRoad(float distance)
+        {
+            Vec2 point = RoadTurns.Along(_match.Level.Path, distance);
+            return new Vector3(point.X, point.Y, 0f);
+        }
+
+        Vector3 OnRoad(int enemyId, Vec2 fallback)
+        {
+            for (int i = 0; i < _match.Enemies.Count; i++)
+            {
+                SimEnemy enemy = _match.Enemies[i];
+                if (enemy.Id == enemyId)
+                    return OnRoad(enemy.Distance);
+            }
+
+            Vec2 point = RoadTurns.PlaceOnRoad(_match.Level.Path, fallback);
+            return new Vector3(point.X, point.Y, 0f);
+        }
+
         void SpawnShot(SimEvent ev)
         {
             TowerArt art = catalog != null ? catalog.FindTower(ev.TowerStatsId) : null;
@@ -831,7 +848,7 @@ namespace SimpleTowerDefense.Game
                 hit = ev.TowerStatsId == Campaign.Portal ? catalog.portalHit : catalog.ballistaHit;
             UseSprite(renderer);
             shot.AddComponent<ShotFlight>().Begin(
-                new Vector3(ev.To.X, ev.To.Y, 0f),
+                OnRoad(ev.EnemyId, ev.To),
                 impact,
                 hit,
                 _sfx);
@@ -844,7 +861,7 @@ namespace SimpleTowerDefense.Game
                 return;
             var death = new GameObject("Death");
             death.transform.SetParent(_board, false);
-            death.transform.position = new Vector3(ev.To.X, ev.To.Y, 0f);
+            death.transform.position = OnRoad(ev.EnemyId, ev.To);
             var renderer = death.AddComponent<SpriteRenderer>();
             renderer.sortingOrder = 21;
             UseSprite(renderer);
@@ -876,59 +893,117 @@ namespace SimpleTowerDefense.Game
         void ClearBoard()
         {
             for (int i = _board.childCount - 1; i >= 0; i--)
-                Destroy(_board.GetChild(i).gameObject);
+            {
+                Transform child = _board.GetChild(i);
+                MeshFilter filter = child.GetComponent<MeshFilter>();
+                if (filter != null && filter.sharedMesh != null)
+                    Destroy(filter.sharedMesh);
+                Destroy(child.gameObject);
+            }
             _enemies.Clear();
             _towers.Clear();
         }
 
-        void LayPath(Cell[] path, Sprite straight, Sprite corner)
+        void LayPath(Cell[] path)
         {
+            if (path == null)
+                return;
             for (int i = 0; i < path.Length; i++)
             {
-                bool hasIn = i > 0;
-                bool hasOut = i < path.Length - 1;
-                int inX = hasIn ? path[i - 1].X - path[i].X : 0;
-                int inY = hasIn ? path[i - 1].Y - path[i].Y : 0;
-                int outX = hasOut ? path[i + 1].X - path[i].X : 0;
-                int outY = hasOut ? path[i + 1].Y - path[i].Y : 0;
+                RoadPiece piece = RoadTurns.PieceAt(path, i);
                 Vector3 pos = Center(path[i]);
-                int cross = hasIn && hasOut ? RoadTurns.Cross(inX, inY, outX, outY) : 0;
-                if (cross != 0 && corner != null)
-                    LayCorner(corner, pos, new Vector3(outX, outY, 0f), cross < 0);
-                else
+                if (RoadTurns.IsStraight(piece))
                 {
-                    Vector3 dir = hasOut ? new Vector3(outX, outY, 0f) : new Vector3(-inX, -inY, 0f);
-                    LayStraight(straight, pos, dir);
+                    RoadTurns.StraightEnds(path, i, out float low, out float high);
+                    LayStrip(RoadSprite(piece), pos, piece == RoadPiece.EastWest, low, high);
                 }
+                else
+                    Put(RoadSprite(piece), pos, 2, 1f);
             }
         }
 
-        void LayStraight(Sprite sprite, Vector3 pos, Vector3 dir)
+        Sprite RoadSprite(RoadPiece piece)
         {
-            SpriteRenderer road = Put(sprite, pos, 1, 1f);
-            if (road == null || road.sprite == null)
-                return;
-            float ppu = road.sprite.pixelsPerUnit;
-            float sw = road.sprite.rect.width / ppu;
-            float sh = road.sprite.rect.height / ppu;
-            if (sw > 0.01f && sh > 0.01f)
+            if (catalog == null)
+                return null;
+            switch (piece)
             {
-                float thick = road.sprite.rect.width / road.sprite.rect.height;
-                road.transform.localScale = new Vector3(thick / sw, 1.06f / sh, 1f);
+                case RoadPiece.EastWest: return catalog.roadEw;
+                case RoadPiece.SouthEast: return catalog.roadSe;
+                case RoadPiece.SouthWest: return catalog.roadSw;
+                case RoadPiece.NorthEast: return catalog.roadNe;
+                case RoadPiece.NorthWest: return catalog.roadNw;
+                default: return catalog.road;
             }
-
-            if (dir.sqrMagnitude > 0.001f)
-                road.transform.up = dir;
         }
 
-        void LayCorner(Sprite sprite, Vector3 pos, Vector3 exit, bool flipX)
+        void LayStrip(Sprite sprite, Vector3 pos, bool horizontal, float low, float high)
         {
-            SpriteRenderer road = Put(sprite, pos, 2, 1f);
-            if (road == null)
+            if (sprite == null || sprite.texture == null)
                 return;
-            road.flipX = flipX;
-            if (exit.sqrMagnitude > 0.001f)
-                road.transform.up = exit;
+            float half = RoadTurns.HalfWidth;
+            float end = RoadTurns.EndOverlap;
+            Vector3 sw;
+            Vector3 se;
+            Vector3 nw;
+            Vector3 ne;
+            if (horizontal)
+            {
+                sw = new Vector3(-end, low - half, 0f);
+                se = new Vector3(end, high - half, 0f);
+                nw = new Vector3(-end, low + half, 0f);
+                ne = new Vector3(end, high + half, 0f);
+            }
+            else
+            {
+                sw = new Vector3(low - half, -end, 0f);
+                se = new Vector3(low + half, -end, 0f);
+                nw = new Vector3(high - half, end, 0f);
+                ne = new Vector3(high + half, end, 0f);
+            }
+
+            Rect rect = sprite.textureRect;
+            float tw = sprite.texture.width;
+            float th = sprite.texture.height;
+            float u0 = rect.xMin / tw;
+            float u1 = rect.xMax / tw;
+            float v0 = rect.yMin / th;
+            float v1 = rect.yMax / th;
+            var mesh = new Mesh { name = sprite.name };
+            mesh.vertices = new[] { sw, se, nw, ne };
+            mesh.uv = new[]
+            {
+                new Vector2(u0, v0),
+                new Vector2(u1, v0),
+                new Vector2(u0, v1),
+                new Vector2(u1, v1)
+            };
+            mesh.colors = new[] { Color.white, Color.white, Color.white, Color.white };
+            mesh.triangles = new[] { 0, 2, 1, 2, 3, 1 };
+            mesh.RecalculateBounds();
+
+            var go = new GameObject(sprite.name);
+            go.transform.SetParent(_board, false);
+            go.transform.position = pos;
+            go.AddComponent<MeshFilter>().sharedMesh = mesh;
+            var renderer = go.AddComponent<MeshRenderer>();
+            renderer.sharedMaterial = RoadMaterial(sprite);
+            renderer.sortingOrder = 1;
+            renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            renderer.receiveShadows = false;
+        }
+
+        Material RoadMaterial(Sprite sprite)
+        {
+            if (_spriteMaterial == null || sprite == null || sprite.texture == null)
+                return _spriteMaterial;
+            string key = sprite.name;
+            if (_roadMaterials.TryGetValue(key, out Material cached) && cached != null)
+                return cached;
+            var material = new Material(_spriteMaterial);
+            material.mainTexture = sprite.texture;
+            _roadMaterials[key] = material;
+            return material;
         }
 
         SpriteRenderer Put(Sprite sprite, Vector3 position, int order, float height)

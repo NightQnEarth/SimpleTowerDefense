@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 6a3e0db5bf0119548bd950f461f66aa5
+guid: aebedd91598f40b438959dae8f1b66aa
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5854521816068652546
-    second: road-corner_0
+      213: -3700420176906020341
+    second: road-nw_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: road-corner_0
+      name: road-nw_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 40
-        width: 216
-        height: 216
+        y: 0
+        width: 256
+        height: 256
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ef104774d6f80cea0800000000000000
-      internalID: -5854521816068652546
+      spriteID: b0a14db647775acc0800000000000000
+      internalID: -3700420176906020341
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      road-corner_0: -5854521816068652546
+      road-nw_0: -3700420176906020341
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

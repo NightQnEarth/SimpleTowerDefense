@@ -143,8 +143,12 @@ namespace SimpleTowerDefense.EditorTools
                 Building(Campaign.Portal, "Портал", CraftRoot + "/towers/portal", CraftRoot + "/shots/portal.png")
             };
             catalog.grass = SpriteAt(CraftRoot + "/tiles/grass.png");
-            catalog.road = SpriteAt(CraftRoot + "/tiles/road.png");
-            catalog.roadCorner = SpriteAt(CraftRoot + "/tiles/road-corner.png");
+            catalog.road = SpriteAt(CraftRoot + "/tiles/road-ns.png");
+            catalog.roadEw = SpriteAt(CraftRoot + "/tiles/road-ew.png");
+            catalog.roadSe = SpriteAt(CraftRoot + "/tiles/road-se.png");
+            catalog.roadSw = SpriteAt(CraftRoot + "/tiles/road-sw.png");
+            catalog.roadNe = SpriteAt(CraftRoot + "/tiles/road-ne.png");
+            catalog.roadNw = SpriteAt(CraftRoot + "/tiles/road-nw.png");
             catalog.tree = SpriteAt(CraftRoot + "/tiles/tree.png");
             catalog.gate = SpriteAt(CraftRoot + "/tiles/gate.png");
             catalog.water = new[] { SpriteAt(CraftRoot + "/tiles/water.png") };
@@ -359,7 +363,12 @@ namespace SimpleTowerDefense.EditorTools
             if (catalog == null || catalog.grass == null)
                 return false;
             string path = AssetDatabase.GetAssetPath(catalog.grass);
-            return catalog.roadCorner != null
+            return catalog.road != null
+                && catalog.roadEw != null
+                && catalog.roadSe != null
+                && catalog.roadSw != null
+                && catalog.roadNe != null
+                && catalog.roadNw != null
                 && path != null
                 && path.Replace('\\', '/').Contains("Art/CraftPix/");
         }

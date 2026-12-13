@@ -386,6 +386,151 @@ namespace SimpleTowerDefense.Tests
         }
 
         [Test]
+        public void RoadPieces_LineMouthsUpWithTheNeighborCorner()
+        {
+            float k = RoadTurns.MouthShift;
+            Cell[] first = Campaign.GetLevel(0).Path;
+            Assert.AreEqual(RoadPiece.NorthWest, RoadTurns.PieceAt(first, FindCell(first, 4, 2)));
+            Assert.AreEqual(RoadPiece.SouthEast, RoadTurns.PieceAt(first, FindCell(first, 4, 4)));
+            Assert.AreEqual(RoadPiece.EastWest, RoadTurns.PieceAt(first, FindCell(first, 0, 2)));
+
+            RoadTurns.StraightEnds(first, FindCell(first, 4, 3), out float south, out float north);
+            Assert.AreEqual(k, south, 0.0001f);
+            Assert.AreEqual(-k, north, 0.0001f);
+            RoadTurns.StraightEnds(first, FindCell(first, 2, 2), out float entranceWest, out float entranceEast);
+            Assert.AreEqual(-k, entranceWest, 0.0001f);
+            Assert.AreEqual(-k, entranceEast, 0.0001f);
+            RoadTurns.StraightEnds(first, FindCell(first, 7, 4), out float exitWest, out float exitEast);
+            Assert.AreEqual(k, exitWest, 0.0001f);
+            Assert.AreEqual(k, exitEast, 0.0001f);
+
+            Cell[] second = Campaign.GetLevel(1).Path;
+            RoadTurns.StraightEnds(second, FindCell(second, 2, 4), out float columnSouth, out float columnNorth);
+            Assert.AreEqual(-k, columnSouth, 0.0001f);
+            Assert.AreEqual(-k, columnNorth, 0.0001f);
+        }
+
+        [Test]
+        public void RoadCenterline_FollowsThePaintedRoadOnEveryLevel()
+        {
+            float k = RoadTurns.MouthShift;
+            Cell[] first = Campaign.GetLevel(0).Path;
+            Vec2 entrance = RoadTurns.Along(first, FindCell(first, 2, 2));
+            Assert.AreEqual(2.5f, entrance.X, 0.001f);
+            Assert.AreEqual(2.5f - k, entrance.Y, 0.001f);
+            Vec2 entranceSim = GridMap.Center(new Cell(2, 2));
+            Assert.AreEqual(entrance.Y, RoadTurns.PlaceOnRoad(first, entranceSim).Y, 0.001f);
+            Assert.Greater(System.Math.Abs(entranceSim.Y - entrance.Y), 0.1f);
+
+            Vec2 bendIn = RoadTurns.CellPoint(first, FindCell(first, 4, 2), 0f);
+            Vec2 bendOut = RoadTurns.CellPoint(first, FindCell(first, 4, 2), 1f);
+            Assert.AreEqual(4f, bendIn.X, 0.001f);
+            Assert.AreEqual(2.5f - k, bendIn.Y, 0.001f);
+            Assert.AreEqual(4.5f + k, bendOut.X, 0.001f);
+            Assert.AreEqual(3f, bendOut.Y, 0.001f);
+
+            Vec2 exit = RoadTurns.Along(first, FindCell(first, 7, 4));
+            Assert.AreEqual(7.5f, exit.X, 0.001f);
+            Assert.AreEqual(4.5f + k, exit.Y, 0.001f);
+
+            Cell[] straight = Campaign.GetLevel(2).Path;
+            Vec2 plain = GridMap.Center(straight[5]);
+            Vec2 plainDrawn = RoadTurns.PlaceOnRoad(straight, plain);
+            Assert.AreEqual(plain.X, plainDrawn.X, 0.001f);
+            Assert.AreEqual(plain.Y, plainDrawn.Y, 0.001f);
+
+            for (int level = 0; level < Campaign.LevelCount; level++)
+            {
+                Cell[] path = Campaign.GetLevel(level).Path;
+                for (int i = 0; i < path.Length; i++)
+                {
+                    RoadPiece piece = RoadTurns.PieceAt(path, i);
+                    if (RoadTurns.IsStraight(piece))
+                        AssertStraightCenterline(path, i, level);
+                    else
+                        AssertCornerArc(path, i, level);
+                }
+
+                for (int i = 0; i < path.Length - 1; i++)
+                {
+                    Vec2 leaving = RoadTurns.CellPoint(path, i, 1f);
+                    Vec2 entering = RoadTurns.CellPoint(path, i + 1, 0f);
+                    string joint = "Level " + (level + 1) + " joint " + path[i].X + "," + path[i].Y;
+                    Assert.AreEqual(leaving.X, entering.X, 0.001f, joint);
+                    Assert.AreEqual(leaving.Y, entering.Y, 0.001f, joint);
+                    Vec2 walked = RoadTurns.OnRoad(path, i, 0.5f);
+                    Assert.AreEqual(leaving.X, walked.X, 0.001f, joint);
+                    Assert.AreEqual(leaving.Y, walked.Y, 0.001f, joint);
+                    Vec2 atDistance = RoadTurns.Along(path, i + 0.5f);
+                    Assert.AreEqual(leaving.X, atDistance.X, 0.001f, joint);
+                    Assert.AreEqual(leaving.Y, atDistance.Y, 0.001f, joint);
+                }
+            }
+        }
+
+        static void AssertStraightCenterline(Cell[] path, int index, int level)
+        {
+            RoadTurns.StraightEnds(path, index, out float low, out float high);
+            Cell cell = path[index];
+            Vec2 start = RoadTurns.CellPoint(path, index, 0f);
+            Vec2 end = RoadTurns.CellPoint(path, index, 1f);
+            Vec2 mid = RoadTurns.CellPoint(path, index, 0.5f);
+            string where = "Level " + (level + 1) + " straight " + cell.X + "," + cell.Y;
+            if (RoadTurns.PieceAt(path, index) == RoadPiece.EastWest)
+            {
+                Vec2 west = start.X <= end.X ? start : end;
+                Vec2 east = start.X <= end.X ? end : start;
+                Assert.AreEqual(cell.X, west.X, 0.001f, where);
+                Assert.AreEqual(cell.X + 1f, east.X, 0.001f, where);
+                Assert.AreEqual(cell.Y + 0.5f + low, west.Y, 0.001f, where);
+                Assert.AreEqual(cell.Y + 0.5f + high, east.Y, 0.001f, where);
+                Assert.AreEqual(cell.X + 0.5f, mid.X, 0.001f, where);
+                Assert.AreEqual((west.Y + east.Y) * 0.5f, mid.Y, 0.001f, where);
+                return;
+            }
+
+            Vec2 south = start.Y <= end.Y ? start : end;
+            Vec2 north = start.Y <= end.Y ? end : start;
+            Assert.AreEqual(cell.Y, south.Y, 0.001f, where);
+            Assert.AreEqual(cell.Y + 1f, north.Y, 0.001f, where);
+            Assert.AreEqual(cell.X + 0.5f + low, south.X, 0.001f, where);
+            Assert.AreEqual(cell.X + 0.5f + high, north.X, 0.001f, where);
+            Assert.AreEqual(cell.Y + 0.5f, mid.Y, 0.001f, where);
+            Assert.AreEqual((south.X + north.X) * 0.5f, mid.X, 0.001f, where);
+        }
+
+        static void AssertCornerArc(Cell[] path, int index, int level)
+        {
+            RoadPiece piece = RoadTurns.PieceAt(path, index);
+            Cell cell = path[index];
+            Vec2 center = RoadTurns.ArcCenter(piece, cell);
+            string where = "Level " + (level + 1) + " corner " + cell.X + "," + cell.Y;
+            for (int s = 0; s <= 4; s++)
+            {
+                Vec2 point = RoadTurns.CellPoint(path, index, s / 4f);
+                Assert.AreEqual(RoadTurns.ArcRadius, Vec2.Distance(center, point), 0.002f, where);
+            }
+
+            Vec2 middle = RoadTurns.CellPoint(path, index, 0.5f);
+            Assert.GreaterOrEqual(middle.X, cell.X - 0.02f, where);
+            Assert.LessOrEqual(middle.X, cell.X + 1.02f, where);
+            Assert.GreaterOrEqual(middle.Y, cell.Y - 0.02f, where);
+            Assert.LessOrEqual(middle.Y, cell.Y + 1.02f, where);
+        }
+
+        static int FindCell(Cell[] path, int x, int y)
+        {
+            for (int i = 0; i < path.Length; i++)
+            {
+                if (path[i].X == x && path[i].Y == y)
+                    return i;
+            }
+
+            Assert.Fail("No cell " + x + "," + y);
+            return -1;
+        }
+
+        [Test]
         public void Campaign_SideSpritesFaceRight()
         {
             Assert.IsFalse(Campaign.EnemySideFacesLeft(Campaign.Leafbug));

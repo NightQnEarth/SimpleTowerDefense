@@ -48,11 +48,15 @@ namespace SimpleTowerDefense.Tests
         }
 
         [Test]
-        public void Catalog_RoadCornerJoinsBothDirections()
+        public void Catalog_RoadPiecesComeFromTheTileset()
         {
             GameCatalog catalog = LoadCatalog();
-            Assert.IsNotNull(catalog.roadCorner, "Turns still use a straight strip and break at the corner.");
-            Assert.IsTrue(AssetDatabase.GetAssetPath(catalog.roadCorner).Contains("road-corner"));
+            AssertPiece(catalog.road, "road-ns");
+            AssertPiece(catalog.roadEw, "road-ew");
+            AssertPiece(catalog.roadSe, "road-se");
+            AssertPiece(catalog.roadSw, "road-sw");
+            AssertPiece(catalog.roadNe, "road-ne");
+            AssertPiece(catalog.roadNw, "road-nw");
         }
 
         [Test]
@@ -91,6 +95,13 @@ namespace SimpleTowerDefense.Tests
             Assert.IsNotNull(First(sprites), label + " first frame is null (invisible unit / broken catalog ref)");
             for (int i = 0; i < sprites.Length; i++)
                 Assert.IsNotNull(sprites[i], label + "[" + i + "] is null");
+        }
+
+        static void AssertPiece(Sprite sprite, string file)
+        {
+            Assert.IsNotNull(sprite, file + " is missing from the catalog.");
+            string path = AssetDatabase.GetAssetPath(sprite);
+            Assert.IsTrue(path.Contains("Art/CraftPix/tiles/" + file), file + " path: " + path);
         }
 
         static void AssertTowerArt(TowerArt art, string id)
