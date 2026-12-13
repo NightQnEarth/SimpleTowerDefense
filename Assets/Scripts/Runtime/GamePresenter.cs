@@ -161,7 +161,7 @@ namespace SimpleTowerDefense.Game
 
             _notice = won ? "Победа" : "Поражение";
             _commandBar.SetActive(false);
-            _endTitle.text = _notice;
+            _endTitle.text = CampaignProgress.MatchEndTitle(won, _levelIndex, Campaign.LevelCount);
             Ink(_endTitle);
             _endPanel.SetActive(true);
             RefreshHud();
@@ -1138,7 +1138,7 @@ namespace SimpleTowerDefense.Game
         public void DebugShowResult(bool won)
         {
             _playing = false;
-            _endTitle.text = won ? "Победа" : "Поражение";
+            _endTitle.text = CampaignProgress.MatchEndTitle(won, Campaign.LevelCount - 1, Campaign.LevelCount);
             Ink(_endTitle);
             _endPanel.SetActive(true);
             _fightButton.gameObject.SetActive(false);
@@ -1152,17 +1152,20 @@ namespace SimpleTowerDefense.Game
             _endPanel.transform.SetParent(_hud.transform, false);
             var rect = _endPanel.AddComponent<RectTransform>();
             rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
-            rect.sizeDelta = new Vector2(600f, 250f);
+            rect.sizeDelta = new Vector2(640f, 280f);
             var image = _endPanel.AddComponent<Image>();
             image.sprite = UiChrome.Panel;
             image.type = Image.Type.Sliced;
-            _endTitle = StretchText(_endPanel.transform, 40, new Vector2(24f, 8f));
+            _endTitle = StretchText(_endPanel.transform, 36, new Vector2(24f, 8f));
             var titleRect = _endTitle.rectTransform;
             titleRect.anchorMin = new Vector2(0f, 1f);
             titleRect.anchorMax = new Vector2(1f, 1f);
             titleRect.pivot = new Vector2(0.5f, 1f);
-            titleRect.anchoredPosition = new Vector2(0f, -22f);
-            titleRect.sizeDelta = new Vector2(-48f, 72f);
+            titleRect.anchoredPosition = new Vector2(0f, -18f);
+            titleRect.sizeDelta = new Vector2(-48f, 110f);
+            _endTitle.verticalOverflow = VerticalWrapMode.Overflow;
+            _endTitle.resizeTextForBestFit = false;
+            _endTitle.fontSize = 34;
             Ink(_endTitle);
             Button again = MakeButton(_endPanel.transform, "Заново", true);
             PlaceCorner(again.GetComponent<RectTransform>(), new Vector2(0f, 0f), new Vector2(28f, 24f), new Vector2(250f, 64f));
@@ -1434,7 +1437,9 @@ namespace SimpleTowerDefense.Game
                 if (Mathf.Abs(direction.X) > Mathf.Abs(direction.Y))
                 {
                     frames = Art.side;
-                    flip = direction.X < 0f;
+                    // Spire scorpion side frames face left; other bugs face right.
+                    bool sideFacesLeft = Art.id == Campaign.Scorpion;
+                    flip = sideFacesLeft ? direction.X > 0f : direction.X < 0f;
                 }
                 else if (direction.Y > 0.1f)
                 {
@@ -1469,11 +1474,7 @@ namespace SimpleTowerDefense.Game
 
                 HealthFill.transform.localScale = new Vector3(HealthWidth * ratio, HealthHeight, 1f);
                 HealthFill.transform.localPosition = new Vector3(-0.5f * HealthWidth * (1f - ratio), 0f, 0f);
-                HealthFill.color = ratio > 0.5f
-                    ? new Color(0.35f, 0.85f, 0.3f, 1f)
-                    : ratio > 0.25f
-                        ? new Color(0.95f, 0.75f, 0.2f, 1f)
-                        : new Color(0.9f, 0.25f, 0.2f, 1f);
+                HealthFill.color = new Color(0.35f, 0.85f, 0.3f, 1f);
             }
         }
 

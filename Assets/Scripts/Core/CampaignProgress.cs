@@ -23,6 +23,15 @@ namespace SimpleTowerDefense.Core
             return unlocked;
         }
 
+        public static string MatchEndTitle(bool won, int levelIndex, int levelCount)
+        {
+            if (!won)
+                return "Поражение";
+            if (levelCount > 0 && levelIndex >= levelCount - 1)
+                return "Победа\nВы прошли кампанию!";
+            return "Победа";
+        }
+
         public static int ResetValue()
         {
             return 1;

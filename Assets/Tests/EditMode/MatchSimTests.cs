@@ -345,6 +345,15 @@ namespace SimpleTowerDefense.Tests
         }
 
         [Test]
+        public void CampaignProgress_MatchEndTitleAnnouncesCampaignClear()
+        {
+            Assert.AreEqual("Поражение", CampaignProgress.MatchEndTitle(false, 5, 6));
+            Assert.AreEqual("Победа", CampaignProgress.MatchEndTitle(true, 0, 6));
+            Assert.AreEqual("Победа", CampaignProgress.MatchEndTitle(true, 4, 6));
+            Assert.AreEqual("Победа\nВы прошли кампанию!", CampaignProgress.MatchEndTitle(true, 5, 6));
+        }
+
+        [Test]
         public void BoardFraming_KeepsMapLargeOnPhoneAspects()
         {
             LevelSpec level = Campaign.GetLevel(0);
