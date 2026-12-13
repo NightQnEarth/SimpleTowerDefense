@@ -48,6 +48,14 @@ namespace SimpleTowerDefense.Tests
         }
 
         [Test]
+        public void Catalog_RoadCornerJoinsBothDirections()
+        {
+            GameCatalog catalog = LoadCatalog();
+            Assert.IsNotNull(catalog.roadCorner, "Turns still use a straight strip and break at the corner.");
+            Assert.IsTrue(AssetDatabase.GetAssetPath(catalog.roadCorner).Contains("road-corner"));
+        }
+
+        [Test]
         public void Catalog_ArtComesFromCraftPixSelection()
         {
             GameCatalog catalog = LoadCatalog();

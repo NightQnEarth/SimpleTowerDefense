@@ -9,6 +9,7 @@ namespace SimpleTowerDefense.Game
         public TowerArt[] towers;
         public Sprite grass;
         public Sprite road;
+        public Sprite roadCorner;
         public Sprite tree;
         public Sprite gate;
         public Sprite[] water;

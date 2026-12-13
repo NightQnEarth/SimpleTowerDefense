@@ -316,12 +316,7 @@ namespace SimpleTowerDefense.Game
 
             int roadY = 0;
             for (int x = x0; x <= x1; x++)
-            {
-                Vector3 pos = new Vector3(x + 0.5f, roadY + 0.5f, 0f);
-                SpriteRenderer road = Put(roadSprite, pos, 1, 1f);
-                if (road != null)
-                    road.transform.up = Vector3.right;
-            }
+                LayStraight(roadSprite, new Vector3(x + 0.5f, roadY + 0.5f, 0f), Vector3.right);
 
             if (gate != null)
             {
@@ -457,25 +452,8 @@ namespace SimpleTowerDefense.Game
                     pond.color = new Color(0.23f, 0.36f, 0.24f);
             }
 
-            for (int i = 0; i < level.Path.Length; i++)
-            {
-                Vector3 pos = Center(level.Path[i]);
-                SpriteRenderer road = Put(roadSprite, pos, 1, 1f);
-                if (road == null || road.sprite == null)
-                    continue;
-                float ppu = road.sprite.pixelsPerUnit;
-                float sw = road.sprite.rect.width / ppu;
-                float sh = road.sprite.rect.height / ppu;
-                if (sw > 0.01f && sh > 0.01f)
-                    road.transform.localScale = new Vector3(0.86f / sw, 1.05f / sh, 1f);
-                Vector3 dir = Vector3.up;
-                if (i < level.Path.Length - 1)
-                    dir = Center(level.Path[i + 1]) - pos;
-                else if (i > 0)
-                    dir = pos - Center(level.Path[i - 1]);
-                if (dir.sqrMagnitude > 0.001f)
-                    road.transform.up = dir;
-            }
+            Sprite corner = catalog != null ? catalog.roadCorner : null;
+            LayPath(level.Path, roadSprite, corner);
 
             if (level.Path.Length > 0 && gate != null)
             {
@@ -901,6 +879,56 @@ namespace SimpleTowerDefense.Game
                 Destroy(_board.GetChild(i).gameObject);
             _enemies.Clear();
             _towers.Clear();
+        }
+
+        void LayPath(Cell[] path, Sprite straight, Sprite corner)
+        {
+            for (int i = 0; i < path.Length; i++)
+            {
+                bool hasIn = i > 0;
+                bool hasOut = i < path.Length - 1;
+                int inX = hasIn ? path[i - 1].X - path[i].X : 0;
+                int inY = hasIn ? path[i - 1].Y - path[i].Y : 0;
+                int outX = hasOut ? path[i + 1].X - path[i].X : 0;
+                int outY = hasOut ? path[i + 1].Y - path[i].Y : 0;
+                Vector3 pos = Center(path[i]);
+                int cross = hasIn && hasOut ? RoadTurns.Cross(inX, inY, outX, outY) : 0;
+                if (cross != 0 && corner != null)
+                    LayCorner(corner, pos, new Vector3(outX, outY, 0f), cross < 0);
+                else
+                {
+                    Vector3 dir = hasOut ? new Vector3(outX, outY, 0f) : new Vector3(-inX, -inY, 0f);
+                    LayStraight(straight, pos, dir);
+                }
+            }
+        }
+
+        void LayStraight(Sprite sprite, Vector3 pos, Vector3 dir)
+        {
+            SpriteRenderer road = Put(sprite, pos, 1, 1f);
+            if (road == null || road.sprite == null)
+                return;
+            float ppu = road.sprite.pixelsPerUnit;
+            float sw = road.sprite.rect.width / ppu;
+            float sh = road.sprite.rect.height / ppu;
+            if (sw > 0.01f && sh > 0.01f)
+            {
+                float thick = road.sprite.rect.width / road.sprite.rect.height;
+                road.transform.localScale = new Vector3(thick / sw, 1.06f / sh, 1f);
+            }
+
+            if (dir.sqrMagnitude > 0.001f)
+                road.transform.up = dir;
+        }
+
+        void LayCorner(Sprite sprite, Vector3 pos, Vector3 exit, bool flipX)
+        {
+            SpriteRenderer road = Put(sprite, pos, 2, 1f);
+            if (road == null)
+                return;
+            road.flipX = flipX;
+            if (exit.sqrMagnitude > 0.001f)
+                road.transform.up = exit;
         }
 
         SpriteRenderer Put(Sprite sprite, Vector3 position, int order, float height)

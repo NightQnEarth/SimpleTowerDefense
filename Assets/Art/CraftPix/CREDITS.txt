@@ -4,6 +4,7 @@
 Карта: Free Tower Defense 2D Vector TileSet, биом game_background_4
 (земля, прямая дорога, сухое дерево, каменный мост).
 Полоса дороги перекрашена в грунт, чтобы её было видно на оливковой земле.
+Поворот на клетке собран из этой полосы: дорога входит в центр клетки и выходит в новую сторону.
 https://craftpix.net/freebies/free-tower-defense-2d-vector-tileset/
 
 Башни: Stone Tower Defense.

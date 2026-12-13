@@ -168,6 +168,7 @@ MonoBehaviour:
       impact: []
   grass: {fileID: 21300000, guid: 2b4856e87dadbd04a8168c15b77e2cd9, type: 3}
   road: {fileID: 21300000, guid: 11df8984b420eac42b8f719bdcf1e2c1, type: 3}
+  roadCorner: {fileID: 21300000, guid: 6a3e0db5bf0119548bd950f461f66aa5, type: 3}
   tree: {fileID: 21300000, guid: 2a508737854ef0d46a42a7da1161968b, type: 3}
   gate: {fileID: 21300000, guid: 9dc84a7dd121c484e9693af49a0d0c73, type: 3}
   water:

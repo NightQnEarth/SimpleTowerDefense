@@ -144,6 +144,7 @@ namespace SimpleTowerDefense.EditorTools
             };
             catalog.grass = SpriteAt(CraftRoot + "/tiles/grass.png");
             catalog.road = SpriteAt(CraftRoot + "/tiles/road.png");
+            catalog.roadCorner = SpriteAt(CraftRoot + "/tiles/road-corner.png");
             catalog.tree = SpriteAt(CraftRoot + "/tiles/tree.png");
             catalog.gate = SpriteAt(CraftRoot + "/tiles/gate.png");
             catalog.water = new[] { SpriteAt(CraftRoot + "/tiles/water.png") };
@@ -358,7 +359,9 @@ namespace SimpleTowerDefense.EditorTools
             if (catalog == null || catalog.grass == null)
                 return false;
             string path = AssetDatabase.GetAssetPath(catalog.grass);
-            return path != null && path.Replace('\\', '/').Contains("Art/CraftPix/");
+            return catalog.roadCorner != null
+                && path != null
+                && path.Replace('\\', '/').Contains("Art/CraftPix/");
         }
 
         static void ImportCraftPix()

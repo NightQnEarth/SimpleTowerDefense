@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using NUnit.Framework;
 using SimpleTowerDefense.Core;
+using SimpleTowerDefense.Game;
 
 namespace SimpleTowerDefense.Tests
 {
@@ -351,6 +352,37 @@ namespace SimpleTowerDefense.Tests
             Assert.AreEqual("Победа", CampaignProgress.MatchEndTitle(true, 0, 6));
             Assert.AreEqual("Победа", CampaignProgress.MatchEndTitle(true, 4, 6));
             Assert.AreEqual("Победа\nВы прошли кампанию!", CampaignProgress.MatchEndTitle(true, 5, 6));
+        }
+
+        [Test]
+        public void CampaignPaths_StepToNeighborsAndTurnAtRightAngles()
+        {
+            for (int level = 0; level < Campaign.LevelCount; level++)
+            {
+                Cell[] path = Campaign.GetLevel(level).Path;
+                Assert.Greater(path.Length, 2, "Level " + (level + 1));
+                for (int i = 1; i < path.Length; i++)
+                {
+                    int stepX = path[i].X - path[i - 1].X;
+                    int stepY = path[i].Y - path[i - 1].Y;
+                    Assert.AreEqual(1, System.Math.Abs(stepX) + System.Math.Abs(stepY),
+                        "Level " + (level + 1) + " leaves a gap or a diagonal at " + path[i].X + "," + path[i].Y);
+                }
+
+                for (int i = 1; i < path.Length - 1; i++)
+                {
+                    int inX = path[i - 1].X - path[i].X;
+                    int inY = path[i - 1].Y - path[i].Y;
+                    int outX = path[i + 1].X - path[i].X;
+                    int outY = path[i + 1].Y - path[i].Y;
+                    int cross = RoadTurns.Cross(inX, inY, outX, outY);
+                    int dot = inX * outX + inY * outY;
+                    bool straight = cross == 0 && dot == -1;
+                    bool rightAngle = System.Math.Abs(cross) == 1 && dot == 0;
+                    Assert.IsTrue(straight || rightAngle,
+                        "Level " + (level + 1) + " bend at " + path[i].X + "," + path[i].Y + " is not a straight cell or a right angle");
+                }
+            }
         }
 
         [Test]
