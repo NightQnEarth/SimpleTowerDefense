@@ -139,7 +139,7 @@ namespace SimpleTowerDefense.EditorTools
             };
             catalog.towers = new[]
             {
-                Building(Campaign.Ballista, "Баллиста", CraftRoot + "/towers/ballista", CraftRoot + "/shots/ballista.png"),
+                Building(Campaign.Ballista, "Башня", CraftRoot + "/towers/ballista", CraftRoot + "/shots/ballista.png"),
                 Building(Campaign.Portal, "Портал", CraftRoot + "/towers/portal", CraftRoot + "/shots/portal.png")
             };
             catalog.grass = SpriteAt(CraftRoot + "/tiles/grass.png");

@@ -26,6 +26,7 @@ namespace SimpleTowerDefense.Game
         readonly List<TowerView> _towers = new List<TowerView>();
         readonly List<Cell> _path = new List<Cell>();
         readonly List<RaycastResult> _uiHits = new List<RaycastResult>();
+        SpriteRenderer _ghost;
 
         Camera _camera;
         Transform _board;
@@ -82,7 +83,10 @@ namespace SimpleTowerDefense.Game
         void Update()
         {
             if (!_playing || _match == null)
+            {
+                HideGhost();
                 return;
+            }
 
             if (!_paused)
             {
@@ -94,9 +98,16 @@ namespace SimpleTowerDefense.Game
 
             RefreshHud();
             if (_match.Result == MatchResult.Playing)
+            {
                 ReadPointer();
-            else if (!_paused)
-                FinishMatch();
+                SyncGhost();
+            }
+            else
+            {
+                HideGhost();
+                if (!_paused)
+                    FinishMatch();
+            }
         }
 
         void ShowMenu()
@@ -166,6 +177,67 @@ namespace SimpleTowerDefense.Game
             Ink(_endTitle);
             _endPanel.SetActive(true);
             RefreshHud();
+        }
+
+        static string TowerTitle(string id)
+        {
+            return id == Campaign.Portal ? "Портал" : "Башня";
+        }
+
+        void HideGhost()
+        {
+            if (_ghost != null)
+                _ghost.enabled = false;
+        }
+
+        void SyncGhost()
+        {
+            if (string.IsNullOrEmpty(_buildId) || _camera == null || _board == null || !AimPoint(out Vector2 screen) || OverUi(screen))
+            {
+                HideGhost();
+                return;
+            }
+
+            if (_ghost == null)
+            {
+                var ghost = new GameObject("Placement");
+                ghost.transform.SetParent(_board, false);
+                _ghost = ghost.AddComponent<SpriteRenderer>();
+                _ghost.sortingOrder = 12;
+                UseSprite(_ghost);
+            }
+
+            float depth = Mathf.Abs(_camera.transform.position.z);
+            if (depth < 0.01f)
+                depth = 10f;
+            Vector3 world = _camera.ScreenToWorldPoint(new Vector3(screen.x, screen.y, depth));
+            var cell = new Cell(Mathf.FloorToInt(world.x), Mathf.FloorToInt(world.y));
+            _ghost.transform.position = new Vector3(cell.X + 0.5f, cell.Y + 0.5f, 0f);
+            TowerArt art = catalog != null ? catalog.FindTower(_buildId) : null;
+            Sprite sprite = art != null && art.bases != null && art.bases.Length > 0 ? art.bases[0] : null;
+            _ghost.sprite = sprite != null ? sprite : _pixel;
+            Fit(_ghost.transform, _ghost.sprite, 1.7f);
+            bool legal = _match.CheckPlace(_buildId, cell) == ActionResult.Ok;
+            _ghost.color = legal ? new Color(1f, 1f, 1f, 0.5f) : new Color(1f, 0.35f, 0.3f, 0.5f);
+            _ghost.enabled = true;
+        }
+
+        static bool AimPoint(out Vector2 screen)
+        {
+            if (Touchscreen.current != null && Touchscreen.current.primaryTouch.press.isPressed)
+            {
+                screen = Touchscreen.current.primaryTouch.position.ReadValue();
+                return true;
+            }
+
+            if (Mouse.current != null)
+            {
+                screen = Mouse.current.position.ReadValue();
+                return true;
+            }
+
+            screen = default;
+            return false;
         }
 
         void ReadPointer()
@@ -523,7 +595,7 @@ namespace SimpleTowerDefense.Game
             if (!show)
                 return;
             SimTower tower = _match.Towers[_selectedTower];
-            string title = tower.StatsId == Campaign.Portal ? "Портал" : "Баллиста";
+            string title = TowerTitle(tower.StatsId);
             _commandText.text = title + "   ·   уровень " + tower.Rank;
             bool maxed = tower.Rank >= 3;
             _upgradeLabel.text = maxed ? "Максимум" : "Улучшить  " + tower.UpgradeCost;
@@ -601,7 +673,7 @@ namespace SimpleTowerDefense.Game
             {
                 string id = ids[i];
                 TowerStats stats = _match.Level.Towers[id];
-                string title = id == Campaign.Portal ? "Портал  " + stats.Cost : "Баллиста  " + stats.Cost;
+                string title = TowerTitle(id) + "  " + stats.Cost;
                 Button button = MakeButton(_buildBar, title, true);
                 RectTransform rect = button.GetComponent<RectTransform>();
                 rect.anchorMin = rect.anchorMax = new Vector2(0f, 0f);
@@ -907,6 +979,7 @@ namespace SimpleTowerDefense.Game
             }
             _enemies.Clear();
             _towers.Clear();
+            _ghost = null;
         }
 
         void LayPath(Cell[] path)

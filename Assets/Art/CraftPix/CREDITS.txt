@@ -8,7 +8,7 @@
 https://craftpix.net/freebies/free-tower-defense-2d-vector-tileset/
 
 Башни: Stone Tower Defense.
-Баллиста — столбы 3, 15 и 6. Портал — жаровни 12, 14 и 13.
+Башня — столбы 3, 15 и 6. Портал — жаровни 12, 14 и 13.
 Лицензия архива: https://craftpix.net/file-licenses/
 
 Враги: Free Monster Enemy Sprites for Tower Defense.
