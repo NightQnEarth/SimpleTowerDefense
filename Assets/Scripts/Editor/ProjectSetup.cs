@@ -35,7 +35,7 @@ namespace SimpleTowerDefense.EditorTools
             {
                 if (EditorApplication.isPlayingOrWillChangePlaymode)
                     return;
-                if (!IsReady() || FirebugNeedsPairing())
+                if (!IsReady() || FirebugNeedsPairing() || CatalogArtBroken())
                     Setup();
                 RepairOpenPresenter();
             };
@@ -45,6 +45,58 @@ namespace SimpleTowerDefense.EditorTools
         {
             Sprite sprite = Named(Firebug, "r0_c0");
             return sprite == null || sprite.rect.width < 100f;
+        }
+
+        static bool CatalogArtBroken()
+        {
+            GameCatalog catalog = AssetDatabase.LoadAssetAtPath<GameCatalog>(CatalogPath);
+            if (catalog == null)
+                return true;
+            return EnemyArtBroken(catalog.FindEnemy(Campaign.Leafbug))
+                || EnemyArtBroken(catalog.FindEnemy(Campaign.Firebug))
+                || EnemyArtBroken(catalog.FindEnemy(Campaign.Scorpion))
+                || EnemyArtBroken(catalog.FindEnemy(Campaign.Crab))
+                || TowerArtBroken(catalog.FindTower(Campaign.Ballista))
+                || TowerArtBroken(catalog.FindTower(Campaign.Portal));
+        }
+
+        static bool EnemyArtBroken(EnemyArt art)
+        {
+            if (art == null)
+                return true;
+            return FirstSpriteIn(art.down) == null
+                || FirstSpriteIn(art.up) == null
+                || FirstSpriteIn(art.side) == null
+                || FirstSpriteIn(art.death) == null;
+        }
+
+        static bool TowerArtBroken(TowerArt art)
+        {
+            if (art == null || art.bases == null || art.bases.Length == 0 || art.bases[0] == null)
+                return true;
+            if (art.ranks == null || art.ranks.Length == 0)
+                return true;
+            for (int i = 0; i < art.ranks.Length; i++)
+            {
+                RankArt rank = art.ranks[i];
+                if (rank == null || FirstSpriteIn(rank.weapon) == null || rank.projectile == null)
+                    return true;
+            }
+
+            return false;
+        }
+
+        static Sprite FirstSpriteIn(Sprite[] sprites)
+        {
+            if (sprites == null)
+                return null;
+            for (int i = 0; i < sprites.Length; i++)
+            {
+                if (sprites[i] != null)
+                    return sprites[i];
+            }
+
+            return null;
         }
 
         public static void BatchReslice()
@@ -257,7 +309,8 @@ namespace SimpleTowerDefense.EditorTools
             if (!force
                 && importer.spriteImportMode == SpriteImportMode.Multiple
                 && importer.spritesheet != null
-                && importer.spritesheet.Length == rects.Length)
+                && importer.spritesheet.Length == rects.Length
+                && importer.spritesheet[0].name == rects[0].Name)
                 return;
 
             var metas = new SpriteMetaData[rects.Length];

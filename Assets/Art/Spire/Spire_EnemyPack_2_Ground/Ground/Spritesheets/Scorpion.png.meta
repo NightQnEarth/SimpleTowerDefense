@@ -218,6 +218,222 @@ TextureImporter:
   - first:
       213: 3937016174206515847
     second: Scorpion_71
+  - first:
+      213: -3688909033475034589
+    second: r0_c0
+  - first:
+      213: -5417146404965942345
+    second: r0_c1
+  - first:
+      213: 600052556773312295
+    second: r0_c2
+  - first:
+      213: -2314734346102751882
+    second: r0_c3
+  - first:
+      213: -2579955990337666107
+    second: r0_c4
+  - first:
+      213: 2266675828921037237
+    second: r0_c5
+  - first:
+      213: 718835207250597562
+    second: r0_c6
+  - first:
+      213: 5960042419457363190
+    second: r0_c7
+  - first:
+      213: 5220388387581955415
+    second: r1_c0
+  - first:
+      213: -7476725632101494370
+    second: r1_c1
+  - first:
+      213: 8671089482503358152
+    second: r1_c2
+  - first:
+      213: 5487730101830454055
+    second: r1_c3
+  - first:
+      213: -1309358825635427715
+    second: r1_c4
+  - first:
+      213: -7462469441668921694
+    second: r1_c5
+  - first:
+      213: 8910981553844970681
+    second: r1_c6
+  - first:
+      213: -1744552166584657824
+    second: r1_c7
+  - first:
+      213: -2240728216559566074
+    second: r2_c0
+  - first:
+      213: 4792306506610990527
+    second: r2_c1
+  - first:
+      213: -5950594581950738134
+    second: r2_c2
+  - first:
+      213: 8999450922021447098
+    second: r2_c3
+  - first:
+      213: -182273286510503173
+    second: r2_c4
+  - first:
+      213: 6350200462836812270
+    second: r2_c5
+  - first:
+      213: -8986113261201644373
+    second: r2_c6
+  - first:
+      213: 6827283058549426173
+    second: r2_c7
+  - first:
+      213: 8003471936773501549
+    second: r3_c0
+  - first:
+      213: -1745097025477037622
+    second: r3_c1
+  - first:
+      213: -7396688816344885061
+    second: r3_c2
+  - first:
+      213: 923697378039122577
+    second: r3_c3
+  - first:
+      213: 6330291470177836068
+    second: r3_c4
+  - first:
+      213: -1425639340386538044
+    second: r3_c5
+  - first:
+      213: -1514247791432288175
+    second: r3_c6
+  - first:
+      213: 7842471866721766242
+    second: r3_c7
+  - first:
+      213: 3036960309651504617
+    second: r4_c0
+  - first:
+      213: 7710425262548949125
+    second: r4_c1
+  - first:
+      213: 8201824455749357820
+    second: r4_c2
+  - first:
+      213: 8193714212669333860
+    second: r4_c3
+  - first:
+      213: -150206483610790728
+    second: r4_c4
+  - first:
+      213: -8309210843324283578
+    second: r4_c5
+  - first:
+      213: -7718874498462818553
+    second: r4_c6
+  - first:
+      213: 8799673585631907073
+    second: r4_c7
+  - first:
+      213: -3253187005631449393
+    second: r5_c0
+  - first:
+      213: -2569767701775342470
+    second: r5_c1
+  - first:
+      213: -1609769307112585812
+    second: r5_c2
+  - first:
+      213: -1719797579434630579
+    second: r5_c3
+  - first:
+      213: 4519370809965188149
+    second: r5_c4
+  - first:
+      213: 9163080864134333695
+    second: r5_c5
+  - first:
+      213: -8928228618388011382
+    second: r5_c6
+  - first:
+      213: -46051430288199056
+    second: r5_c7
+  - first:
+      213: 9099889961155895267
+    second: r6_c0
+  - first:
+      213: 1252310601846383960
+    second: r6_c1
+  - first:
+      213: -1198555432271826250
+    second: r6_c2
+  - first:
+      213: 597002796628270969
+    second: r6_c3
+  - first:
+      213: 6325374615767310316
+    second: r6_c4
+  - first:
+      213: -71845078579928209
+    second: r6_c5
+  - first:
+      213: -4655672517046527625
+    second: r6_c6
+  - first:
+      213: 5583137408853323735
+    second: r6_c7
+  - first:
+      213: 3449387681873548286
+    second: r7_c0
+  - first:
+      213: -2481684358904531913
+    second: r7_c1
+  - first:
+      213: -6197877379851912513
+    second: r7_c2
+  - first:
+      213: 5002600800330014688
+    second: r7_c3
+  - first:
+      213: -2121298695976967562
+    second: r7_c4
+  - first:
+      213: -2279622506195595106
+    second: r7_c5
+  - first:
+      213: 4624026821052327439
+    second: r7_c6
+  - first:
+      213: 6648473445876553540
+    second: r7_c7
+  - first:
+      213: -8563811382419050504
+    second: r8_c0
+  - first:
+      213: -2919565718661545198
+    second: r8_c1
+  - first:
+      213: 4701895325264463484
+    second: r8_c2
+  - first:
+      213: 7313564353274392285
+    second: r8_c3
+  - first:
+      213: -6786340053317461191
+    second: r8_c4
+  - first:
+      213: -1977256684753350740
+    second: r8_c5
+  - first:
+      213: -261633310761037192
+    second: r8_c6
+  - first:
+      213: 2365618608023366986
+    second: r8_c7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -250,7 +466,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -261,10 +477,10 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 64
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -287,10 +503,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 8192
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -324,1589 +540,1602 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Scorpion_0
+      name: r0_c0
       rect:
         serializedVersion: 2
-        x: 8
-        y: 515
-        width: 49
-        height: 60
+        x: 0
+        y: 512
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b8ad20d4783df11c0800000000000000
-      internalID: -4530670122045351285
+      spriteID: 322bdfa57cc5eccc0800000000000000
+      internalID: -3688909033475034589
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_1
+      name: r0_c1
       rect:
         serializedVersion: 2
-        x: 71
-        y: 515
-        width: 49
-        height: 60
+        x: 64
+        y: 512
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 842d3f16499c44870800000000000000
-      internalID: 8666273222103388744
+      spriteID: 7bb78b3cb0e62d4b0800000000000000
+      internalID: -5417146404965942345
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_2
+      name: r0_c2
       rect:
         serializedVersion: 2
-        x: 135
-        y: 514
-        width: 49
-        height: 60
+        x: 128
+        y: 512
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 211effd429b85bcf0800000000000000
-      internalID: -237129944876981998
+      spriteID: 727c9050f90d35800800000000000000
+      internalID: 600052556773312295
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_3
+      name: r0_c3
       rect:
         serializedVersion: 2
-        x: 199
-        y: 514
-        width: 49
-        height: 60
+        x: 192
+        y: 512
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d6e25c12543543a60800000000000000
-      internalID: 7652833223193734765
+      spriteID: 67d362f406960efd0800000000000000
+      internalID: -2314734346102751882
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_4
+      name: r0_c4
       rect:
         serializedVersion: 2
-        x: 263
-        y: 514
-        width: 49
-        height: 60
+        x: 256
+        y: 512
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d2c5da0790501ff20800000000000000
-      internalID: 3454547927273135149
+      spriteID: 5c348cb22b7223cd0800000000000000
+      internalID: -2579955990337666107
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_5
+      name: r0_c5
       rect:
         serializedVersion: 2
-        x: 328
-        y: 514
-        width: 49
-        height: 60
+        x: 320
+        y: 512
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4a9b69a7aed8760d0800000000000000
-      internalID: -3429616553000781404
+      spriteID: 5b17dc338a9d47f10800000000000000
+      internalID: 2266675828921037237
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_6
+      name: r0_c6
       rect:
         serializedVersion: 2
-        x: 392
-        y: 515
-        width: 49
-        height: 60
+        x: 384
+        y: 512
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 110144f05ddf545e0800000000000000
-      internalID: -1925854174105038831
+      spriteID: ab6573cffc0d9f900800000000000000
+      internalID: 718835207250597562
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_7
+      name: r0_c7
       rect:
         serializedVersion: 2
-        x: 456
-        y: 515
-        width: 49
-        height: 60
+        x: 448
+        y: 512
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 63615f4656ec91860800000000000000
-      internalID: 7501253589243074102
+      spriteID: 6fc040ab00356b250800000000000000
+      internalID: 5960042419457363190
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_8
+      name: r1_c0
       rect:
         serializedVersion: 2
-        x: 8
-        y: 452
-        width: 49
-        height: 57
+        x: 0
+        y: 448
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 39e353ce359297800800000000000000
-      internalID: 610564664907349651
+      spriteID: 75d8567649b827840800000000000000
+      internalID: 5220388387581955415
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_9
+      name: r1_c1
       rect:
         serializedVersion: 2
-        x: 71
-        y: 452
-        width: 49
-        height: 57
+        x: 64
+        y: 448
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 64601d37868934cc0800000000000000
-      internalID: -3727968492145539514
+      spriteID: e915887a6a55d3890800000000000000
+      internalID: -7476725632101494370
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_10
+      name: r1_c2
       rect:
         serializedVersion: 2
-        x: 135
-        y: 451
-        width: 49
-        height: 57
+        x: 128
+        y: 448
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: da7e00866f0b98d60800000000000000
-      internalID: 7893034394296838061
+      spriteID: 8c60d3461f5e55870800000000000000
+      internalID: 8671089482503358152
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_11
+      name: r1_c3
       rect:
         serializedVersion: 2
-        x: 199
-        y: 451
-        width: 49
-        height: 57
+        x: 192
+        y: 448
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: cd40ee17daf3bfe60800000000000000
-      internalID: 7997055577499763932
+      spriteID: 72b82dec375582c40800000000000000
+      internalID: 5487730101830454055
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_12
+      name: r1_c4
       rect:
         serializedVersion: 2
-        x: 263
-        y: 451
-        width: 49
-        height: 57
+        x: 256
+        y: 448
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e81c58601ed19d240800000000000000
-      internalID: 4816914128763732366
+      spriteID: d7a4a7ad51934dde0800000000000000
+      internalID: -1309358825635427715
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_13
+      name: r1_c5
       rect:
         serializedVersion: 2
-        x: 328
-        y: 451
-        width: 49
-        height: 57
+        x: 320
+        y: 448
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 25ce698146f1bc770800000000000000
-      internalID: 8632027625555422290
+      spriteID: 2a6cd16a49bff6890800000000000000
+      internalID: -7462469441668921694
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_14
+      name: r1_c6
       rect:
         serializedVersion: 2
-        x: 392
-        y: 452
-        width: 49
-        height: 57
+        x: 384
+        y: 448
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5281d2a93e7df6400800000000000000
-      internalID: 319711471110789157
+      spriteID: 9b4ecf4c28a2aab70800000000000000
+      internalID: 8910981553844970681
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_15
+      name: r1_c7
       rect:
         serializedVersion: 2
-        x: 456
-        y: 452
-        width: 49
-        height: 57
+        x: 448
+        y: 448
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f45a27b1c141ce900800000000000000
-      internalID: 714968551797204303
+      spriteID: 068559a2c0b1ac7e0800000000000000
+      internalID: -1744552166584657824
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_16
+      name: r2_c0
       rect:
         serializedVersion: 2
-        x: 5
-        y: 395
-        width: 56
-        height: 42
+        x: 0
+        y: 384
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d7c56c6bd6609a8f0800000000000000
-      internalID: -528884412951667587
+      spriteID: 603c5c51f8557e0e0800000000000000
+      internalID: -2240728216559566074
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_17
+      name: r2_c1
       rect:
         serializedVersion: 2
-        x: 69
-        y: 396
-        width: 56
-        height: 41
+        x: 64
+        y: 384
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5430b58d0f904c720800000000000000
-      internalID: 2865426192941122373
+      spriteID: fbd57558061b18240800000000000000
+      internalID: 4792306506610990527
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_18
+      name: r2_c2
       rect:
         serializedVersion: 2
-        x: 133
-        y: 395
-        width: 56
-        height: 42
+        x: 128
+        y: 384
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c955d9f81c8f47d70800000000000000
-      internalID: 9040123862261257628
+      spriteID: a21567c51cd3b6da0800000000000000
+      internalID: -5950594581950738134
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_19
+      name: r2_c3
       rect:
         serializedVersion: 2
-        x: 197
-        y: 395
-        width: 56
-        height: 41
+        x: 192
+        y: 384
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 88148e47e9cf29160800000000000000
-      internalID: 7030959725775176072
+      spriteID: ab566a4bee874ec70800000000000000
+      internalID: 8999450922021447098
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_20
+      name: r2_c4
       rect:
         serializedVersion: 2
-        x: 261
-        y: 395
-        width: 56
-        height: 41
+        x: 256
+        y: 384
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ab51d2b10bc508fc0800000000000000
-      internalID: -3494691399399565894
+      spriteID: bfa9f71696f687df0800000000000000
+      internalID: -182273286510503173
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_21
+      name: r2_c5
       rect:
         serializedVersion: 2
-        x: 325
-        y: 394
-        width: 56
-        height: 42
+        x: 320
+        y: 384
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8b8087b84550a9f80800000000000000
-      internalID: -8099155119197124424
+      spriteID: ee9c8e71da1702850800000000000000
+      internalID: 6350200462836812270
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_22
+      name: r2_c6
       rect:
         serializedVersion: 2
-        x: 389
-        y: 395
-        width: 56
-        height: 41
+        x: 384
+        y: 384
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2f45d9c4ade794170800000000000000
-      internalID: 8163195275639084274
+      spriteID: ba426a27999ea4380800000000000000
+      internalID: -8986113261201644373
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_23
+      name: r2_c7
       rect:
         serializedVersion: 2
-        x: 453
-        y: 395
-        width: 56
-        height: 42
+        x: 448
+        y: 384
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 86fa6eea4c21fc240800000000000000
-      internalID: 4814087162639593320
+      spriteID: df781ede4c16fbe50800000000000000
+      internalID: 6827283058549426173
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_24
+      name: r3_c0
       rect:
         serializedVersion: 2
-        x: 8
-        y: 323
-        width: 49
-        height: 60
+        x: 0
+        y: 320
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e46b8041042034900800000000000000
-      internalID: 667379644018243150
+      spriteID: d623131825b021f60800000000000000
+      internalID: 8003471936773501549
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_25
+      name: r3_c1
       rect:
         serializedVersion: 2
-        x: 71
-        y: 323
-        width: 49
-        height: 60
+        x: 64
+        y: 320
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4a7c49564c08a9880800000000000000
-      internalID: -8603422557131716700
+      spriteID: ac1b9d1508b28c7e0800000000000000
+      internalID: -1745097025477037622
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_26
+      name: r3_c2
       rect:
         serializedVersion: 2
-        x: 135
-        y: 322
-        width: 49
-        height: 60
+        x: 128
+        y: 320
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: aa4d3ae8585a05430800000000000000
-      internalID: 3769694881151440042
+      spriteID: bb898abf5bea95990800000000000000
+      internalID: -7396688816344885061
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_27
+      name: r3_c3
       rect:
         serializedVersion: 2
-        x: 199
-        y: 322
-        width: 49
-        height: 60
+        x: 192
+        y: 320
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: fba2339cfaae1a860800000000000000
-      internalID: 7539565291910671039
+      spriteID: 19a4bf11fd1a1dc00800000000000000
+      internalID: 923697378039122577
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_28
+      name: r3_c4
       rect:
         serializedVersion: 2
-        x: 263
-        y: 323
-        width: 49
-        height: 60
+        x: 256
+        y: 320
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1e0a8eed6e6f50a70800000000000000
-      internalID: 8792705318953459937
+      spriteID: 42c92a48d86b9d750800000000000000
+      internalID: 6330291470177836068
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_29
+      name: r3_c5
       rect:
         serializedVersion: 2
-        x: 328
-        y: 323
-        width: 49
-        height: 60
+        x: 320
+        y: 320
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1fa5c04a4c7fde490800000000000000
-      internalID: -7715238162677867791
+      spriteID: 4cd2072c29c173ce0800000000000000
+      internalID: -1425639340386538044
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_30
+      name: r3_c6
       rect:
         serializedVersion: 2
-        x: 392
-        y: 322
-        width: 49
-        height: 60
+        x: 384
+        y: 320
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9d50bc2271906f5f0800000000000000
-      internalID: -723380695173757479
+      spriteID: 15832c118af4cfae0800000000000000
+      internalID: -1514247791432288175
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_31
+      name: r3_c7
       rect:
         serializedVersion: 2
-        x: 456
-        y: 322
-        width: 49
-        height: 60
+        x: 448
+        y: 320
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c961a2edbc5e36860800000000000000
-      internalID: 7522108466407282332
+      spriteID: 26b02f09c9e06dc60800000000000000
+      internalID: 7842471866721766242
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_32
+      name: r4_c0
       rect:
         serializedVersion: 2
-        x: 8
-        y: 260
-        width: 49
-        height: 57
+        x: 0
+        y: 256
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4c0febc688e0ad0f0800000000000000
-      internalID: -1091543980581130044
+      spriteID: 9edfcb5af43752a20800000000000000
+      internalID: 3036960309651504617
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_33
+      name: r4_c1
       rect:
         serializedVersion: 2
-        x: 71
-        y: 260
-        width: 49
-        height: 57
+        x: 64
+        y: 256
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 436aeb6ca56275400800000000000000
-      internalID: 312760870448834100
+      spriteID: 5889d69bceee00b60800000000000000
+      internalID: 7710425262548949125
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_34
+      name: r4_c2
       rect:
         serializedVersion: 2
-        x: 135
-        y: 259
-        width: 49
-        height: 57
+        x: 128
+        y: 256
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 70e4d2344b84909d0800000000000000
-      internalID: -2807632953630437881
+      spriteID: cf05d0b23ebb2d170800000000000000
+      internalID: 8201824455749357820
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_35
+      name: r4_c3
       rect:
         serializedVersion: 2
-        x: 199
-        y: 259
-        width: 49
-        height: 57
+        x: 192
+        y: 256
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5e62996c85c18b830800000000000000
-      internalID: 4087047829453350629
+      spriteID: 461a93d0aabe5b170800000000000000
+      internalID: 8193714212669333860
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_36
+      name: r4_c4
       rect:
         serializedVersion: 2
-        x: 263
-        y: 260
-        width: 49
-        height: 57
+        x: 256
+        y: 256
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 916ab89d4e690adb0800000000000000
-      internalID: -4782656894620948967
+      spriteID: 8b41b6dbffb5aedf0800000000000000
+      internalID: -150206483610790728
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_37
+      name: r4_c5
       rect:
         serializedVersion: 2
-        x: 328
-        y: 260
-        width: 49
-        height: 57
+        x: 320
+        y: 256
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d5ecedcf1b5c2b4f0800000000000000
-      internalID: -814371214358294947
+      spriteID: 64505d713c0cfac80800000000000000
+      internalID: -8309210843324283578
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_38
+      name: r4_c6
       rect:
         serializedVersion: 2
-        x: 392
-        y: 259
-        width: 49
-        height: 57
+        x: 384
+        y: 256
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: cf818c5da9b65d390800000000000000
-      internalID: -7794205267338979076
+      spriteID: 70f5d4d3a8c01e490800000000000000
+      internalID: -7718874498462818553
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_39
+      name: r4_c7
       rect:
         serializedVersion: 2
-        x: 456
-        y: 259
-        width: 49
-        height: 57
+        x: 448
+        y: 256
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: db32fc74bd368b490800000000000000
-      internalID: -7730318966927711299
+      spriteID: 10d4af2e088be1a70800000000000000
+      internalID: 8799673585631907073
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_40
+      name: r5_c0
       rect:
         serializedVersion: 2
-        x: 5
-        y: 203
-        width: 56
-        height: 41
+        x: 0
+        y: 192
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 585b674236b9f3480800000000000000
-      internalID: -8917237887054465659
+      spriteID: fc6bb6d87ab5ad2d0800000000000000
+      internalID: -3253187005631449393
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_41
+      name: r5_c1
       rect:
         serializedVersion: 2
-        x: 69
-        y: 204
-        width: 56
-        height: 41
+        x: 64
+        y: 192
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1d77200bd640e1fc0800000000000000
-      internalID: -3522372989406251055
+      spriteID: a74a864f3e9565cd0800000000000000
+      internalID: -2569767701775342470
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_42
+      name: r5_c2
       rect:
         serializedVersion: 2
-        x: 133
-        y: 203
-        width: 56
-        height: 42
+        x: 128
+        y: 192
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2ff79318c6926a0f0800000000000000
-      internalID: -1106151112471642126
+      spriteID: ca54a371853f8a9e0800000000000000
+      internalID: -1609769307112585812
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_43
+      name: r5_c3
       rect:
         serializedVersion: 2
-        x: 197
-        y: 203
-        width: 56
-        height: 41
+        x: 192
+        y: 192
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: fde0bf65ecce03b80800000000000000
-      internalID: -8416967332588744993
+      spriteID: d42e830a63d0228e0800000000000000
+      internalID: -1719797579434630579
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_44
+      name: r5_c4
       rect:
         serializedVersion: 2
-        x: 261
-        y: 204
-        width: 56
-        height: 40
+        x: 256
+        y: 192
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e32b8e997de941790800000000000000
-      internalID: -7560243225610898882
+      spriteID: 5349e389ec708be30800000000000000
+      internalID: 4519370809965188149
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_45
+      name: r5_c5
       rect:
         serializedVersion: 2
-        x: 325
-        y: 203
-        width: 56
-        height: 42
+        x: 320
+        y: 192
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7f6dd19301ff0ec70800000000000000
-      internalID: 8998472500629067511
+      spriteID: ff408e27f7dc92f70800000000000000
+      internalID: 9163080864134333695
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_46
+      name: r5_c6
       rect:
         serializedVersion: 2
-        x: 389
-        y: 202
-        width: 56
-        height: 43
+        x: 384
+        y: 192
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1462f72332fc205f0800000000000000
-      internalID: -791842834385787327
+      spriteID: a868187106f881480800000000000000
+      internalID: -8928228618388011382
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_47
+      name: r5_c7
       rect:
         serializedVersion: 2
-        x: 453
-        y: 202
-        width: 56
-        height: 42
+        x: 448
+        y: 192
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3911599c21900ad60800000000000000
-      internalID: 7899323722703901075
+      spriteID: 072f548d7746c5ff0800000000000000
+      internalID: -46051430288199056
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_48
+      name: r6_c0
       rect:
         serializedVersion: 2
-        x: 8
-        y: 131
-        width: 49
-        height: 60
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b0b9e49f18d337990800000000000000
-      internalID: -7389494935142098165
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Scorpion_49
-      rect:
-        serializedVersion: 2
-        x: 72
-        y: 129
-        width: 49
-        height: 61
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7169f9bf4aa39b860800000000000000
-      internalID: 7546127130906564119
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Scorpion_50
-      rect:
-        serializedVersion: 2
-        x: 136
+        x: 0
         y: 128
-        width: 49
-        height: 60
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a4e94be8fe3ca4af0800000000000000
-      internalID: -411300982292177334
+      spriteID: 3ef17d5d4bd494e70800000000000000
+      internalID: 9099889961155895267
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_51
+      name: r6_c1
       rect:
         serializedVersion: 2
-        x: 200
+        x: 64
         y: 128
-        width: 49
-        height: 60
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ea5b12cc0995fff10800000000000000
-      internalID: 2305660012671907246
+      spriteID: 855628b7bd9116110800000000000000
+      internalID: 1252310601846383960
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_52
+      name: r6_c2
       rect:
         serializedVersion: 2
-        x: 264
+        x: 128
         y: 128
-        width: 49
-        height: 60
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7e9159ae8d3ada6f0800000000000000
-      internalID: -671700617364432409
+      spriteID: 6b2b2df3f20ed5fe0800000000000000
+      internalID: -1198555432271826250
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_53
+      name: r6_c3
       rect:
         serializedVersion: 2
-        x: 328
+        x: 192
         y: 128
-        width: 49
-        height: 60
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4411b5342c99c95e0800000000000000
-      internalID: -1901475883024445116
+      spriteID: 97f51f661eaf84800800000000000000
+      internalID: 597002796628270969
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_54
+      name: r6_c4
       rect:
         serializedVersion: 2
-        x: 392
+        x: 256
         y: 128
-        width: 49
-        height: 60
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 713f620c0fd57a780800000000000000
-      internalID: -8671859268881288425
+      spriteID: cef551423be38c750800000000000000
+      internalID: 6325374615767310316
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_55
+      name: r6_c5
       rect:
         serializedVersion: 2
-        x: 456
+        x: 320
         y: 128
-        width: 49
-        height: 60
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0ab6be0b9092348e0800000000000000
-      internalID: -1710478311870993504
+      spriteID: f63226c1841c00ff0800000000000000
+      internalID: -71845078579928209
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_56
+      name: r6_c6
       rect:
         serializedVersion: 2
-        x: 8
-        y: 68
-        width: 49
-        height: 57
+        x: 384
+        y: 128
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3cbf41ac5b9f7f540800000000000000
-      internalID: 5041772867039329219
+      spriteID: 77994e6338ab36fb0800000000000000
+      internalID: -4655672517046527625
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_57
+      name: r6_c7
       rect:
         serializedVersion: 2
-        x: 72
-        y: 65
-        width: 49
-        height: 58
+        x: 448
+        y: 128
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c8a79dc4f7e98dc90800000000000000
-      internalID: -7144786539235935604
+      spriteID: 7dfa5e284e94b7d40800000000000000
+      internalID: 5583137408853323735
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_58
+      name: r7_c0
       rect:
         serializedVersion: 2
-        x: 136
+        x: 0
         y: 64
-        width: 49
-        height: 58
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 84aa0dac7b6151270800000000000000
-      internalID: 8220501673472207432
+      spriteID: ef35eae22dfaedf20800000000000000
+      internalID: 3449387681873548286
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_59
+      name: r7_c1
       rect:
         serializedVersion: 2
-        x: 200
+        x: 64
         y: 64
-        width: 49
-        height: 58
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 882fa0701b6683730800000000000000
-      internalID: 3979043181295235720
+      spriteID: 7343ade59394f8dd0800000000000000
+      internalID: -2481684358904531913
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_60
+      name: r7_c2
       rect:
         serializedVersion: 2
-        x: 264
+        x: 128
         y: 64
-        width: 49
-        height: 58
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 61cf6f56683ac5200800000000000000
-      internalID: 170190683564866582
+      spriteID: fba7f7c5c57bcf9a0800000000000000
+      internalID: -6197877379851912513
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_61
+      name: r7_c3
       rect:
         serializedVersion: 2
-        x: 328
+        x: 192
         y: 64
-        width: 49
-        height: 58
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b4bb21a362a638d50800000000000000
-      internalID: 6738346179892001611
+      spriteID: 0ef51c84ceecc6540800000000000000
+      internalID: 5002600800330014688
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_62
+      name: r7_c4
       rect:
         serializedVersion: 2
-        x: 392
+        x: 256
         y: 64
-        width: 49
-        height: 58
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b5d36cc6005998960800000000000000
-      internalID: 7604773274849262939
+      spriteID: 6722bcb3312af82e0800000000000000
+      internalID: -2121298695976967562
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_63
+      name: r7_c5
       rect:
         serializedVersion: 2
-        x: 456
+        x: 320
         y: 64
-        width: 49
-        height: 58
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f44043a0f1069d9b0800000000000000
-      internalID: -5054903420315237297
+      spriteID: e90d93898672d50e0800000000000000
+      internalID: -2279622506195595106
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_64
+      name: r7_c6
       rect:
         serializedVersion: 2
-        x: 5
-        y: 11
-        width: 56
-        height: 41
+        x: 384
+        y: 64
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1a70b5e9276b6be40800000000000000
-      internalID: 5671921384119011233
+      spriteID: f06e3b405e7db2040800000000000000
+      internalID: 4624026821052327439
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_65
+      name: r7_c7
       rect:
         serializedVersion: 2
-        x: 67
-        y: 9
-        width: 56
-        height: 43
+        x: 448
+        y: 64
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e4172030975c09e40800000000000000
-      internalID: 5661241855136919886
+      spriteID: 447d618bf5f144c50800000000000000
+      internalID: 6648473445876553540
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_66
+      name: r8_c0
       rect:
         serializedVersion: 2
-        x: 131
-        y: 8
-        width: 55
-        height: 42
+        x: 0
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8e1077477f1546820800000000000000
-      internalID: 2910541382440911336
+      spriteID: 8ff2773bbea372980800000000000000
+      internalID: -8563811382419050504
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_67
+      name: r8_c1
       rect:
         serializedVersion: 2
-        x: 196
-        y: 8
-        width: 54
-        height: 42
+        x: 64
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b94bb5f3a22a35f20800000000000000
-      internalID: 3410247645184898203
+      spriteID: 21345c8827e9b77d0800000000000000
+      internalID: -2919565718661545198
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_68
+      name: r8_c2
       rect:
         serializedVersion: 2
-        x: 260
-        y: 8
-        width: 54
-        height: 42
+        x: 128
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9031bf3752611b460800000000000000
-      internalID: 7255604824786014985
+      spriteID: c764579f2ec704140800000000000000
+      internalID: 4701895325264463484
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_69
+      name: r8_c3
       rect:
         serializedVersion: 2
-        x: 324
-        y: 8
-        width: 54
-        height: 42
+        x: 192
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3a00c150de24b0890800000000000000
-      internalID: -7490819969440284509
+      spriteID: dde21e6c7000f7560800000000000000
+      internalID: 7313564353274392285
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_70
+      name: r8_c4
       rect:
         serializedVersion: 2
-        x: 388
-        y: 8
-        width: 54
-        height: 42
+        x: 256
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4c6bf4cbff3104750800000000000000
-      internalID: 6287047068906141380
+      spriteID: 93bd1055da312d1a0800000000000000
+      internalID: -6786340053317461191
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scorpion_71
+      name: r8_c5
       rect:
         serializedVersion: 2
-        x: 452
-        y: 8
-        width: 54
-        height: 42
+        x: 320
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 78afb8ae95713a630800000000000000
-      internalID: 3937016174206515847
+      spriteID: caf828b658f5f84e0800000000000000
+      internalID: -1977256684753350740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r8_c6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 872ddaad3ed7e5cf0800000000000000
+      internalID: -261633310761037192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: r8_c7
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4d6945279d54d020800000000000000
+      internalID: 2365618608023366986
       vertices: []
       indices: 
       edges: []
@@ -1997,6 +2226,78 @@ TextureImporter:
       Scorpion_71: 3937016174206515847
       Scorpion_8: 610564664907349651
       Scorpion_9: -3727968492145539514
+      r0_c0: -3688909033475034589
+      r0_c1: -5417146404965942345
+      r0_c2: 600052556773312295
+      r0_c3: -2314734346102751882
+      r0_c4: -2579955990337666107
+      r0_c5: 2266675828921037237
+      r0_c6: 718835207250597562
+      r0_c7: 5960042419457363190
+      r1_c0: 5220388387581955415
+      r1_c1: -7476725632101494370
+      r1_c2: 8671089482503358152
+      r1_c3: 5487730101830454055
+      r1_c4: -1309358825635427715
+      r1_c5: -7462469441668921694
+      r1_c6: 8910981553844970681
+      r1_c7: -1744552166584657824
+      r2_c0: -2240728216559566074
+      r2_c1: 4792306506610990527
+      r2_c2: -5950594581950738134
+      r2_c3: 8999450922021447098
+      r2_c4: -182273286510503173
+      r2_c5: 6350200462836812270
+      r2_c6: -8986113261201644373
+      r2_c7: 6827283058549426173
+      r3_c0: 8003471936773501549
+      r3_c1: -1745097025477037622
+      r3_c2: -7396688816344885061
+      r3_c3: 923697378039122577
+      r3_c4: 6330291470177836068
+      r3_c5: -1425639340386538044
+      r3_c6: -1514247791432288175
+      r3_c7: 7842471866721766242
+      r4_c0: 3036960309651504617
+      r4_c1: 7710425262548949125
+      r4_c2: 8201824455749357820
+      r4_c3: 8193714212669333860
+      r4_c4: -150206483610790728
+      r4_c5: -8309210843324283578
+      r4_c6: -7718874498462818553
+      r4_c7: 8799673585631907073
+      r5_c0: -3253187005631449393
+      r5_c1: -2569767701775342470
+      r5_c2: -1609769307112585812
+      r5_c3: -1719797579434630579
+      r5_c4: 4519370809965188149
+      r5_c5: 9163080864134333695
+      r5_c6: -8928228618388011382
+      r5_c7: -46051430288199056
+      r6_c0: 9099889961155895267
+      r6_c1: 1252310601846383960
+      r6_c2: -1198555432271826250
+      r6_c3: 597002796628270969
+      r6_c4: 6325374615767310316
+      r6_c5: -71845078579928209
+      r6_c6: -4655672517046527625
+      r6_c7: 5583137408853323735
+      r7_c0: 3449387681873548286
+      r7_c1: -2481684358904531913
+      r7_c2: -6197877379851912513
+      r7_c3: 5002600800330014688
+      r7_c4: -2121298695976967562
+      r7_c5: -2279622506195595106
+      r7_c6: 4624026821052327439
+      r7_c7: 6648473445876553540
+      r8_c0: -8563811382419050504
+      r8_c1: -2919565718661545198
+      r8_c2: 4701895325264463484
+      r8_c3: 7313564353274392285
+      r8_c4: -6786340053317461191
+      r8_c5: -1977256684753350740
+      r8_c6: -261633310761037192
+      r8_c7: 2365618608023366986
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

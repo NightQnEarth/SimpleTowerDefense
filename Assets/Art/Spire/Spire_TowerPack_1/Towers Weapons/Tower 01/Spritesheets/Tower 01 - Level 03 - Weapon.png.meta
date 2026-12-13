@@ -20,6 +20,24 @@ TextureImporter:
   - first:
       213: -8702665684476164834
     second: Tower 01 - Level 03 - Weapon_5
+  - first:
+      213: -3688909033475034589
+    second: r0_c0
+  - first:
+      213: -5417146404965942345
+    second: r0_c1
+  - first:
+      213: 600052556773312295
+    second: r0_c2
+  - first:
+      213: -2314734346102751882
+    second: r0_c3
+  - first:
+      213: -2579955990337666107
+    second: r0_c4
+  - first:
+      213: 2266675828921037237
+    second: r0_c5
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -52,7 +70,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -63,10 +81,10 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 64
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -89,10 +107,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 8192
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -126,137 +144,150 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Tower 01 - Level 03 - Weapon_0
+      name: r0_c0
       rect:
         serializedVersion: 2
-        x: 22
-        y: 25
-        width: 52
-        height: 46
+        x: 0
+        y: 0
+        width: 96
+        height: 96
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: cd0372c7fd0c31e00800000000000000
-      internalID: 1014366407181676764
+      spriteID: 322bdfa57cc5eccc0800000000000000
+      internalID: -3688909033475034589
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tower 01 - Level 03 - Weapon_1
+      name: r0_c1
       rect:
         serializedVersion: 2
-        x: 112
-        y: 25
-        width: 64
-        height: 71
+        x: 96
+        y: 0
+        width: 96
+        height: 96
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4e55faab6fca84240800000000000000
-      internalID: 4776257580520396260
+      spriteID: 7bb78b3cb0e62d4b0800000000000000
+      internalID: -5417146404965942345
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tower 01 - Level 03 - Weapon_2
+      name: r0_c2
       rect:
         serializedVersion: 2
-        x: 208
-        y: 25
-        width: 64
-        height: 35
+        x: 192
+        y: 0
+        width: 96
+        height: 96
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0535a1e76a7cb99d0800000000000000
-      internalID: -2766398028194884784
+      spriteID: 727c9050f90d35800800000000000000
+      internalID: 600052556773312295
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tower 01 - Level 03 - Weapon_3
+      name: r0_c3
       rect:
         serializedVersion: 2
-        x: 304
-        y: 25
-        width: 64
-        height: 35
+        x: 288
+        y: 0
+        width: 96
+        height: 96
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 52cd6dbed5673d420800000000000000
-      internalID: 2653594751212117029
+      spriteID: 67d362f406960efd0800000000000000
+      internalID: -2314734346102751882
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tower 01 - Level 03 - Weapon_4
+      name: r0_c4
       rect:
         serializedVersion: 2
-        x: 400
-        y: 25
-        width: 64
-        height: 35
+        x: 384
+        y: 0
+        width: 96
+        height: 96
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 34dc88b5d19ec57b0800000000000000
-      internalID: -5234052354612343485
+      spriteID: 5c348cb22b7223cd0800000000000000
+      internalID: -2579955990337666107
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tower 01 - Level 03 - Weapon_5
+      name: r0_c5
       rect:
         serializedVersion: 2
-        x: 502
-        y: 25
-        width: 52
-        height: 35
+        x: 480
+        y: 0
+        width: 96
+        height: 96
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e1501dd2babe93780800000000000000
-      internalID: -8702665684476164834
+      spriteID: 5b17dc338a9d47f10800000000000000
+      internalID: 2266675828921037237
       vertices: []
       indices: 
       edges: []
@@ -281,6 +312,12 @@ TextureImporter:
       Tower 01 - Level 03 - Weapon_3: 2653594751212117029
       Tower 01 - Level 03 - Weapon_4: -5234052354612343485
       Tower 01 - Level 03 - Weapon_5: -8702665684476164834
+      r0_c0: -3688909033475034589
+      r0_c1: -5417146404965942345
+      r0_c2: 600052556773312295
+      r0_c3: -2314734346102751882
+      r0_c4: -2579955990337666107
+      r0_c5: 2266675828921037237
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

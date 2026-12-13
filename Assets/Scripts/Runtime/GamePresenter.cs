@@ -740,35 +740,46 @@ namespace SimpleTowerDefense.Game
             renderer.sprite = art != null ? First(art.down) : _pixel;
             if (art == null)
                 renderer.color = new Color(0.4f, 0.8f, 0.35f);
+            if (renderer.sprite == null)
+            {
+                renderer.sprite = _pixel;
+                renderer.color = new Color(0.85f, 0.35f, 0.25f, 1f);
+            }
             Fit(root.transform, renderer.sprite, 0.85f);
 
             var bar = new GameObject("Hp");
             bar.transform.SetParent(root.transform, false);
-            bar.transform.localPosition = new Vector3(0f, 0.55f, 0f);
-            var back = bar.AddComponent<SpriteRenderer>();
+            bar.transform.localPosition = new Vector3(0f, 0.58f, 0f);
+            bar.transform.localScale = Vector3.one;
+
+            var backObject = new GameObject("Back");
+            backObject.transform.SetParent(bar.transform, false);
+            var back = backObject.AddComponent<SpriteRenderer>();
             back.sprite = _pixel;
-            back.color = new Color(0.12f, 0.08f, 0.08f, 0.9f);
+            back.color = new Color(0.1f, 0.08f, 0.08f, 0.92f);
             back.sortingOrder = 24;
             UseSprite(back);
-            back.transform.localScale = new Vector3(0.7f, 0.08f, 1f);
+            backObject.transform.localScale = new Vector3(0.72f, 0.1f, 1f);
 
             var fillObject = new GameObject("Fill");
             fillObject.transform.SetParent(bar.transform, false);
-            fillObject.transform.localPosition = Vector3.zero;
             var fill = fillObject.AddComponent<SpriteRenderer>();
             fill.sprite = _pixel;
             fill.color = new Color(0.35f, 0.85f, 0.3f, 1f);
             fill.sortingOrder = 25;
             UseSprite(fill);
-            fill.transform.localScale = new Vector3(0.66f, 0.05f, 1f);
+            fillObject.transform.localScale = new Vector3(0.68f, 0.07f, 1f);
 
             var view = new EnemyView();
             view.Root = root.transform;
             view.Renderer = renderer;
             view.Art = art;
             view.Loop = root.AddComponent<FrameLoop>();
+            view.HealthRoot = bar.transform;
             view.HealthBack = back;
             view.HealthFill = fill;
+            view.HealthWidth = 0.68f;
+            view.HealthHeight = 0.07f;
             return view;
         }
 
@@ -1408,8 +1419,11 @@ namespace SimpleTowerDefense.Game
             public SpriteRenderer Renderer;
             public EnemyArt Art;
             public FrameLoop Loop;
+            public Transform HealthRoot;
             public SpriteRenderer HealthBack;
             public SpriteRenderer HealthFill;
+            public float HealthWidth = 0.68f;
+            public float HealthHeight = 0.07f;
 
             public void Play(Vec2 direction)
             {
@@ -1427,23 +1441,34 @@ namespace SimpleTowerDefense.Game
                     frames = Art.up;
                 }
 
+                if (frames == null || frames.Length == 0 || frames[0] == null)
+                    return;
                 Renderer.flipX = flip;
                 Loop.Play(frames, Art.framesPerSecond, true);
             }
 
             public void SetHealth(float health, float maxHealth)
             {
-                if (HealthFill == null || HealthBack == null)
+                if (HealthFill == null || HealthBack == null || HealthRoot == null)
                     return;
                 float max = maxHealth > 0.01f ? maxHealth : 1f;
                 float ratio = Mathf.Clamp01(health / max);
-                bool show = ratio < 0.999f;
+                bool show = ratio < 0.999f && ratio > 0f;
                 HealthBack.enabled = show;
                 HealthFill.enabled = show;
                 if (!show)
                     return;
-                HealthFill.transform.localScale = new Vector3(0.66f * ratio, 0.05f, 1f);
-                HealthFill.transform.localPosition = new Vector3(-0.33f * (1f - ratio), 0f, 0f);
+
+                float sx = Mathf.Abs(Root.localScale.x);
+                float sy = Mathf.Abs(Root.localScale.y);
+                if (sx < 0.01f)
+                    sx = 1f;
+                if (sy < 0.01f)
+                    sy = 1f;
+                HealthRoot.localScale = new Vector3(1f / sx, 1f / sy, 1f);
+
+                HealthFill.transform.localScale = new Vector3(HealthWidth * ratio, HealthHeight, 1f);
+                HealthFill.transform.localPosition = new Vector3(-0.5f * HealthWidth * (1f - ratio), 0f, 0f);
                 HealthFill.color = ratio > 0.5f
                     ? new Color(0.35f, 0.85f, 0.3f, 1f)
                     : ratio > 0.25f

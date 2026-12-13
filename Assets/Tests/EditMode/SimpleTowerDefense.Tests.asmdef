@@ -2,7 +2,8 @@
   "name": "SimpleTowerDefense.Tests",
   "rootNamespace": "SimpleTowerDefense.Tests",
   "references": [
-    "SimpleTowerDefense.Core"
+    "SimpleTowerDefense.Core",
+    "SimpleTowerDefense.Runtime"
   ],
   "includePlatforms": [
     "Editor"

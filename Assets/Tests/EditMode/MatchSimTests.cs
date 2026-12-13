@@ -242,6 +242,29 @@ namespace SimpleTowerDefense.Tests
         }
 
         [Test]
+        public void Campaign_EverySpawnedEnemyHasStats()
+        {
+            var known = new HashSet<string>();
+            EnemyStats[] enemies = Campaign.Enemies();
+            for (int i = 0; i < enemies.Length; i++)
+                known.Add(enemies[i].Id);
+
+            for (int level = 0; level < Campaign.LevelCount; level++)
+            {
+                LevelSpec spec = Campaign.GetLevel(level);
+                for (int w = 0; w < spec.Waves.Length; w++)
+                {
+                    WaveSpec wave = spec.Waves[w];
+                    for (int g = 0; g < wave.Groups.Length; g++)
+                    {
+                        string id = wave.Groups[g].EnemyId;
+                        Assert.IsTrue(known.Contains(id), spec.Name + " wave " + (w + 1) + " spawns unknown enemy '" + id + "'");
+                    }
+                }
+            }
+        }
+
+        [Test]
         public void Campaign_IdlePlayLosesEveryLevel()
         {
             for (int i = 0; i < Campaign.LevelCount; i++)
