@@ -354,6 +354,15 @@ namespace SimpleTowerDefense.Tests
         }
 
         [Test]
+        public void Campaign_StrongGroundEnemiesSideSheetsFaceLeft()
+        {
+            Assert.IsFalse(Campaign.EnemySideFacesLeft(Campaign.Leafbug));
+            Assert.IsFalse(Campaign.EnemySideFacesLeft(Campaign.Firebug));
+            Assert.IsTrue(Campaign.EnemySideFacesLeft(Campaign.Scorpion));
+            Assert.IsTrue(Campaign.EnemySideFacesLeft(Campaign.Crab));
+        }
+
+        [Test]
         public void BoardFraming_KeepsMapLargeOnPhoneAspects()
         {
             LevelSpec level = Campaign.GetLevel(0);

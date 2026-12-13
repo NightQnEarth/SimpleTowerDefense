@@ -13,6 +13,11 @@ namespace SimpleTowerDefense.Core
 
         public static int LevelCount { get { return 6; } }
 
+        public static bool EnemySideFacesLeft(string id)
+        {
+            return id == Scorpion || id == Crab;
+        }
+
         public static LevelSpec GetLevel(int index)
         {
             switch (index)

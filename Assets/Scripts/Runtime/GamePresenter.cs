@@ -343,11 +343,12 @@ namespace SimpleTowerDefense.Game
                 Put(tree, Center(trees[i]), 3, 1.45f);
 
             PlaceMenuTower(Campaign.Ballista, new Vector3(2.4f, 4.4f, 0f), new Vector3(4.2f, 0.5f, 0f), 2);
-            PlaceMenuTower(Campaign.Portal, new Vector3(15.4f, 4.4f, 0f), new Vector3(13.6f, 0.5f, 0f), 2);
-            PlaceMenuEnemy(Campaign.Leafbug, new Vector3(1.6f, 0.5f, 0f), false);
-            PlaceMenuEnemy(Campaign.Firebug, new Vector3(5.2f, 0.5f, 0f), false);
-            PlaceMenuEnemy(Campaign.Scorpion, new Vector3(12.6f, 0.5f, 0f), false);
-            PlaceMenuEnemy(Campaign.Crab, new Vector3(15.4f, 0.48f, 0f), false);
+            PlaceMenuTower(Campaign.Portal, new Vector3(15.6f, 4.4f, 0f), new Vector3(14.2f, 0.5f, 0f), 2);
+            // Four campaign enemies on the road, clear of towers/gate, facing the gate (right).
+            PlaceMenuEnemy(Campaign.Leafbug, new Vector3(3.0f, 0.5f, 0f), false);
+            PlaceMenuEnemy(Campaign.Firebug, new Vector3(6.4f, 0.5f, 0f), false);
+            PlaceMenuEnemy(Campaign.Scorpion, new Vector3(9.8f, 0.5f, 0f), false);
+            PlaceMenuEnemy(Campaign.Crab, new Vector3(13.0f, 0.48f, 0f), false);
         }
 
         void FrameMenu()
@@ -420,10 +421,11 @@ namespace SimpleTowerDefense.Game
             UseSprite(renderer);
             Sprite[] frames = art != null && art.side != null && art.side.Length > 0 ? art.side : null;
             renderer.sprite = frames != null ? frames[0] : _pixel;
-            renderer.flipX = faceLeft;
+            bool nativeLeft = Campaign.EnemySideFacesLeft(id);
+            renderer.flipX = faceLeft ^ nativeLeft;
             if (frames == null)
                 renderer.color = new Color(0.85f, 0.35f, 0.2f);
-            float height = id == Campaign.Firebug ? 1.05f : 1.15f;
+            float height = id == Campaign.Firebug ? 1.05f : id == Campaign.Crab ? 1.25f : 1.15f;
             Fit(root.transform, renderer.sprite, height);
             if (frames != null)
                 root.AddComponent<FrameLoop>().Play(frames, art.framesPerSecond, true);
@@ -1437,8 +1439,7 @@ namespace SimpleTowerDefense.Game
                 if (Mathf.Abs(direction.X) > Mathf.Abs(direction.Y))
                 {
                     frames = Art.side;
-                    // Spire scorpion side frames face left; other bugs face right.
-                    bool sideFacesLeft = Art.id == Campaign.Scorpion;
+                    bool sideFacesLeft = Campaign.EnemySideFacesLeft(Art.id);
                     flip = sideFacesLeft ? direction.X > 0f : direction.X < 0f;
                 }
                 else if (direction.Y > 0.1f)
